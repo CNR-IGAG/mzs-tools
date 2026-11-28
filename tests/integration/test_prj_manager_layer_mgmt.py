@@ -93,6 +93,7 @@ from mzs_tools.core.mzs_project_manager import ComuneData, MzSProjectManager
 # disable_layers_added_handler fixture can replace them on the class.
 _REAL_ON_LAYERS_ADDED = MzSProjectManager.__dict__["_on_layers_added"]
 _REAL_REMOVE_DUPLICATE_MZS_LAYER = MzSProjectManager.__dict__["_remove_duplicate_mzs_layer"]
+_REAL_INIT_MANAGER = MzSProjectManager.__dict__["init_manager"]
 
 
 @pytest.fixture
@@ -893,3 +894,32 @@ class TestDuplicateLayerDetection:
             QCoreApplication.processEvents()
 
         assert dup_id in scheduled_ids
+
+    def test_opening_project_does_not_remove_layers(self, prj_manager, base_project_path_current, monkeypatch):
+        """Opening a project while an MzS project is open must not treat its layers as duplicates.
+
+        Layout groups legitimately share tables with the same role (e.g. instab_l23 in all the FA groups):
+        the handler connected for the previous project used to remove them during the read.
+        """
+        import contextlib
+
+        from qgis.PyQt.QtCore import QCoreApplication
+
+        monkeypatch.setattr(MzSProjectManager, "_on_layers_added", _REAL_ON_LAYERS_ADDED)
+        monkeypatch.setattr(MzSProjectManager, "init_manager", _REAL_INIT_MANAGER)
+        # record the scheduled removals instead of removing layers in the middle of a project read
+        removed: list[str] = []
+        monkeypatch.setattr(MzSProjectManager, "_remove_duplicate_mzs_layer", lambda _self, lid: removed.append(lid))
+        project = QgsProject.instance()
+        project_file = str(base_project_path_current / "progetto_MS.qgz")
+        try:
+            project.read(project_file)
+            prj_manager.init_manager()  # connects the duplicate-layer handler
+
+            project.read(project_file)
+            QCoreApplication.processEvents()
+
+            assert removed == []
+        finally:
+            with contextlib.suppress(RuntimeError, TypeError):
+                project.layersAdded.disconnect(prj_manager._on_layers_added)

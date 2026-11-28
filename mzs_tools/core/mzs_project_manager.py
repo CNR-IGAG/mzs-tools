@@ -209,6 +209,12 @@ class MzSProjectManager:
             with contextlib.suppress(RuntimeError, TypeError):
                 self.current_project.layersAdded.disconnect(self._on_layers_added)
             self.current_project.layersAdded.connect(self._on_layers_added)
+            # stop the detection when the project is closed: otherwise opening another project fires it
+            # for every loaded layer, and layout groups legitimately share tables with the same role
+            # (init_manager reconnects it once the new project has been read)
+            with contextlib.suppress(RuntimeError, TypeError):
+                self.current_project.cleared.disconnect(self._disconnect_layers_added)
+            self.current_project.cleared.connect(self._disconnect_layers_added)
 
         # load metadata from db if exists
         # self.sm_project_metadata = self.get_sm_project_metadata()
@@ -283,6 +289,10 @@ class MzSProjectManager:
 
         # check relations
         self._check_default_project_relations()
+
+    def _disconnect_layers_added(self) -> None:
+        with contextlib.suppress(RuntimeError, TypeError):
+            self.current_project.layersAdded.disconnect(self._on_layers_added)
 
     def _on_layers_added(self, layers: list) -> None:
         """Detect and schedule removal of any MzS-managed layer that was duplicated by the user."""
