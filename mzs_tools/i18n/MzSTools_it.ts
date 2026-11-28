@@ -825,6 +825,274 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
     </message>
 </context>
 <context>
+    <name>DockSurveyDashboard</name>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="14"/>
+        <source>MzS Tools - Survey data</source>
+        <translation>MzS Tools - Dati delle indagini</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="23"/>
+        <source>Point sites</source>
+        <translation>Siti puntuali</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="33"/>
+        <source>Line sites</source>
+        <translation>Siti lineari</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="40"/>
+        <source>Search site/survey ID…</source>
+        <translation>Cerca ID sito/indagine…</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="50"/>
+        <source>Create a new site by clicking on the map</source>
+        <translation>Crea un nuovo sito facendo clic sulla mappa</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="53"/>
+        <source>New site</source>
+        <translation>Nuovo sito</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="60"/>
+        <source>Zoom to the current site</source>
+        <translation>Zoom sul sito corrente</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="63"/>
+        <source>Zoom</source>
+        <translation>Zoom</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="70"/>
+        <source>Synchronize the tree with the map selection</source>
+        <translation>Sincronizza l'elenco con la selezione in mappa</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="73"/>
+        <source>Sync selection</source>
+        <translation>Sincronizza selezione</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="86"/>
+        <source>Check the surveys of every site and flag the sites with issues (slow with many sites)</source>
+        <translation>Controlla le indagini di tutti i siti e segnala i siti con problemi (lento con molti siti)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="89"/>
+        <source>Site issues</source>
+        <translation>Problemi dei siti</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="102"/>
+        <source>Reload data</source>
+        <translation>Ricarica i dati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="105"/>
+        <source>Refresh</source>
+        <translation>Aggiorna</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="136"/>
+        <source>Data</source>
+        <translation>Dati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="177"/>
+        <source>Save</source>
+        <translation>Salva</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="184"/>
+        <source>Revert</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="191"/>
+        <source>Delete</source>
+        <translation>Elimina</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="725"/>
+        <source>Add child</source>
+        <translation>Aggiungi</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="208"/>
+        <source>Compute the elevation of top and bottom from the site elevation and the depths</source>
+        <translation>Calcola le quote del top e del bottom dalla quota del sito e dalle profondità</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="211"/>
+        <source>Compute elevations</source>
+        <translation>Calcola quote</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="221"/>
+        <source>Survey log</source>
+        <translation>Log dell'indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="229"/>
+        <source>Profile:</source>
+        <translation>Profilo:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="246"/>
+        <source>Export…</source>
+        <translation>Esporta…</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="290"/>
+        <source>Curves</source>
+        <translation>Curve</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="311"/>
+        <source>Add row</source>
+        <translation>Aggiungi riga</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="318"/>
+        <source>Remove row</source>
+        <translation>Rimuovi riga</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.ui" line="325"/>
+        <source>Save curves</source>
+        <translation>Salva curve</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="171"/>
+        <source>ID</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="171"/>
+        <source>Details</source>
+        <translation>Dettagli</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="197"/>
+        <source>Parameter</source>
+        <translation>Parametro</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="200"/>
+        <source>HVSR record</source>
+        <translation>Record HVSR</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="685"/>
+        <source>{} surveys</source>
+        <translation>{} indagini</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="549"/>
+        <source>MzS Tools</source>
+        <translation>MzS Tools</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="549"/>
+        <source>Discard unsaved changes?</source>
+        <translation>Scartare le modifiche non salvate?</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="628"/>
+        <source>Select a site, survey or parameter in the tree.</source>
+        <translation>Seleziona un sito, un'indagine o un parametro nell'elenco.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="693"/>
+        <source>Parameters: {}</source>
+        <translation>Parametri: {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="697"/>
+        <source>Depth range: {:g}–{:g} m</source>
+        <translation>Intervallo di profondità: {:g}–{:g} m</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="720"/>
+        <source>Add survey</source>
+        <translation>Aggiungi indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="722"/>
+        <source>Add parameter</source>
+        <translation>Aggiungi parametro</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="762"/>
+        <source>Grain size [%]</source>
+        <translation>Granulometria [%]</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="787"/>
+        <source>Export survey log</source>
+        <translation>Esporta il log dell'indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="796"/>
+        <source>Survey log exported to {}</source>
+        <translation>Log dell'indagine esportato in {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="798"/>
+        <source>Cannot export the survey log to {}</source>
+        <translation>Impossibile esportare il log dell'indagine in {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="854"/>
+        <source>Invalid number in row {}, column {}</source>
+        <translation>Numero non valido alla riga {}, colonna {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="874"/>
+        <source>Curves saved</source>
+        <translation>Curve salvate</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="936"/>
+        <source>Record saved</source>
+        <translation>Record salvato</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="954"/>
+        <source>Delete record</source>
+        <translation>Elimina record</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="954"/>
+        <source>Delete {}? {} related records will also be deleted.</source>
+        <translation>Eliminare {}? Saranno eliminati anche {} record collegati.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="1030"/>
+        <source>The site elevation and the top/bottom depths are needed to compute the elevations.</source>
+        <translation>Per calcolare le quote servono la quota del sito e le profondità di top e bottom.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="1111"/>
+        <source>Editing layer for table &apos;{}&apos; not found: use &apos;Replace/repair default MzS Tools project layers&apos;</source>
+        <translation>Layer di editing per la tabella '{}' non trovato: usare 'Ripristina/sostituisci i layer di default del progetto MzS Tools'</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="1128"/>
+        <source>Click on the map to place the new site (right click or Esc to cancel)</source>
+        <translation>Fare clic sulla mappa per posizionare il nuovo sito (clic destro o Esc per annullare)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="1130"/>
+        <source>Click the two end points of the new line site on the map (right click or Esc to cancel)</source>
+        <translation>Fare clic sui due estremi del nuovo sito lineare sulla mappa (clic destro o Esc per annullare)</translation>
+    </message>
+</context>
+<context>
     <name>EditMetadataDialog</name>
     <message>
         <location filename="../tb_edit_metadata.py" line="288"/>
@@ -1251,37 +1519,37 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>ExportProjectToStandardAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="495"/>
+        <location filename="../processing/algorithms.py" line="502"/>
         <source>Export MzS Tools project to standard project</source>
         <translation>Esporta progetto MzS Tools in progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="498"/>
+        <location filename="../processing/algorithms.py" line="505"/>
         <source>Export a MzS Tools project (progetto_MS.qgz) to the standard SM project structure. Use batch mode to export several projects.</source>
         <translation>Esporta un progetto MzS Tools (progetto_MS.qgz) nella struttura di progetto standard MS. Usa la modalità batch per esportare più progetti.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="508"/>
+        <location filename="../processing/algorithms.py" line="515"/>
         <source>MzS Tools project file (progetto_MS.qgz)</source>
         <translation>File del progetto MzS Tools (progetto_MS.qgz)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="517"/>
+        <location filename="../processing/algorithms.py" line="524"/>
         <source>Export status</source>
         <translation>Stato dell'esportazione</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="518"/>
+        <location filename="../processing/algorithms.py" line="525"/>
         <source>Exported standard project folder</source>
         <translation>Cartella del progetto standard esportato</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="519"/>
+        <location filename="../processing/algorithms.py" line="526"/>
         <source>ISTAT code</source>
         <translation>Codice ISTAT</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="520"/>
+        <location filename="../processing/algorithms.py" line="527"/>
         <source>Export log file</source>
         <translation>File di log dell'esportazione</translation>
     </message>
@@ -1289,52 +1557,52 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>ExportProjectsInFolderToStandardAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="548"/>
+        <location filename="../processing/algorithms.py" line="559"/>
         <source>Export MzS Tools projects in folder to standard projects</source>
         <translation>Esporta i progetti MzS Tools di una cartella in progetti standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="551"/>
+        <location filename="../processing/algorithms.py" line="562"/>
         <source>Recursively scan a folder for MzS Tools projects and export each of them to the standard SM project structure. Backup folders created by project updates are ignored.</source>
         <translation>Cerca ricorsivamente i progetti MzS Tools in una cartella ed esporta ciascuno di essi nella struttura di progetto standard MS. Le cartelle di backup create dagli aggiornamenti dei progetti vengono ignorate.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="561"/>
+        <location filename="../processing/algorithms.py" line="572"/>
         <source>Root folder to scan for MzS Tools projects</source>
         <translation>Cartella principale in cui cercare i progetti MzS Tools</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="569"/>
+        <location filename="../processing/algorithms.py" line="580"/>
         <source>Exported projects</source>
         <translation>Progetti esportati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="570"/>
+        <location filename="../processing/algorithms.py" line="581"/>
         <source>Skipped projects</source>
         <translation>Progetti saltati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="571"/>
+        <location filename="../processing/algorithms.py" line="582"/>
         <source>Failed projects</source>
         <translation>Progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="572"/>
+        <location filename="../processing/algorithms.py" line="583"/>
         <source>Exported standard project folders</source>
         <translation>Cartelle dei progetti standard esportati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="573"/>
+        <location filename="../processing/algorithms.py" line="584"/>
         <source>Failed project files</source>
         <translation>File dei progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="587"/>
+        <location filename="../processing/algorithms.py" line="598"/>
         <source>No MzS Tools projects found.</source>
         <translation>Nessun progetto MzS Tools trovato.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="608"/>
+        <location filename="../processing/algorithms.py" line="619"/>
         <source>Exported: {0}, skipped: {1}, failed: {2}</source>
         <translation>Esportati: {0}, saltati: {1}, non riusciti: {2}</translation>
     </message>
@@ -1370,52 +1638,52 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>ImportStandardProjectAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="290"/>
+        <location filename="../processing/algorithms.py" line="300"/>
         <source>Create MzS Tools project from standard project</source>
         <translation>Crea progetto MzS Tools da progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="293"/>
+        <location filename="../processing/algorithms.py" line="303"/>
         <source>Create a new MzS Tools project from a standard SM project (shapefiles and CdI_Tabelle survey data). The ISTAT code is detected from the survey site IDs, unless set explicitly. Use batch mode to import several projects.</source>
         <translation>Crea un nuovo progetto MzS Tools a partire da un progetto standard MS (shapefile e dati delle indagini CdI_Tabelle). Il codice ISTAT viene individuato dagli identificativi dei siti di indagine, se non specificato esplicitamente. Usa la modalità batch per importare più progetti.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="304"/>
+        <location filename="../processing/algorithms.py" line="314"/>
         <source>Standard project folder</source>
         <translation>Cartella del progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="309"/>
+        <location filename="../processing/algorithms.py" line="319"/>
         <source>ISTAT code of the municipality (empty: detect from the survey sites)</source>
         <translation>Codice ISTAT del comune (vuoto: individuato dai siti di indagine)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="317"/>
+        <location filename="../processing/algorithms.py" line="327"/>
         <source>Folder with the survey data CSV files (empty: &apos;CSV&apos; subfolder of the standard project)</source>
         <translation>Cartella dei file CSV dei dati delle indagini (vuoto: sottocartella 'CSV' del progetto standard)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="326"/>
+        <location filename="../processing/algorithms.py" line="336"/>
         <source>Import status</source>
         <translation>Stato dell'importazione</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="327"/>
+        <location filename="../processing/algorithms.py" line="337"/>
         <source>New project folder</source>
         <translation>Cartella del nuovo progetto</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="328"/>
+        <location filename="../processing/algorithms.py" line="338"/>
         <source>ISTAT code</source>
         <translation>Codice ISTAT</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="329"/>
+        <location filename="../processing/algorithms.py" line="339"/>
         <source>Survey data source</source>
         <translation>Fonte dei dati delle indagini</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="330"/>
+        <location filename="../processing/algorithms.py" line="340"/>
         <source>Import log file</source>
         <translation>File di log dell'importazione</translation>
     </message>
@@ -1423,52 +1691,52 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>ImportStandardProjectsInFolderAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="364"/>
+        <location filename="../processing/algorithms.py" line="376"/>
         <source>Create MzS Tools projects from standard projects in folder</source>
         <translation>Crea progetti MzS Tools dai progetti standard di una cartella</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="367"/>
+        <location filename="../processing/algorithms.py" line="379"/>
         <source>Recursively scan a folder for standard SM projects (folders containing an &apos;Indagini&apos; subfolder) and create a new MzS Tools project from each of them. The ISTAT code is detected from the survey site IDs and the survey data CSV files are searched in the &apos;CSV&apos; subfolder of each standard project. The output folder and MzS Tools projects are not scanned.</source>
         <translation>Cerca ricorsivamente i progetti standard MS in una cartella (cartelle che contengono una sottocartella 'Indagini') e crea un nuovo progetto MzS Tools da ciascuno di essi. Il codice ISTAT viene individuato dagli identificativi dei siti di indagine e i file CSV dei dati delle indagini vengono cercati nella sottocartella 'CSV' di ciascun progetto standard. La cartella di output e i progetti MzS Tools non vengono esaminati.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="379"/>
+        <location filename="../processing/algorithms.py" line="391"/>
         <source>Root folder to scan for standard projects</source>
         <translation>Cartella principale in cui cercare i progetti standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="387"/>
+        <location filename="../processing/algorithms.py" line="399"/>
         <source>Created projects</source>
         <translation>Progetti creati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="388"/>
+        <location filename="../processing/algorithms.py" line="400"/>
         <source>Skipped projects</source>
         <translation>Progetti saltati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="389"/>
+        <location filename="../processing/algorithms.py" line="401"/>
         <source>Failed projects</source>
         <translation>Progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="390"/>
+        <location filename="../processing/algorithms.py" line="402"/>
         <source>New project folders</source>
         <translation>Cartelle dei nuovi progetti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="391"/>
+        <location filename="../processing/algorithms.py" line="403"/>
         <source>Failed standard project folders</source>
         <translation>Cartelle dei progetti standard non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="405"/>
+        <location filename="../processing/algorithms.py" line="417"/>
         <source>No standard projects found.</source>
         <translation>Nessun progetto standard trovato.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="435"/>
+        <location filename="../processing/algorithms.py" line="447"/>
         <source>Created: {0}, skipped: {1}, failed: {2}</source>
         <translation>Creati: {0}, saltati: {1}, non riusciti: {2}</translation>
     </message>
@@ -1504,32 +1772,32 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>MzSProjectManager</name>
     <message>
-        <location filename="../core/mzs_project_manager.py" line="1786"/>
+        <location filename="../core/mzs_project_manager.py" line="1770"/>
         <source>Error connecting to db! {self.db_path}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/mzs_project_manager.py" line="1405"/>
+        <location filename="../core/mzs_project_manager.py" line="1389"/>
         <source>Project upgrades completed! Project upgraded to version</source>
         <translation>Aggiornamento del progetto effettuato! Progetto aggiornato alla versione</translation>
     </message>
     <message>
-        <location filename="../core/mzs_project_manager.py" line="1874"/>
+        <location filename="../core/mzs_project_manager.py" line="1858"/>
         <source>Database upgrades completed! Database upgraded to version</source>
         <translation>Aggiornamento del database effettuato! Database aggiornato alla versione</translation>
     </message>
     <message>
-        <location filename="../core/mzs_project_manager.py" line="1265"/>
+        <location filename="../core/mzs_project_manager.py" line="1249"/>
         <source>Project update in progress. Please wait...</source>
         <translation>Aggiornamento del progetto in corso. Attendere...</translation>
     </message>
     <message>
-        <location filename="../core/mzs_project_manager.py" line="321"/>
+        <location filename="../core/mzs_project_manager.py" line="332"/>
         <source>Required MzS Tools layers cannot be duplicated: layer &apos;{layer_name}&apos; has been removed</source>
         <translation>I layer richiesti da MzS Tools non possono essere duplicati: il layer '{layer_name}' è stato rimosso</translation>
     </message>
     <message>
-        <location filename="../core/mzs_project_manager.py" line="1412"/>
+        <location filename="../core/mzs_project_manager.py" line="1396"/>
         <source>  Project version &lt; 2.0.0 was completely cleared and rebuilt!</source>
         <translation>  Il progetto con versione &lt; 2.0.0 è stato completamente svuotato e ricostruito!</translation>
     </message>
@@ -1537,17 +1805,17 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>MzSTools</name>
     <message>
-        <location filename="../mzs_tools.py" line="381"/>
+        <location filename="../mzs_tools.py" line="400"/>
         <source>&amp;MzS Tools</source>
         <translation>&amp;MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="168"/>
+        <location filename="../mzs_tools.py" line="171"/>
         <source>New project</source>
         <translation>Nuovo progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="305"/>
+        <location filename="../mzs_tools.py" line="308"/>
         <source>Import project folder from geodatabase</source>
         <translation>Importa dati da un progetto esistente</translation>
     </message>
@@ -1582,17 +1850,17 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Aiuto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="237"/>
+        <location filename="../mzs_tools.py" line="240"/>
         <source>Edit project metadata</source>
         <translation>Modifica i metadati del progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="331"/>
+        <location filename="../mzs_tools.py" line="344"/>
         <source>MzS Tools Settings</source>
         <translation>Impostazioni di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="641"/>
+        <location filename="../mzs_tools.py" line="669"/>
         <source>Warning</source>
         <translation>Attenzione</translation>
     </message>
@@ -1607,7 +1875,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Non è al momento possibile rinominare un layer richiesto dal plugin MzS Tools! Si prega di ritornare al nome precedente per evitare possibili problemi.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="352"/>
+        <location filename="../mzs_tools.py" line="365"/>
         <source>MzS Tools Help</source>
         <translation>Aiuto di MzS Tools</translation>
     </message>
@@ -1617,12 +1885,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">ATTENZIONE!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="470"/>
+        <location filename="../mzs_tools.py" line="489"/>
         <source>Close the current project before creating a new one.</source>
         <translation>Chiudi il progetto corrente prima di crearne uno nuovo.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="492"/>
+        <location filename="../mzs_tools.py" line="511"/>
         <source>Error during project creation</source>
         <translation>Errore durante la creazione del progetto</translation>
     </message>
@@ -1637,12 +1905,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Il progetto è stato creato correttamente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="746"/>
+        <location filename="../mzs_tools.py" line="779"/>
         <source>MzS Tools - Project Update</source>
         <translation>MzS Tools - Aggiornamento del progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="879"/>
+        <location filename="../mzs_tools.py" line="912"/>
         <source>MzS Tools</source>
         <translation></translation>
     </message>
@@ -1652,12 +1920,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Il tool deve essere utilizzato all'interno di un progetto di MS aperto!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="750"/>
+        <location filename="../mzs_tools.py" line="783"/>
         <source>Do you want to proceed?</source>
         <translation>Vuoi proseguire?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="771"/>
+        <location filename="../mzs_tools.py" line="804"/>
         <source>It is possible to cancel the update process and continue using the current project version, but it is highly recommended to proceed with the update to avoid possible issues.
 The QGIS project content (layers, styles, symbols, print layout) will be updated to the latest plugin version.
 The database will be updated if necessary but all data will be preserved.
@@ -1668,107 +1936,107 @@ Il database sarà aggiornato se necessario, ma tutti i dati verranno conservati.
 Il progetto corrente verrà salvato in una cartella di backup prima dell'aggiornamento.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="164"/>
+        <location filename="../mzs_tools.py" line="167"/>
         <source>Tools for managing MzS Tools project and database</source>
         <translation>Strumenti per la gestione del progetto e del database di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="168"/>
+        <location filename="../mzs_tools.py" line="171"/>
         <source>Create a new MzS Tools project for the provided municipality</source>
         <translation>Crea un nuovo progetto MzS Tools per il comune selezionato</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="179"/>
+        <location filename="../mzs_tools.py" line="182"/>
         <source>Open a &apos;Standard MS&apos; project</source>
         <translation>Apri un progetto basato su 'Standard MS'</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="179"/>
+        <location filename="../mzs_tools.py" line="182"/>
         <source>Open an existing &apos;Standard MS&apos; project and import the data in a new MzS Tools project</source>
         <translation>Apre un progetto esistente basato sugli 'Standard MS' ed importa i dati in un nuovo progetto MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="205"/>
+        <location filename="../mzs_tools.py" line="208"/>
         <source>Backup database</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="205"/>
+        <location filename="../mzs_tools.py" line="208"/>
         <source>Backup the current MzS Tools project database</source>
         <translation>Effettua un backup del database per il progetto corrente di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="215"/>
+        <location filename="../mzs_tools.py" line="218"/>
         <source>Backup project</source>
         <translation>Backup progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="215"/>
+        <location filename="../mzs_tools.py" line="218"/>
         <source>Backup the entire MzS Tools project</source>
         <translation>Effettua un backup dell'intero progetto di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="225"/>
+        <location filename="../mzs_tools.py" line="228"/>
         <source>Check file attachments</source>
         <translation>Controllo dei file allegati</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="225"/>
+        <location filename="../mzs_tools.py" line="228"/>
         <source>Check, collect and consolidate file attachments</source>
         <translation>Controlla, raccogli e sistema i file allegati</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="252"/>
+        <location filename="../mzs_tools.py" line="255"/>
         <source>Tools for managing MzS Tools QGIS layers</source>
         <translation>Strumenti per la gestione dei layer QGIS di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="255"/>
+        <location filename="../mzs_tools.py" line="258"/>
         <source>Check the integrity of the current MzS Tools QGIS project</source>
         <translation>Controlla l'integrità del progetto QGIS corrente di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="255"/>
+        <location filename="../mzs_tools.py" line="258"/>
         <source>Check the current MzS Tools QGIS project for common issues</source>
         <translation>Effettua un controllo del progetto QGIS corrente per individuare errori comuni</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="265"/>
+        <location filename="../mzs_tools.py" line="268"/>
         <source>Replace/repair default MzS Tools project layers</source>
         <translation>Ripristina/sostituisci i layer di default del progetto MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="265"/>
+        <location filename="../mzs_tools.py" line="268"/>
         <source>Replace or repair the default MzS Tools project layers to fix common issues</source>
         <translation>Ripristina o sostituisci i layer di default del progetto MzS Tools per risolvere problemi comuni</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="276"/>
+        <location filename="../mzs_tools.py" line="279"/>
         <source>Load default MzS Tools print layouts</source>
         <translation>Carica i layout di stampa di default di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="276"/>
+        <location filename="../mzs_tools.py" line="279"/>
         <source>Load the default MzS Tools print layouts, existing layouts will be preserved</source>
         <translation>Carica i layout di stampa di default di MzS Tools, i layout esistenti verranno conservati</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="289"/>
+        <location filename="../mzs_tools.py" line="292"/>
         <source>Load WMS/WFS services</source>
         <translation>Carica servizi WMS/WFS</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="289"/>
+        <location filename="../mzs_tools.py" line="292"/>
         <source>Load useful OGC services (such as regional CTR and MS services) in the current project</source>
         <translation>Carica servizi OGC utili (quali CTR regionali e servizi MS) nel progetto corrente</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="313"/>
+        <location filename="../mzs_tools.py" line="316"/>
         <source>Export data to Ms standard data structure</source>
         <translation>Esporta i dati in una struttura conforme agli Standard MS</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="416"/>
+        <location filename="../mzs_tools.py" line="435"/>
         <source>This tool allows to open an existing Seismic Microzonation project based on italian &apos;Standard MS&apos; by creating a new MzS Tools project for the provided municipality and then importing the data from the &apos;Standard MS&apos; project.
 
 The original project data format must be: 
@@ -1783,22 +2051,22 @@ Il formato dei dati del progetto originale deve essere:
 - Shapefiles (layer vettoriali quali 'Instab', 'Geotec', ecc.)</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="812"/>
+        <location filename="../mzs_tools.py" line="845"/>
         <source>MzS Tools - Project Issues</source>
         <translation>MzS Tools Problemi nel progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="524"/>
+        <location filename="../mzs_tools.py" line="543"/>
         <source>No issues found in the current project.</source>
         <translation>Nessun problema rilevato nel progetto corrente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="532"/>
+        <location filename="../mzs_tools.py" line="551"/>
         <source>MzS Tools - Load default print layouts</source>
         <translation>MzS Tools - Carica i layout di stampa di default</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="532"/>
+        <location filename="../mzs_tools.py" line="551"/>
         <source>Load the default MzS Tools print layouts. The existing layouts will be preserved.
 
 Do you want to proceed?</source>
@@ -1807,17 +2075,17 @@ Do you want to proceed?</source>
 Vuoi procedere?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="542"/>
+        <location filename="../mzs_tools.py" line="561"/>
         <source>Print layouts loaded.</source>
         <translation>Layout di stampa caricati.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="564"/>
+        <location filename="../mzs_tools.py" line="583"/>
         <source>Warning!</source>
         <translation>Attenzione!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="565"/>
+        <location filename="../mzs_tools.py" line="584"/>
         <source>The project already contains &apos;Indagini&apos; data (siti, indagini, parametri, curve).
 
 The imported data numeric IDs (and composite ID such as &apos;ID_SPU&apos;, &apos;ID_INDPU&apos;, etc.), will be different from the original data.
@@ -1830,17 +2098,17 @@ Gli ID numerici dei dati importati (e gli ID composti quali 'ID_SPU', 'ID_INDPU'
 Per conservare gli ID originali è necessario utilizzare un progetto vuoto, oppure eliminare tutti i dati delle indagini puntuali e lineari prima di procedere all'importazione.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="792"/>
+        <location filename="../mzs_tools.py" line="825"/>
         <source>Project update cancelled! Most of the plugin functionality will be disabled until the project is updated. It is highly recommended to update the project to avoid possible issues.</source>
         <translation>Aggiornamento del progetto annullato! La maggior parte delle funzionalità del plugin verranno disabilitate. E' fortemente consigliato procedere all'aggiornamento per evitare possibili problemi.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="796"/>
+        <location filename="../mzs_tools.py" line="829"/>
         <source>Update project</source>
         <translation>Aggiorna progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="813"/>
+        <location filename="../mzs_tools.py" line="846"/>
         <source>Some issues have been found in the current MzS Tools project.
 
 It is suggested to use the &apos;Replace/repair layers&apos; function in the MzS Tools toolbar to try to solve the issues.</source>
@@ -1849,62 +2117,62 @@ It is suggested to use the &apos;Replace/repair layers&apos; function in the MzS
 Utilizzare gli strumenti per la gestione dei layer nella toolbar di MzS Tools per provare a risolverli.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="747"/>
+        <location filename="../mzs_tools.py" line="780"/>
         <source>The project will be updated from version</source>
         <translation>Il progetto verrà aggiornato dalla versione</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="748"/>
+        <location filename="../mzs_tools.py" line="781"/>
         <source>to version</source>
         <translation>alla versione</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="621"/>
+        <location filename="../mzs_tools.py" line="649"/>
         <source>Select backup directory</source>
         <translation>Seleziona la cartella in cui effettuare il backup</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="654"/>
+        <location filename="../mzs_tools.py" line="682"/>
         <source>Project backup created in:</source>
         <translation>Backup del progetto creato in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="609"/>
+        <location filename="../mzs_tools.py" line="637"/>
         <source>Error during database backup:</source>
         <translation>Errore durante il backup del database:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="842"/>
+        <location filename="../mzs_tools.py" line="875"/>
         <source>MzS Tools error</source>
         <translation>Errore di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="616"/>
+        <location filename="../mzs_tools.py" line="644"/>
         <source>Database backup created in:</source>
         <translation>Backup del database creato in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="632"/>
+        <location filename="../mzs_tools.py" line="660"/>
         <source>The backup directory cannot be the same as the project directory. Select a different directory.</source>
         <translation>Il percorso del backup non può essere lo stesso di quello del progetto. Seleziona una cartella differente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="638"/>
+        <location filename="../mzs_tools.py" line="666"/>
         <source>The selected directory seems to contain an MzS Tools project. Select a different directory.</source>
         <translation>La cartella selezionata sembra contenere un progetto di MzS Tools. Seleziona una cartella differente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="647"/>
+        <location filename="../mzs_tools.py" line="675"/>
         <source>Error during project backup:</source>
         <translation>Errore durante il backup del progetto:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="464"/>
+        <location filename="../mzs_tools.py" line="483"/>
         <source>Project created successfully in:</source>
         <translation>Progetto creato correttamente in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="327"/>
+        <location filename="../mzs_tools.py" line="340"/>
         <source>Additional Tools and Plugin Info</source>
         <translation>Strumenti Aggiuntivi e Informazioni sul Plugin</translation>
     </message>
@@ -1919,7 +2187,7 @@ Utilizzare gli strumenti per la gestione dei layer nella toolbar di MzS Tools pe
         <translation type="obsolete">Controlla ed installa le librerie Python richieste per l'accesso ai database Access</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="879"/>
+        <location filename="../mzs_tools.py" line="912"/>
         <source>Python dependencies for Access database support are missing.
 
 You can install them using the &apos;Manage Python Dependencies&apos; tool.
@@ -1936,32 +2204,32 @@ Nota: Dovrai anche installare Java JRE sul tuo sistema per abilitare l'accesso a
 Sei sicuro di voler procedere?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="838"/>
+        <location filename="../mzs_tools.py" line="871"/>
         <source>An error occurred during project update.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="841"/>
+        <location filename="../mzs_tools.py" line="874"/>
         <source>You can can find a backup of the project in: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="858"/>
+        <location filename="../mzs_tools.py" line="891"/>
         <source>Python dependencies are available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="864"/>
+        <location filename="../mzs_tools.py" line="897"/>
         <source>Some Python dependencies are missing. Use the &apos;Manage Python Dependencies&apos; tool or QPIP plugin to install them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="897"/>
+        <location filename="../mzs_tools.py" line="930"/>
         <source>Dependencies Available</source>
         <translation>Dipendenze Rilevate</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="897"/>
+        <location filename="../mzs_tools.py" line="930"/>
         <source>Python dependencies are already installed and available.
 
 Do you want to reinstall them anyway?</source>
@@ -1970,22 +2238,22 @@ Do you want to reinstall them anyway?</source>
 Vuoi reinstallarle comunque?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="341"/>
+        <location filename="../mzs_tools.py" line="354"/>
         <source>Check Plugin Dependencies</source>
         <translation>Controllo Dipendenze Plugin</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="341"/>
+        <location filename="../mzs_tools.py" line="354"/>
         <source>Check Python dependencies and Java JVM for Access database support</source>
         <translation>Controlla l'installazione delle librerie Python e della JVM per l'accesso ai database Access</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="678"/>
+        <location filename="../mzs_tools.py" line="706"/>
         <source>Python dependencies</source>
         <translation>Dipendenze Python</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="682"/>
+        <location filename="../mzs_tools.py" line="710"/>
         <source>Connection to Access test database successful</source>
         <translation>Connessione al database Access riuscita</translation>
     </message>
@@ -2005,12 +2273,12 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="702"/>
+        <location filename="../mzs_tools.py" line="730"/>
         <source>MzS Tools - Dependency Manager</source>
         <translation>MzS Tools - Manager Dipendenze</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="695"/>
+        <location filename="../mzs_tools.py" line="723"/>
         <source>All dependencies are installed and the connection to Access database is successful.
 
 </source>
@@ -2019,7 +2287,7 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="702"/>
+        <location filename="../mzs_tools.py" line="730"/>
         <source>Some dependencies are missing or the connection to Access database failed.
 
 </source>
@@ -2028,12 +2296,12 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="680"/>
+        <location filename="../mzs_tools.py" line="708"/>
         <source>Java JRE v. 11 or later</source>
         <translation>Java JRE v. 11 o successiva</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="688"/>
+        <location filename="../mzs_tools.py" line="716"/>
         <source>
 
 Java JRE (v. 11 or later) was not detected.
@@ -2048,29 +2316,39 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="192"/>
+        <location filename="../mzs_tools.py" line="195"/>
         <source>Merge MzS Tools projects</source>
         <translation>Unisci progetti MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="192"/>
+        <location filename="../mzs_tools.py" line="195"/>
         <source>Create a new multi-municipality MzS Tools project by merging existing projects</source>
         <translation>Crea un nuovo progetto MzS Tools multi-comunale unendo progetti esistenti</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="598"/>
+        <location filename="../mzs_tools.py" line="626"/>
         <source>This tool is not available for multi-municipality projects.</source>
         <translation>Questo strumento non è disponibile per i progetti multi-comunali.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="762"/>
+        <location filename="../mzs_tools.py" line="795"/>
         <source>Changes to be applied:</source>
         <translation>Modifiche da applicare:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="764"/>
+        <location filename="../mzs_tools.py" line="797"/>
         <source>  Project version &lt; 2.0.0 will be completely cleared and rebuilt!</source>
         <translation>  Il progetto con versione &lt; 2.0.0 verrà completamente svuotato e ricostruito!</translation>
+    </message>
+    <message>
+        <location filename="../mzs_tools.py" line="324"/>
+        <source>Survey data dashboard</source>
+        <translation>Cruscotto dati delle indagini</translation>
+    </message>
+    <message>
+        <location filename="../mzs_tools.py" line="324"/>
+        <source>Browse and edit sites, surveys and parameters, with survey log graphs</source>
+        <translation>Consulta e modifica siti, indagini e parametri, con i log grafici delle indagini</translation>
     </message>
 </context>
 <context>
@@ -2138,110 +2416,660 @@ Consulta il manuale del plugin per ulteriori informazioni.
     </message>
 </context>
 <context>
+    <name>RecordEditor</name>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="152"/>
+        <source>Invalid number</source>
+        <translation>Numero non valido</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="163"/>
+        <source>Invalid integer</source>
+        <translation>Numero intero non valido</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="270"/>
+        <source>Choose file</source>
+        <translation>Scegli file</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="274"/>
+        <source>Open file</source>
+        <translation>Apri file</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="278"/>
+        <source>Clear</source>
+        <translation>Cancella</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="477"/>
+        <source>Cannot change the type of a record that has child records: the ID would change and orphan them</source>
+        <translation>Impossibile cambiare il tipo di un record con record collegati: l'ID cambierebbe e i record collegati resterebbero orfani</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="517"/>
+        <source>Select file</source>
+        <translation>Seleziona file</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="533"/>
+        <source>File already exists</source>
+        <translation>File già esistente</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="533"/>
+        <source>The file &apos;{}&apos; already exists in the project attachments. Overwrite it?</source>
+        <translation>Il file '{}' esiste già negli allegati del progetto. Sovrascriverlo?</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="546"/>
+        <source>Error</source>
+        <translation>Errore</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="546"/>
+        <source>Unable to copy the file: {}</source>
+        <translation>Impossibile copiare il file: {}</translation>
+    </message>
+</context>
+<context>
+    <name>SurveyLog</name>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="83"/>
+        <source>No lithology strata recorded</source>
+        <translation>Nessuno strato litologico registrato</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="84"/>
+        <source>Stratum with missing depth</source>
+        <translation>Strato con profondità mancante</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="85"/>
+        <source>Stratum with top deeper than bottom</source>
+        <translation>Strato con top più profondo del bottom</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="86"/>
+        <source>Unknown lithology code</source>
+        <translation>Codice litologico sconosciuto</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="87"/>
+        <source>First stratum does not start at the top of the survey</source>
+        <translation>Il primo strato non inizia al top dell'indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="90"/>
+        <source>Overlapping strata</source>
+        <translation>Strati sovrapposti</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="91"/>
+        <source>Gap between strata</source>
+        <translation>Lacuna tra gli strati</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="92"/>
+        <source>Strata extend beyond the bottom of the survey</source>
+        <translation>Gli strati superano il bottom dell'indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="93"/>
+        <source>Strata end above the bottom of the survey</source>
+        <translation>Gli strati terminano sopra il bottom dell'indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="94"/>
+        <source>Attached file not found</source>
+        <translation>File allegato non trovato</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="95"/>
+        <source>No parameters recorded for this survey</source>
+        <translation>Nessun parametro registrato per questa indagine</translation>
+    </message>
+</context>
+<context>
+    <name>SurveyLogView</name>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="141"/>
+        <source>No depth data for this survey</source>
+        <translation>Nessun dato di profondità per questa indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="225"/>
+        <source>Lithology</source>
+        <translation>Litologia</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="228"/>
+        <source>from {}</source>
+        <translation>da {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="250"/>
+        <source>From survey {}</source>
+        <translation>Dall'indagine {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="299"/>
+        <source>Water table: {} m</source>
+        <translation>Falda: {} m</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="390"/>
+        <source>Gravel</source>
+        <translation>Ghiaia</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="390"/>
+        <source>Sand</source>
+        <translation>Sabbia</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="390"/>
+        <source>Silt</source>
+        <translation>Limo</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="390"/>
+        <source>Clay</source>
+        <translation>Argilla</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/log_view.py" line="391"/>
+        <source>Grain size [%]</source>
+        <translation>Granulometria [%]</translation>
+    </message>
+</context>
+<context>
+    <name>SurveyRepository</name>
+    <message>
+        <location filename="../gui/survey_dashboard/repository.py" line="229"/>
+        <source>Record not found</source>
+        <translation>Record non trovato</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/repository.py" line="362"/>
+        <source>Editing layer for table &apos;{}&apos; not found: use &apos;Replace/repair default MzS Tools project layers&apos;</source>
+        <translation>Layer di editing per la tabella '{}' non trovato: usare 'Ripristina/sostituisci i layer di default del progetto MzS Tools'</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/repository.py" line="370"/>
+        <source>Layer &apos;{}&apos; has unsaved edits: save or discard them before editing from the dashboard</source>
+        <translation>Il layer '{}' ha modifiche non salvate: salvarle o scartarle prima di modificare dal cruscotto</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/repository.py" line="383"/>
+        <source>Cannot start editing layer &apos;{}&apos;</source>
+        <translation>Impossibile avviare la modifica del layer '{}'</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/repository.py" line="408"/>
+        <source>Record {} not found in layer &apos;{}&apos;</source>
+        <translation>Record {} non trovato nel layer '{}'</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/repository.py" line="423"/>
+        <source>Invalid numeric value for field &apos;{}&apos;: {}</source>
+        <translation>Valore numerico non valido per il campo '{}': {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/repository.py" line="488"/>
+        <source>Field &apos;{}&apos; not found in layer &apos;{}&apos;</source>
+        <translation>Campo '{}' non trovato nel layer '{}'</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/repository.py" line="556"/>
+        <source>Cannot add a feature to layer &apos;{}&apos;</source>
+        <translation>Impossibile aggiungere un elemento al layer '{}'</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/repository.py" line="477"/>
+        <source>Record {} not found in table &apos;{}&apos;</source>
+        <translation>Record {} non trovato nella tabella '{}'</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/repository.py" line="512"/>
+        <source>Cannot delete record {} from layer &apos;{}&apos;</source>
+        <translation>Impossibile eliminare il record {} dal layer '{}'</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/repository.py" line="591"/>
+        <source>File not found</source>
+        <translation>File non trovato</translation>
+    </message>
+</context>
+<context>
+    <name>SurveySchema</name>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Point site</source>
+        <translation>Sito puntuale</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Site ID</source>
+        <translation>ID sito</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Province code</source>
+        <translation>Codice provincia</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Municipality code</source>
+        <translation>Codice comune</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>X coordinate</source>
+        <translation>Coordinata X</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Y coordinate</source>
+        <translation>Coordinata Y</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Coordinates identification mode</source>
+        <translation>Modalità ident. coord.</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Coordinates mode description</source>
+        <translation>Descr. modalità coord.</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Elevation a.s.l. (m)</source>
+        <translation>Quota s.l.m. (m)</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Elevation mode</source>
+        <translation>Modalità quota</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Address</source>
+        <translation>Indirizzo</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Site date</source>
+        <translation>Data sito</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Site notes</source>
+        <translation>Note sito</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Line site</source>
+        <translation>Sito lineare</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>A point X coordinate</source>
+        <translation>Coord. X punto A</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>A point Y coordinate</source>
+        <translation>Coord. Y punto A</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>B point X coordinate</source>
+        <translation>Coord. X punto B</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>B point Y coordinate</source>
+        <translation>Coord. Y punto B</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>A point elevation a.s.l. (m)</source>
+        <translation>Quota punto A (m)</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>B point elevation a.s.l. (m)</source>
+        <translation>Quota punto B (m)</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Point survey</source>
+        <translation>Indagine puntuale</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Survey ID</source>
+        <translation>ID indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Survey class</source>
+        <translation>Classe indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Survey type</source>
+        <translation>Tipo indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Top depth (m)</source>
+        <translation>Profondità top (m)</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Bottom depth (m)</source>
+        <translation>Profondità bottom (m)</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Thickness (m)</source>
+        <translation>Spessore (m)</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Top elevation a.s.l. (m)</source>
+        <translation>Quota top s.l.m. (m)</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Bottom elevation a.s.l. (m)</source>
+        <translation>Quota bottom s.l.m. (m)</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Survey date</source>
+        <translation>Data indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Original survey ID</source>
+        <translation>ID indagine originale</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Original archive</source>
+        <translation>Archivio originale</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Document page</source>
+        <translation>Pagina documento</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Survey document</source>
+        <translation>Documento indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Survey notes</source>
+        <translation>Note indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Line survey</source>
+        <translation>Indagine lineare</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Point parameter</source>
+        <translation>Parametro puntuale</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Parameter ID</source>
+        <translation>ID parametro</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Parameter type</source>
+        <translation>Tipo parametro</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Value</source>
+        <translation>Valore</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Measure reliability</source>
+        <translation>Attendibilità misura</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Curves table file</source>
+        <translation>File tabella curve</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Parameter date</source>
+        <translation>Data parametro</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Parameter notes</source>
+        <translation>Note parametro</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Line parameter</source>
+        <translation>Parametro lineare</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>HVSR record</source>
+        <translation>Record HVSR</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Quality</source>
+        <translation>Qualità</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>HVSR type</source>
+        <translation>Tipo HVSR</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>F0</source>
+        <translation>F0</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>A0</source>
+        <translation>A0</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>F1</source>
+        <translation>F1</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>A1</source>
+        <translation>A1</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>F2</source>
+        <translation>F2</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>A2</source>
+        <translation>A2</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>F3</source>
+        <translation>F3</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>A3</source>
+        <translation>A3</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Fr</source>
+        <translation>Fr</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Ar</source>
+        <translation>Ar</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Curve point</source>
+        <translation>Punto della curva</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Curve condition</source>
+        <translation>Condizione curva</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>X variable</source>
+        <translation>Variabile X</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/schema.py" line="62"/>
+        <source>Y variable</source>
+        <translation>Variabile Y</translation>
+    </message>
+</context>
+<context>
     <name>UpdateProjectAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="101"/>
+        <location filename="../processing/algorithms.py" line="113"/>
         <source>Update MzS Tools project</source>
         <translation>Aggiorna progetto MzS Tools</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="104"/>
+        <location filename="../processing/algorithms.py" line="116"/>
         <source>Update a MzS Tools project (progetto_MS.qgz) to the current plugin version. Use batch mode to update several projects.</source>
         <translation>Aggiorna un progetto MzS Tools (progetto_MS.qgz) alla versione corrente del plugin. Usa la modalità batch per aggiornare più progetti.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="114"/>
+        <location filename="../processing/algorithms.py" line="126"/>
         <source>MzS Tools project file (progetto_MS.qgz)</source>
         <translation>File del progetto MzS Tools (progetto_MS.qgz)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="123"/>
+        <location filename="../processing/algorithms.py" line="135"/>
         <source>Update status</source>
         <translation>Stato dell'aggiornamento</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="124"/>
+        <location filename="../processing/algorithms.py" line="136"/>
         <source>Project version before the update</source>
         <translation>Versione del progetto prima dell'aggiornamento</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="125"/>
+        <location filename="../processing/algorithms.py" line="137"/>
         <source>Project version after the update</source>
         <translation>Versione del progetto dopo l'aggiornamento</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="126"/>
+        <location filename="../processing/algorithms.py" line="138"/>
         <source>Backup folder</source>
         <translation>Cartella di backup</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="139"/>
+        <source>Project folder</source>
+        <translation type="unfinished">Cartella progetto</translation>
     </message>
 </context>
 <context>
     <name>UpdateProjectsInFolderAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="152"/>
+        <location filename="../processing/algorithms.py" line="166"/>
         <source>Update MzS Tools projects in folder</source>
         <translation>Aggiorna i progetti MzS Tools di una cartella</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="155"/>
+        <location filename="../processing/algorithms.py" line="169"/>
         <source>Recursively scan a folder for MzS Tools projects and update each of them to the current plugin version. Backup folders created by previous updates are ignored.</source>
         <translation>Cerca ricorsivamente i progetti MzS Tools in una cartella e aggiorna ciascuno di essi alla versione corrente del plugin. Le cartelle di backup create dagli aggiornamenti precedenti vengono ignorate.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="165"/>
+        <location filename="../processing/algorithms.py" line="179"/>
         <source>Root folder to scan for MzS Tools projects</source>
         <translation>Cartella principale in cui cercare i progetti MzS Tools</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="173"/>
+        <location filename="../processing/algorithms.py" line="187"/>
         <source>Updated projects</source>
         <translation>Progetti aggiornati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="174"/>
+        <location filename="../processing/algorithms.py" line="188"/>
         <source>Projects already up to date</source>
         <translation>Progetti già aggiornati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="175"/>
+        <location filename="../processing/algorithms.py" line="189"/>
         <source>Skipped projects</source>
         <translation>Progetti saltati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="176"/>
+        <location filename="../processing/algorithms.py" line="190"/>
         <source>Failed projects</source>
         <translation>Progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="177"/>
+        <location filename="../processing/algorithms.py" line="191"/>
         <source>Failed project files</source>
         <translation>File dei progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="189"/>
+        <location filename="../processing/algorithms.py" line="204"/>
         <source>No MzS Tools projects found.</source>
         <translation>Nessun progetto MzS Tools trovato.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="209"/>
+        <location filename="../processing/algorithms.py" line="224"/>
         <source>Updated: {0}, already up to date: {1}, skipped: {2}, failed: {3}</source>
         <translation>Aggiornati: {0}, già aggiornati: {1}, saltati: {2}, non riusciti: {3}</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="192"/>
+        <source>Scanned folder</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>_MzSProjectUpdateAlgorithmBase</name>
     <message>
-        <location filename="../processing/algorithms.py" line="76"/>
+        <location filename="../processing/algorithms.py" line="88"/>
         <source>Project management</source>
         <translation>Gestione progetti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="82"/>
+        <location filename="../processing/algorithms.py" line="94"/>
         <source>Create a backup copy of the project before updating</source>
         <translation>Crea una copia di backup del progetto prima dell'aggiornamento</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="89"/>
+        <location filename="../processing/algorithms.py" line="101"/>
         <source>Before updating, a backup folder named &lt;project&gt;_backup_v&lt;version&gt;_&lt;timestamp&gt; is created next to each project. Projects older than 2.0.0 are skipped and must be updated by opening them in QGIS. The project currently open in QGIS is skipped.</source>
         <translation>Prima dell'aggiornamento, accanto a ciascun progetto viene creata una cartella di backup denominata &lt;progetto&gt;_backup_v&lt;versione&gt;_&lt;data_ora&gt;. I progetti con versione precedente alla 2.0.0 vengono saltati e devono essere aggiornati aprendoli in QGIS. Il progetto attualmente aperto in QGIS viene saltato.</translation>
     </message>
@@ -2249,22 +3077,22 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>_StandardProjectExportAlgorithmBase</name>
     <message>
-        <location filename="../processing/algorithms.py" line="450"/>
+        <location filename="../processing/algorithms.py" line="463"/>
         <source>Standard project export</source>
         <translation>Esportazione in progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="456"/>
+        <location filename="../processing/algorithms.py" line="469"/>
         <source>Output folder for the exported standard projects</source>
         <translation>Cartella di output per i progetti standard esportati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="463"/>
+        <location filename="../processing/algorithms.py" line="470"/>
         <source>Survey data output format</source>
         <translation>Formato di output dei dati delle indagini</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="480"/>
+        <location filename="../processing/algorithms.py" line="487"/>
         <source>The project is exported in a folder named &lt;ISTAT code&gt;_&lt;Comune&gt;_S42_Shapefile inside the output folder (a timestamp is appended if the folder already exists), with the shapefiles, the CdI_Tabelle survey database and the attachments required by the SM Standards. Projects that must be updated to the current MzS Tools version are skipped. Exporting survey data to the Access database (CdI_Tabelle.mdb) requires Java and the MzS Tools Python dependencies. The export log is saved in the Allegati/log folder of each project.</source>
         <translation>Il progetto viene esportato in una cartella denominata &lt;codice ISTAT&gt;_&lt;Comune&gt;_S42_Shapefile all'interno della cartella di output (se la cartella esiste già viene aggiunta data e ora al nome), con gli shapefile, il database delle indagini CdI_Tabelle e gli allegati richiesti dagli Standard MS. I progetti che devono essere aggiornati alla versione corrente di MzS Tools vengono saltati. L'esportazione dei dati delle indagini nel database Access (CdI_Tabelle.mdb) richiede Java e le dipendenze Python di MzS Tools. Il log dell'esportazione viene salvato nella cartella Allegati/log di ciascun progetto.</translation>
     </message>
@@ -2272,42 +3100,42 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>_StandardProjectImportAlgorithmBase</name>
     <message>
-        <location filename="../processing/algorithms.py" line="229"/>
+        <location filename="../processing/algorithms.py" line="245"/>
         <source>Standard project import</source>
         <translation>Importazione da progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="235"/>
+        <location filename="../processing/algorithms.py" line="251"/>
         <source>Output folder for the new MzS Tools projects</source>
         <translation>Cartella di output per i nuovi progetti MzS Tools</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="242"/>
+        <location filename="../processing/algorithms.py" line="252"/>
         <source>Survey data source</source>
         <translation>Fonte dei dati delle indagini</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="242"/>
+        <location filename="../processing/algorithms.py" line="252"/>
         <source>Auto (SQLite, then Access, then CSV)</source>
         <translation>Automatica (SQLite, poi Access, poi CSV)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="255"/>
+        <location filename="../processing/algorithms.py" line="265"/>
         <source>Access database password</source>
         <translation>Password del database Access</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="260"/>
+        <location filename="../processing/algorithms.py" line="270"/>
         <source>Study author</source>
         <translation>Autore dello studio</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="263"/>
+        <location filename="../processing/algorithms.py" line="273"/>
         <source>Author email</source>
         <translation>Email dell'autore</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="276"/>
+        <location filename="../processing/algorithms.py" line="286"/>
         <source>The new project is named &lt;ISTAT code&gt;_&lt;Comune&gt;: if a folder with that name already exists in the output folder, the standard project is skipped. All the shapefiles and survey sites found are imported. Importing survey data from the Access database (CdI_Tabelle.mdb) requires Java and the MzS Tools Python dependencies. If the data import fails, the created project is kept and the import log is saved in its Allegati/log folder.</source>
         <translation>Il nuovo progetto viene denominato &lt;codice ISTAT&gt;_&lt;Comune&gt;: se nella cartella di output esiste già una cartella con questo nome, il progetto standard viene saltato. Vengono importati tutti gli shapefile e i siti di indagine trovati. L'importazione dei dati delle indagini dal database Access (CdI_Tabelle.mdb) richiede Java e le dipendenze Python di MzS Tools. Se l'importazione dei dati non riesce, il progetto creato viene mantenuto e il log dell'importazione viene salvato nella sua cartella Allegati/log.</translation>
     </message>
