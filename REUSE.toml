@@ -8,7 +8,10 @@ path = [
   "docker/**",
   "tests/**",
 ]
-SPDX-FileCopyrightText = "2018-2026 CNR-IGAG LabGIS <labgis@igag.cnr.it>"
+SPDX-FileCopyrightText = [
+  "2018-2026 CNR-IGAG LabGIS <labgis@igag.cnr.it>",
+  "2027 F. Pennica, G. Cosentino"
+]
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
 [[annotations]]
@@ -18,7 +21,8 @@ path = [
 ]
 SPDX-FileCopyrightText = [
     "2022-2026 Oslandia <qgis@oslandia.com>",
-    "2018-2026 CNR-IGAG LabGIS <labgis@igag.cnr.it>"
+    "2018-2026 CNR-IGAG LabGIS <labgis@igag.cnr.it>",
+    "2027 F. Pennica, G. Cosentino"
 ]
 SPDX-License-Identifier = [
     "MIT",
@@ -30,7 +34,10 @@ path = [
   "help/**",
   "docs/**",
 ]
-SPDX-FileCopyrightText = "2018-2026 CNR-IGAG LabGIS <labgis@igag.cnr.it>"
+SPDX-FileCopyrightText = [
+  "2018-2026 CNR-IGAG LabGIS <labgis@igag.cnr.it>",
+  "2027 F. Pennica, G. Cosentino"
+]
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]

@@ -221,15 +221,6 @@ v0.4
 Credits
 =======
 
-|logo_igag|
-
-.. |logo_igag| image:: ../../mzs_tools/resources/img/logo_IGAG.png
-    :width: 160px
-    :target: https://www.igag.cnr.it
-
-Il plugin viene sviluppato nell'ambito delle attività del
-`Laboratorio GIS del CNR-IGAG <https://www.igag.cnr.it/lista-laboratori/labgis/>`_
-
 **Contributors**
 
 * Giuseppe Cosentino

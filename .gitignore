@@ -6,6 +6,7 @@ mzs_tools/LICENSE
 
 AGENTS.md
 docs/development/plans/
+docs/development/standard/
 
 # shpinx build
 help/_build

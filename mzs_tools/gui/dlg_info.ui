@@ -96,35 +96,6 @@
          </item>
         </layout>
        </item>
-       <item>
-        <layout class="QHBoxLayout" name="horizontalLayout_2">
-         <item>
-          <widget class="QLabel" name="label_igag_logo">
-           <property name="sizePolicy">
-            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-             <horstretch>0</horstretch>
-             <verstretch>0</verstretch>
-            </sizepolicy>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>79</width>
-             <height>66</height>
-            </size>
-           </property>
-           <property name="text">
-            <string/>
-           </property>
-           <property name="pixmap">
-            <pixmap>../resources/img/logo_IGAG.png</pixmap>
-           </property>
-           <property name="scaledContents">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </item>
       </layout>
      </item>
      <item>
@@ -165,8 +136,8 @@
              <rect>
               <x>0</x>
               <y>0</y>
-              <width>591</width>
-              <height>214</height>
+              <width>585</width>
+              <height>195</height>
              </rect>
             </property>
             <layout class="QVBoxLayout" name="verticalLayout_4">
@@ -244,7 +215,7 @@ p, li { white-space: pre-wrap; }
               <x>0</x>
               <y>0</y>
               <width>98</width>
-              <height>33</height>
+              <height>34</height>
              </rect>
             </property>
             <layout class="QVBoxLayout" name="verticalLayout_8">
@@ -301,7 +272,7 @@ p, li { white-space: pre-wrap; }
               <x>0</x>
               <y>0</y>
               <width>98</width>
-              <height>33</height>
+              <height>34</height>
              </rect>
             </property>
             <layout class="QVBoxLayout" name="verticalLayout_11">
@@ -358,7 +329,7 @@ p, li { white-space: pre-wrap; }
               <x>0</x>
               <y>0</y>
               <width>98</width>
-              <height>33</height>
+              <height>34</height>
              </rect>
             </property>
             <layout class="QVBoxLayout" name="verticalLayout_6">
@@ -391,8 +362,7 @@ p, li { white-space: pre-wrap; }
           <string>User guide</string>
          </property>
          <property name="icon">
-          <iconset theme="help">
-           <normaloff>.</normaloff>.</iconset>
+          <iconset theme="help"/>
          </property>
          <property name="iconSize">
           <size>
@@ -411,8 +381,7 @@ p, li { white-space: pre-wrap; }
           <string>GitHub</string>
          </property>
          <property name="icon">
-          <iconset theme="browser">
-           <normaloff>.</normaloff>.</iconset>
+          <iconset theme="browser"/>
          </property>
          <property name="iconSize">
           <size>

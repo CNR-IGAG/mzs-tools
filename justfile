@@ -101,7 +101,28 @@ docs-build-html:
 docs-build-pdf:
     #!/bin/bash
     set -e
+    uv sync --group docs
     uv run sphinx-build -b latex -j auto -d help/_build/cache -q help/source help/_build/latex
+    # Workaround for a Sphinx LaTeX probe that breaks when TeX Live's latex-dev tree is
+    # installed: array-2024-06-01.sty is then visible, but the stable array.sty found
+    # first declares no "v2.6" release, so "\RequirePackage{array}[=v2.6]" is a fatal
+    # error. Replace the probe with the plain fallback.
+    uv run python - <<'EOF'
+    from pathlib import Path
+    p = Path("help/_build/latex/sphinxlatextables.sty")
+    lines = p.read_text().splitlines(keepends=True)
+    out, i, patched = [], 0, False
+    while i < len(lines):
+        if lines[i].startswith("\\IfFileExists{array-2024-06-01.sty}"):
+            out.append("\\RequirePackage{array}\n")
+            patched = True
+            i += 3  # probe line plus its two branch lines
+        else:
+            out.append(lines[i])
+            i += 1
+    if patched:
+        p.write_text("".join(out))
+    EOF
     pushd help/_build/latex
     latexmk -pdf -dvi- -ps- -interaction=nonstopmode -halt-on-error MzSTools.tex
     popd

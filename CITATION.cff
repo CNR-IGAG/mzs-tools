@@ -8,11 +8,11 @@ authors:
   - given-names: Giuseppe
     family-names: Cosentino
     orcid: 'https://orcid.org/0000-0001-8691-3430'
-    affiliation: CNR-IGG
+    affiliation: CNR-GEO
   - given-names: Francesco
     family-names: Pennica
     orcid: 'https://orcid.org/0000-0002-8141-9246'
-    affiliation: CNR-IGAG
+    affiliation: CNR-GEO
   - given-names: Emanuele
     family-names: Tarquini
 identifiers:

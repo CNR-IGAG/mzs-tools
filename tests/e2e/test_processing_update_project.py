@@ -1,5 +1,6 @@
 # -----------------------------------------------------------------------------
 # Copyright (C) 2018-2026, CNR-IGAG LabGIS <labgis@igag.cnr.it>
+# Copyright (C) 2027, F. Pennica, G. Cosentino
 # This file is part of MzS Tools.
 #
 # MzS Tools is free software: you can redistribute it and/or modify
