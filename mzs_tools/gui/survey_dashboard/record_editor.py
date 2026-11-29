@@ -78,6 +78,8 @@ class RecordEditor(QWidget):
         self._valore_stack: QStackedWidget | None = None
         self._valore_line: QLineEdit | None = None
         self._valore_combo: QComboBox | None = None
+        # attached files to delete from disk once the record is saved
+        self._files_to_delete: set[Path] = set()
 
         self._record: dict | None = None
         self._parent_record: dict | None = None
@@ -112,6 +114,7 @@ class RecordEditor(QWidget):
             self._parent_record = parent_record
             self._is_new = is_new
             self._prefilled_top = None
+            self._files_to_delete = set()
             self._parse_errors = {}
             self._populate_param_types()
             for field in self._spec.fields:
@@ -203,6 +206,14 @@ class RecordEditor(QWidget):
     def is_dirty(self) -> bool:
         return self._dirty
 
+    def files_to_delete(self) -> list[Path]:
+        """Attached files whose deletion was requested, still to delete after a successful save.
+
+        Files linked again by a file field of the form are excluded.
+        """
+        linked = {self._repo.resolve_file(edit.text()) for edit in self._file_edits.values()}
+        return sorted(path for path in self._files_to_delete if path not in linked)
+
     # ------------------------------------------------------------------ widget creation
 
     def _create_widget(self, field: FieldSpec) -> QWidget:
@@ -276,7 +287,7 @@ class RecordEditor(QWidget):
         clear = QToolButton()
         clear.setIcon(style.standardIcon(QStyle.StandardPixmap.SP_DialogCloseButton))
         clear.setToolTip(self.tr("Clear"))
-        clear.clicked.connect(lambda *_a: edit.clear())
+        clear.clicked.connect(lambda *_a, n=name: self._clear_file(n))
         for button in (choose, open_button, clear):
             layout.addWidget(button)
 
@@ -500,6 +511,44 @@ class RecordEditor(QWidget):
 
     def _project_path(self) -> Path | None:
         return MzSProjectManager.instance().project_path
+
+    def _clear_file(self, name: str) -> None:
+        """Remove the link to the attached file, asking whether the file itself must be deleted too."""
+        edit = self._file_edits[name]
+        value = edit.text().strip()
+        path = self._repo.resolve_file(value)
+        if path is None or not path.is_file():
+            edit.clear()
+            return
+        pkuid = None if self._is_new or self._record is None else self._record.get("pkuid")
+        exclude = set() if pkuid is None else {(self._spec.table, pkuid)}
+        n_other = self._repo.count_file_references(value, exclude)
+        if n_other:
+            QMessageBox.information(
+                self,
+                self.tr("Remove attachment"),
+                self.tr("The file '{}' is also linked by {} other records: only the link is removed.").format(
+                    value, n_other
+                ),
+            )
+            edit.clear()
+            return
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Icon.Question)
+        box.setWindowTitle(self.tr("Remove attachment"))
+        box.setText(self.tr("Remove the link to '{}' from the record, or also delete the file?").format(value))
+        box.setInformativeText(self.tr("The file is deleted from the project folder when the record is saved."))
+        link_button = box.addButton(self.tr("Remove link only"), QMessageBox.ButtonRole.AcceptRole)
+        delete_button = box.addButton(self.tr("Delete file"), QMessageBox.ButtonRole.DestructiveRole)
+        box.addButton(QMessageBox.StandardButton.Cancel)
+        box.setDefaultButton(link_button)
+        box.exec()
+        clicked = box.clickedButton()
+        if clicked is delete_button:
+            self._files_to_delete.add(path)
+        elif clicked is not link_button:
+            return
+        edit.clear()
 
     def _open_file(self, name: str) -> None:
         project_path = self._project_path()

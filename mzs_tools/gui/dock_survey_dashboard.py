@@ -74,6 +74,7 @@ TRACKED_TABLES = (
     "curve",
 )
 CURVE_COLUMNS = ("cond_curve", "varx", "vary")
+MAX_LISTED_FILES = 15  # attached files listed in the delete confirmation
 
 ROLE_REF = Qt.ItemDataRole.UserRole  # NodeRef of the item (column 0)
 ROLE_LOADED = Qt.ItemDataRole.UserRole + 1  # children already loaded (column 0)
@@ -880,7 +881,8 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
 
     def _issue_lines(self, table: str, issues: dict[str, list[str]]) -> str:
         return "\n".join(
-            f"{self._field_label(table, name)}: {'; '.join(map(str, msgs))}" for name, msgs in issues.items()
+            f"{self._field_label(table, name)}: {'; '.join(map(str, msgs))}" if name else "; ".join(map(str, msgs))
+            for name, msgs in issues.items()
         )
 
     def _on_save(self) -> None:
@@ -926,6 +928,13 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
         finally:
             self._writing = False
 
+        for path in editor.files_to_delete():
+            try:
+                path.unlink(missing_ok=True)
+            except OSError as exc:
+                self._push(
+                    Qgis.MessageLevel.Warning, self.tr("Unable to delete the file '{}': {}").format(path, exc), 10
+                )
         self._draft_table = None
         self._draft_parent = None
         self.repo.clear_cache()
@@ -960,6 +969,23 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
         )
         if reply != QMessageBox.StandardButton.Yes:
             return
+        attachments = self.repo.deletable_attachments(ref)
+        delete_files = False
+        if attachments:
+            project_path = self.prj_manager.project_path
+            names = [str(p.relative_to(project_path.resolve())) if project_path else str(p) for p in attachments]
+            shown = "\n".join(names[:MAX_LISTED_FILES]) + ("\n…" if len(names) > MAX_LISTED_FILES else "")
+            delete_files = (
+                QMessageBox.question(
+                    self,
+                    self.tr("Delete attached files"),
+                    self.tr("Also delete the {} files attached to the deleted records?").format(len(names))
+                    + f"\n\n{shown}",
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                    QMessageBox.StandardButton.No,
+                )
+                == QMessageBox.StandardButton.Yes
+            )
         parent_ref = self._parent_ref(ref.table, self._record)
         self._writing = True
         try:
@@ -971,6 +997,14 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
             self._writing = False
         self._current_ref = None
         self._reload(select=parent_ref, refresh_editor=True)
+        if delete_files:
+            for path in attachments:
+                try:
+                    path.unlink(missing_ok=True)
+                except OSError as exc:
+                    self._push(
+                        Qgis.MessageLevel.Warning, self.tr("Unable to delete the file '{}': {}").format(path, exc), 10
+                    )
 
     def _on_add_child(self) -> None:
         ref = self._current_ref

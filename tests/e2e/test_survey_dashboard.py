@@ -111,6 +111,37 @@ def test_create_survey(repo, prj_manager):
     assert spessore == 10
 
 
+def test_count_file_references_matches_equivalent_paths(repo, prj_manager):
+    pk_a, _ = _create_survey(repo, prj_manager)
+    pk_b, _ = _create_survey(repo, prj_manager)
+    repo.update_record("indagini_puntuali", pk_a, {"doc_ind": "./Allegati/Documenti/shared.pdf"})
+    repo.update_record("indagini_puntuali", pk_b, {"doc_ind": "Allegati/Documenti/shared.pdf"})
+
+    assert repo.count_file_references("./Allegati/Documenti/shared.pdf", {("indagini_puntuali", pk_a)}) == 1
+    assert repo.count_file_references("./Allegati/Documenti/shared.pdf", set()) == 2
+    assert repo.count_file_references("./Allegati/Documenti/other.pdf", set()) == 0
+
+
+def test_deletable_attachments_skips_files_shared_outside_subtree(repo, prj_manager, opened_project):
+    docs = opened_project / "Allegati" / "Documenti"
+    docs.mkdir(parents=True, exist_ok=True)
+    for name in ("own.pdf", "shared.pdf", "curves.txt"):
+        (docs / name).write_text("x")
+    pk_a, id_a = _create_survey(repo, prj_manager)
+    pk_b, _ = _create_survey(repo, prj_manager)
+    pk_param, _ = _create_param(repo, id_a)
+    repo.update_record("indagini_puntuali", pk_a, {"doc_ind": "./Allegati/Documenti/own.pdf"})
+    repo.update_record("parametri_puntuali", pk_param, {"tab_curve": "./Allegati/Documenti/curves.txt"})
+    repo.update_record("indagini_puntuali", pk_b, {"doc_ind": "./Allegati/Documenti/shared.pdf"})
+    # shared.pdf is also linked by the parameter of survey A, but survey B keeps it
+    other_param, _ = _create_param(repo, id_a)
+    repo.update_record("parametri_puntuali", other_param, {"tab_curve": "./Allegati/Documenti/shared.pdf"})
+
+    paths = repo.deletable_attachments(NodeRef("indagini_puntuali", pk_a))
+
+    assert [p.name for p in paths] == ["curves.txt", "own.pdf"]
+
+
 def test_create_and_update_lithology_param(repo, prj_manager):
     _, id_indpu = _create_survey(repo, prj_manager)
     pk = repo.create_record(
@@ -156,6 +187,31 @@ def test_save_curves(repo, prj_manager):
     assert rows[0]["vary"] == 0.8
 
 
+def test_validate_rejects_bottom_above_top(repo, prj_manager):
+    _, id_indpu = _create_survey(repo, prj_manager)
+    pk, _ = _create_param(repo, id_indpu)
+
+    hard, _soft = repo.validate("parametri_puntuali", {"prof_top": 5.0, "prof_bot": 3.0}, pk)
+
+    assert "prof_bot" in hard
+    assert prj_manager.db.connection.in_transaction is False
+
+
+def test_db_constraint_error_is_caught_before_layer_commit(repo, prj_manager):
+    _, id_indpu = _create_survey(repo, prj_manager)
+    _, id_parpu = _create_param(repo, id_indpu)
+
+    # varx_verify CHECK (0-10000) is only enforced by the DB
+    with pytest.raises(LayerEditError, match="varx_verify"):
+        repo.save_curves(id_parpu, [CurveRow(None, 100, 20000, 0.5)])
+
+    # the provider connection is not left in an open transaction: later writes are committed and visible
+    repo.save_curves(id_parpu, [CurveRow(None, 100, 1, 0.5)])
+    rows = prj_manager.db.execute_query("SELECT varx FROM curve WHERE id_parpu = ?", (id_parpu,))
+    assert rows == [(1,)]
+    prj_manager.db.execute_update("UPDATE curve SET vary = 0.6 WHERE id_parpu = ?", (id_parpu,))
+
+
 def test_delete_survey_cascades(repo, prj_manager):
     pk, id_indpu = _create_survey(repo, prj_manager)
     _, id_parpu = _create_param(repo, id_indpu)
@@ -196,6 +252,21 @@ def test_validate_requires_survey_class(repo):
     assert "tipo_ind" in hard
 
 
+def test_validate_accepts_valid_new_records_without_writing(repo, prj_manager):
+    _, id_indpu = _create_survey(repo, prj_manager)
+    count = "SELECT COUNT(*) FROM {}"
+    n_surveys = prj_manager.db.execute_query(count.format("indagini_puntuali"), fetch_mode="value")
+    n_params = prj_manager.db.execute_query(count.format("parametri_puntuali"), fetch_mode="value")
+
+    survey = {"id_spu": "057001P1", "classe_ind": "GG", "tipo_ind": "S", "prof_top": 0.0, "prof_bot": 10.0}
+    param = {"id_indpu": id_indpu, "tipo_parpu": "L", "prof_top": 0.0, "prof_bot": 3.0, "valore": "GW"}
+
+    assert repo.validate("indagini_puntuali", survey, None)[0] == {}
+    assert repo.validate("parametri_puntuali", param, None)[0] == {}
+    assert prj_manager.db.execute_query(count.format("indagini_puntuali"), fetch_mode="value") == n_surveys
+    assert prj_manager.db.execute_query(count.format("parametri_puntuali"), fetch_mode="value") == n_params
+
+
 @pytest.mark.display
 def test_dashboard_dock_shows_survey_log(opened_project, prj_manager, qgis_iface, qtbot, gui_timeout):
     from mzs_tools.gui.dock_survey_dashboard import ROLE_REF, DockSurveyDashboard
@@ -227,4 +298,40 @@ def test_dashboard_dock_shows_survey_log(opened_project, prj_manager, qgis_iface
     assert dock.detail_tabs.isTabVisible(tab_index)
     assert len(dock.log_view.scene().items()) > 0
 
+    dock.cleanup()
+
+
+@pytest.mark.display
+@pytest.mark.parametrize("delete_files", [True, False])
+def test_dashboard_delete_record_with_attachment(
+    opened_project, prj_manager, qgis_iface, qtbot, gui_timeout, monkeypatch, delete_files
+):
+    from qgis.PyQt.QtWidgets import QMessageBox
+
+    from mzs_tools.gui.dock_survey_dashboard import DockSurveyDashboard
+
+    dock = DockSurveyDashboard(qgis_iface)
+    qtbot.addWidget(dock)
+    dock.on_project_changed()
+    attachment = opened_project / "Allegati" / "Documenti" / "to_delete.pdf"
+    attachment.parent.mkdir(parents=True, exist_ok=True)
+    attachment.write_text("x")
+    pk, _ = _create_survey(dock.repo, prj_manager)
+    dock.repo.update_record("indagini_puntuali", pk, {"doc_ind": "./Allegati/Documenti/to_delete.pdf"})
+    dock._reload(select=NodeRef("indagini_puntuali", pk), refresh_editor=True)
+    qtbot.wait(gui_timeout)
+    assert dock._current_ref == NodeRef("indagini_puntuali", pk)
+
+    # first question: delete the record; second question: delete the attached files
+    answers = iter(
+        [
+            QMessageBox.StandardButton.Yes,
+            QMessageBox.StandardButton.Yes if delete_files else QMessageBox.StandardButton.No,
+        ]
+    )
+    monkeypatch.setattr(QMessageBox, "question", lambda *_a, **_k: next(answers))
+    dock._on_delete()
+
+    assert dock.repo.get_record("indagini_puntuali", pk) is None
+    assert attachment.exists() is not delete_files
     dock.cleanup()

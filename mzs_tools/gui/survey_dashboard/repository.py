@@ -18,8 +18,11 @@
 
 """Data access for the survey dashboard: reads via plain SQL, writes via the project vector layers."""
 
+import re
+import sqlite3
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
 from qgis.core import (
@@ -83,6 +86,21 @@ class CurveRow:
 
 def _is_null(value: Any) -> bool:
     return value is None or value == NULL
+
+
+def _constraint_field(error: str, names: set[str]) -> str:
+    """Field to flag for a DB constraint error ('' when unknown).
+
+    CHECK constraints are named after their field ('<field>_verify'); NOT NULL errors report 'table.field'.
+    """
+    match = re.search(r"constraint failed: (?:\w+\.)?(\w+)", error)
+    if match is None:
+        return ""
+    name = match.group(1).removesuffix("_verify")
+    if name == "spessore":
+        # computed by the triggers from the depths
+        return "prof_bot"
+    return name if name in names else ""
 
 
 class SurveyRepository:
@@ -158,6 +176,58 @@ class SurveyRepository:
             for child in self.list_children(child_table, parent_id):
                 total += 1 + self.count_descendants(NodeRef(child_table, child["pkuid"]))
         return total
+
+    def _subtree_records(self, ref: NodeRef) -> list[tuple[str, dict]]:
+        """(table, record) of a record and all its descendants."""
+        record = self.get_record(ref.table, ref.pkuid)
+        if record is None:
+            return []
+        result = [(ref.table, record)]
+        spec = self.specs[ref.table]
+        if spec.id_field is not None:
+            for child_table in spec.children:
+                for child in self.list_children(child_table, record[spec.id_field]):
+                    result.extend(self._subtree_records(NodeRef(child_table, child["pkuid"])))
+        return result
+
+    def resolve_file(self, value) -> Path | None:
+        """Absolute path of a stored file value, None when empty or outside the project folder."""
+        project_path = self.prj_manager.project_path
+        text = "" if _is_null(value) else str(value).strip()
+        if project_path is None or not text:
+            return None
+        path = (project_path / text).resolve()
+        return path if path.is_relative_to(project_path.resolve()) else None
+
+    def count_file_references(self, value: str, exclude: set[tuple[str, int]]) -> int:
+        """Count the records, except the excluded (table, pkuid) ones, whose file fields link the same file."""
+        target = self.resolve_file(value)
+        if target is None:
+            return 0
+        count = 0
+        for table, spec in self.specs.items():
+            for field in spec.fields:
+                if field.kind != "file":
+                    continue
+                rows = self._query(f"SELECT pkuid, {field.name} FROM {table} WHERE {field.name} IS NOT NULL")  # nosec B608
+                for pkuid, stored in rows:
+                    if (table, pkuid) not in exclude and self.resolve_file(stored) == target:
+                        count += 1
+        return count
+
+    def deletable_attachments(self, ref: NodeRef) -> list[Path]:
+        """Existing files linked by a record or its descendants and by no other record."""
+        records = self._subtree_records(ref)
+        exclude = {(table, record["pkuid"]) for table, record in records}
+        paths: set[Path] = set()
+        for table, record in records:
+            for field in self.specs[table].fields:
+                if field.kind != "file":
+                    continue
+                path = self.resolve_file(record.get(field.name))
+                if path is not None and path.is_file() and not self.count_file_references(str(path), exclude):
+                    paths.add(path)
+        return sorted(paths)
 
     def lookup(self, view: str) -> list[tuple[str, str]]:
         key = ("lookup", view)
@@ -557,6 +627,17 @@ class SurveyRepository:
                     if not layer.addFeature(feat):
                         raise LayerEditError(self.tr("Cannot add a feature to layer '{}'").format(layer.name()))
 
+        statements: list[tuple[str, tuple]] = []
+        for row in rows:
+            if row.pkuid is not None:
+                sql = "UPDATE curve SET cond_curve = ?, varx = ?, vary = ? WHERE pkuid = ?"
+                statements.append((sql, (row.cond_curve, row.varx, row.vary, row.pkuid)))
+            else:
+                sql = "INSERT INTO curve (id_parpu, cond_curve, varx, vary) VALUES (?, ?, ?, ?)"
+                statements.append((sql, (id_parpu, row.cond_curve, row.varx, row.vary)))
+        error = self._dry_run(statements)
+        if error:
+            raise LayerEditError(error)
         self._edit("curve", save)
 
     # ------------------------------------------------------------- validation
@@ -611,4 +692,53 @@ class SurveyRepository:
             )
             if not ok:
                 soft.setdefault(name, []).extend(errors)
+
+        if fields.indexOf("prof_top") >= 0 and fields.indexOf("prof_bot") >= 0:
+            top, bot = feat.attribute("prof_top"), feat.attribute("prof_bot")
+            if not _is_null(top) and not _is_null(bot) and float(top) > float(bot):
+                hard.setdefault("prof_bot", []).append(self.tr("Bottom depth is less than top depth"))
+
+        if not hard:
+            # columns as stored by the layer commit (coerced to the field types)
+            stored = {
+                name: (None if _is_null(feat.attribute(name)) else feat.attribute(name))
+                for name in values
+                if fields.indexOf(name) >= 0
+            }
+            if pkuid is None:
+                # as in create_record: the triggers replace the placeholder with the generated ID
+                if spec.id_field and fields.indexOf(spec.id_field) >= 0:
+                    stored[spec.id_field] = ID_PLACEHOLDER
+                sql = f"INSERT INTO {table} ({', '.join(stored)}) VALUES ({', '.join('?' for _ in stored)})"  # nosec B608
+                params: tuple = tuple(stored.values())
+            else:
+                sql = f"UPDATE {table} SET {', '.join(f'{n} = ?' for n in stored)} WHERE pkuid = ?"  # nosec B608
+                params = (*stored.values(), pkuid)
+            error = self._dry_run([(sql, params)]) if stored else None
+            if error:
+                hard.setdefault(_constraint_field(error, set(stored)), []).append(error)
         return hard, soft
+
+    def _dry_run(self, statements: list[tuple[str, tuple]]) -> str | None:
+        """Run write statements on the plugin connection and roll them back: return the DB error, if any.
+
+        A DB error during a layer commit leaves the SpatiaLite provider connection in an open transaction
+        (QGIS rolls back to its savepoint without releasing it), which locks the database for every other
+        connection and silently discards all the later edits of the layers when QGIS is closed. Writes are
+        therefore tried here first, so that the layer commit does not fail on DB constraints and triggers.
+        """
+        connection = self.prj_manager.db.connection
+        if connection is None or connection.in_transaction:
+            return None
+        try:
+            cursor = connection.cursor()
+            try:
+                for sql, params in statements:
+                    cursor.execute(sql, params)
+            finally:
+                cursor.close()
+        except sqlite3.Error as e:
+            return str(e)
+        finally:
+            connection.rollback()
+        return None

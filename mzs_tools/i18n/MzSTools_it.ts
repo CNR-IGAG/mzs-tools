@@ -917,7 +917,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation>Elimina</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="725"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="726"/>
         <source>Add child</source>
         <translation>Aggiungi</translation>
     </message>
@@ -967,129 +967,144 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation>Salva curve</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="171"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="172"/>
         <source>ID</source>
         <translation>ID</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="171"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="172"/>
         <source>Details</source>
         <translation>Dettagli</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="197"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="198"/>
         <source>Parameter</source>
         <translation>Parametro</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="200"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="201"/>
         <source>HVSR record</source>
         <translation>Record HVSR</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="685"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="686"/>
         <source>{} surveys</source>
         <translation>{} indagini</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="549"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="550"/>
         <source>MzS Tools</source>
         <translation>MzS Tools</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="549"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="550"/>
         <source>Discard unsaved changes?</source>
         <translation>Scartare le modifiche non salvate?</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="628"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="629"/>
         <source>Select a site, survey or parameter in the tree.</source>
         <translation>Seleziona un sito, un'indagine o un parametro nell'elenco.</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="693"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="694"/>
         <source>Parameters: {}</source>
         <translation>Parametri: {}</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="697"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="698"/>
         <source>Depth range: {:g}–{:g} m</source>
         <translation>Intervallo di profondità: {:g}–{:g} m</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="720"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="721"/>
         <source>Add survey</source>
         <translation>Aggiungi indagine</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="722"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="723"/>
         <source>Add parameter</source>
         <translation>Aggiungi parametro</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="762"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="763"/>
         <source>Grain size [%]</source>
         <translation>Granulometria [%]</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="787"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="788"/>
         <source>Export survey log</source>
         <translation>Esporta il log dell'indagine</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="796"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="797"/>
         <source>Survey log exported to {}</source>
         <translation>Log dell'indagine esportato in {}</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="798"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="799"/>
         <source>Cannot export the survey log to {}</source>
         <translation>Impossibile esportare il log dell'indagine in {}</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="854"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="855"/>
         <source>Invalid number in row {}, column {}</source>
         <translation>Numero non valido alla riga {}, colonna {}</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="874"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="875"/>
         <source>Curves saved</source>
         <translation>Curve salvate</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="936"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="945"/>
         <source>Record saved</source>
         <translation>Record salvato</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="954"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="963"/>
         <source>Delete record</source>
         <translation>Elimina record</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="954"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="963"/>
         <source>Delete {}? {} related records will also be deleted.</source>
         <translation>Eliminare {}? Saranno eliminati anche {} record collegati.</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="1030"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="1064"/>
         <source>The site elevation and the top/bottom depths are needed to compute the elevations.</source>
         <translation>Per calcolare le quote servono la quota del sito e le profondità di top e bottom.</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="1111"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="1145"/>
         <source>Editing layer for table &apos;{}&apos; not found: use &apos;Replace/repair default MzS Tools project layers&apos;</source>
         <translation>Layer di editing per la tabella '{}' non trovato: usare 'Ripristina/sostituisci i layer di default del progetto MzS Tools'</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="1128"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="1162"/>
         <source>Click on the map to place the new site (right click or Esc to cancel)</source>
         <translation>Fare clic sulla mappa per posizionare il nuovo sito (clic destro o Esc per annullare)</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="1130"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="1164"/>
         <source>Click the two end points of the new line site on the map (right click or Esc to cancel)</source>
         <translation>Fare clic sui due estremi del nuovo sito lineare sulla mappa (clic destro o Esc per annullare)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="1005"/>
+        <source>Unable to delete the file &apos;{}&apos;: {}</source>
+        <translation>Impossibile eliminare il file '{}': {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="978"/>
+        <source>Delete attached files</source>
+        <translation>Elimina file allegati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_survey_dashboard.py" line="978"/>
+        <source>Also delete the {} files attached to the deleted records?</source>
+        <translation>Eliminare anche i {} file allegati ai record eliminati?</translation>
     </message>
 </context>
 <context>
@@ -2418,59 +2433,89 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>RecordEditor</name>
     <message>
-        <location filename="../gui/survey_dashboard/record_editor.py" line="152"/>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="155"/>
         <source>Invalid number</source>
         <translation>Numero non valido</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/record_editor.py" line="163"/>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="166"/>
         <source>Invalid integer</source>
         <translation>Numero intero non valido</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/record_editor.py" line="270"/>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="281"/>
         <source>Choose file</source>
         <translation>Scegli file</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/record_editor.py" line="274"/>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="285"/>
         <source>Open file</source>
         <translation>Apri file</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/record_editor.py" line="278"/>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="289"/>
         <source>Clear</source>
         <translation>Cancella</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/record_editor.py" line="477"/>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="488"/>
         <source>Cannot change the type of a record that has child records: the ID would change and orphan them</source>
         <translation>Impossibile cambiare il tipo di un record con record collegati: l'ID cambierebbe e i record collegati resterebbero orfani</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/record_editor.py" line="517"/>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="566"/>
         <source>Select file</source>
         <translation>Seleziona file</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/record_editor.py" line="533"/>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="582"/>
         <source>File already exists</source>
         <translation>File già esistente</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/record_editor.py" line="533"/>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="582"/>
         <source>The file &apos;{}&apos; already exists in the project attachments. Overwrite it?</source>
         <translation>Il file '{}' esiste già negli allegati del progetto. Sovrascriverlo?</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/record_editor.py" line="546"/>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="595"/>
         <source>Error</source>
         <translation>Errore</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/record_editor.py" line="546"/>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="595"/>
         <source>Unable to copy the file: {}</source>
         <translation>Impossibile copiare il file: {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="538"/>
+        <source>Remove attachment</source>
+        <translation>Rimuovi allegato</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="527"/>
+        <source>The file &apos;{}&apos; is also linked by {} other records: only the link is removed.</source>
+        <translation>Il file '{}' è collegato anche ad altri {} record: viene rimosso solo il collegamento.</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="539"/>
+        <source>Remove the link to &apos;{}&apos; from the record, or also delete the file?</source>
+        <translation>Rimuovere dal record il collegamento a '{}', o eliminare anche il file?</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="540"/>
+        <source>The file is deleted from the project folder when the record is saved.</source>
+        <translation>Il file viene eliminato dalla cartella del progetto al salvataggio del record.</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="541"/>
+        <source>Remove link only</source>
+        <translation>Rimuovi solo il collegamento</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/record_editor.py" line="542"/>
+        <source>Delete file</source>
+        <translation>Elimina il file</translation>
     </message>
 </context>
 <context>
@@ -2587,59 +2632,64 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>SurveyRepository</name>
     <message>
-        <location filename="../gui/survey_dashboard/repository.py" line="229"/>
+        <location filename="../gui/survey_dashboard/repository.py" line="301"/>
         <source>Record not found</source>
         <translation>Record non trovato</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/repository.py" line="362"/>
+        <location filename="../gui/survey_dashboard/repository.py" line="434"/>
         <source>Editing layer for table &apos;{}&apos; not found: use &apos;Replace/repair default MzS Tools project layers&apos;</source>
         <translation>Layer di editing per la tabella '{}' non trovato: usare 'Ripristina/sostituisci i layer di default del progetto MzS Tools'</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/repository.py" line="370"/>
+        <location filename="../gui/survey_dashboard/repository.py" line="442"/>
         <source>Layer &apos;{}&apos; has unsaved edits: save or discard them before editing from the dashboard</source>
         <translation>Il layer '{}' ha modifiche non salvate: salvarle o scartarle prima di modificare dal cruscotto</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/repository.py" line="383"/>
+        <location filename="../gui/survey_dashboard/repository.py" line="455"/>
         <source>Cannot start editing layer &apos;{}&apos;</source>
         <translation>Impossibile avviare la modifica del layer '{}'</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/repository.py" line="408"/>
+        <location filename="../gui/survey_dashboard/repository.py" line="480"/>
         <source>Record {} not found in layer &apos;{}&apos;</source>
         <translation>Record {} non trovato nel layer '{}'</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/repository.py" line="423"/>
+        <location filename="../gui/survey_dashboard/repository.py" line="495"/>
         <source>Invalid numeric value for field &apos;{}&apos;: {}</source>
         <translation>Valore numerico non valido per il campo '{}': {}</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/repository.py" line="488"/>
+        <location filename="../gui/survey_dashboard/repository.py" line="560"/>
         <source>Field &apos;{}&apos; not found in layer &apos;{}&apos;</source>
         <translation>Campo '{}' non trovato nel layer '{}'</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/repository.py" line="556"/>
+        <location filename="../gui/survey_dashboard/repository.py" line="628"/>
         <source>Cannot add a feature to layer &apos;{}&apos;</source>
         <translation>Impossibile aggiungere un elemento al layer '{}'</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/repository.py" line="477"/>
+        <location filename="../gui/survey_dashboard/repository.py" line="549"/>
         <source>Record {} not found in table &apos;{}&apos;</source>
         <translation>Record {} non trovato nella tabella '{}'</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/repository.py" line="512"/>
+        <location filename="../gui/survey_dashboard/repository.py" line="584"/>
         <source>Cannot delete record {} from layer &apos;{}&apos;</source>
         <translation>Impossibile eliminare il record {} dal layer '{}'</translation>
     </message>
     <message>
-        <location filename="../gui/survey_dashboard/repository.py" line="591"/>
+        <location filename="../gui/survey_dashboard/repository.py" line="674"/>
         <source>File not found</source>
         <translation>File non trovato</translation>
+    </message>
+    <message>
+        <location filename="../gui/survey_dashboard/repository.py" line="699"/>
+        <source>Bottom depth is less than top depth</source>
+        <translation>La profondità di base è minore della profondità di tetto</translation>
     </message>
 </context>
 <context>
