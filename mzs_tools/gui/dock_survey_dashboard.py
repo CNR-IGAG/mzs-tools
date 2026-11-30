@@ -246,14 +246,27 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
             self.dockWidgetContents.setEnabled(True)
             self._reload(select=None, refresh_editor=True)
         else:
-            self.reload_timer.stop()
-            self._loading = True
-            try:
-                self.tree_model.removeRows(0, self.tree_model.rowCount())
-            finally:
-                self._loading = False
-            self._clear_detail()
-            self.dockWidgetContents.setEnabled(False)
+            self._deactivate()
+
+    def _deactivate(self) -> None:
+        """Stop reloading, empty the tree and disable the contents until a usable MzS project is opened."""
+        self._active = False
+        self.reload_timer.stop()
+        self._loading = True
+        try:
+            self.tree_model.removeRows(0, self.tree_model.rowCount())
+        finally:
+            self._loading = False
+        self._clear_detail()
+        self.dockWidgetContents.setEnabled(False)
+
+    def _on_project_cleared(self) -> None:
+        # the project manager closes its DB connection on clear, and loading the next project may run
+        # the event loop (e.g. an authentication dialog) before check_project calls on_project_changed
+        self._end_capture()
+        self._disconnect_layers()
+        self._current_ref = None
+        self._deactivate()
 
     def cleanup(self) -> None:
         """Disconnect from all signals; called when the plugin is unloaded."""
@@ -263,11 +276,14 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
         if self._project_connected:
             with contextlib.suppress(TypeError, RuntimeError):
                 QgsProject.instance().layersWillBeRemoved.disconnect(self._on_layers_will_be_removed)
+            with contextlib.suppress(TypeError, RuntimeError):
+                QgsProject.instance().cleared.disconnect(self._on_project_cleared)
             self._project_connected = False
 
     def _connect_project_signals(self) -> None:
         if not self._project_connected:
             QgsProject.instance().layersWillBeRemoved.connect(self._on_layers_will_be_removed)
+            QgsProject.instance().cleared.connect(self._on_project_cleared)
             self._project_connected = True
 
     def _layer(self, table: str) -> QgsVectorLayer | None:
@@ -1156,6 +1172,7 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
         tool = SiteCaptureTool(canvas, 1 if kind == "puntuale" else 2)
         tool.captured.connect(self._on_site_captured)
         tool.canceled.connect(self._end_capture)
+        tool.deactivated.connect(self._on_capture_tool_deactivated)
         self._capture_tool = tool
         canvas.setMapTool(tool)
         if kind == "puntuale":
@@ -1177,6 +1194,17 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
                 canvas.setMapTool(previous)
             else:
                 canvas.unsetMapTool(tool)
+        tool.deleteLater()
+
+    def _on_capture_tool_deactivated(self) -> None:
+        # another map tool was chosen during the capture: keep it, only drop the capture state
+        # (when _end_capture restores the previous tool, the capture state is already cleared)
+        tool = self._capture_tool
+        if tool is None:
+            return
+        self._capture_tool = None
+        self._capture_table = None
+        self._previous_map_tool = None
         tool.deleteLater()
 
     def _on_site_captured(self, points: list) -> None:

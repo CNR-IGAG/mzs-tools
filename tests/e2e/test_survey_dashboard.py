@@ -302,6 +302,57 @@ def test_dashboard_dock_shows_survey_log(opened_project, prj_manager, qgis_iface
 
 
 @pytest.mark.display
+def test_dashboard_stops_reloading_when_project_is_cleared(opened_project, prj_manager, qgis_iface, qtbot):
+    from mzs_tools.gui.dock_survey_dashboard import DockSurveyDashboard
+
+    dock = DockSurveyDashboard(qgis_iface)
+    qtbot.addWidget(dock)
+    dock.on_project_changed()
+    assert dock.tree_model.rowCount() > 0
+
+    # clearing removes the tracked layers (which schedules a reload) and closes the project DB connection:
+    # a reload firing before check_project runs (e.g. during an authentication dialog) must not query the DB
+    QgsProject.instance().clear()
+    assert prj_manager.db_manager is None
+    assert not dock.reload_timer.isActive()
+    assert dock.tree_model.rowCount() == 0
+    assert not dock.dockWidgetContents.isEnabled()
+    dock._on_reload_timeout()
+    dock.cleanup()
+
+
+@pytest.mark.display
+def test_switching_map_tool_ends_site_capture(opened_project, qgis_iface, qtbot):
+    from qgis.gui import QgsMapToolPan
+
+    from mzs_tools.gui.dock_survey_dashboard import DockSurveyDashboard
+
+    dock = DockSurveyDashboard(qgis_iface)
+    qtbot.addWidget(dock)
+    dock.on_project_changed()
+    canvas = qgis_iface.mapCanvas()
+    pan = QgsMapToolPan(canvas)
+    canvas.setMapTool(pan)
+
+    dock._on_new_site()
+    capture_tool = dock._capture_tool
+    assert capture_tool is not None and canvas.mapTool() is capture_tool
+
+    # the user picks another map tool during the capture: it stays active, the capture ends
+    other = QgsMapToolPan(canvas)
+    canvas.setMapTool(other)
+    assert canvas.mapTool() is other
+    assert dock._capture_tool is None
+
+    # the next "New site" starts a new capture, and canceling it restores the user's tool
+    dock._on_new_site()
+    assert dock._capture_tool is not None and canvas.mapTool() is dock._capture_tool
+    dock._capture_tool.canceled.emit()
+    assert canvas.mapTool() is other
+    dock.cleanup()
+
+
+@pytest.mark.display
 @pytest.mark.parametrize("delete_files", [True, False])
 def test_dashboard_delete_record_with_attachment(
     opened_project, prj_manager, qgis_iface, qtbot, gui_timeout, monkeypatch, delete_files

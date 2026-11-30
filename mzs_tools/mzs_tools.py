@@ -614,14 +614,25 @@ class MzSTools:
 
         self.dlg_export_data.exec()
 
-    @require_mzs_project
     def on_survey_dashboard_action(self):
+        if not self.survey_dashboard_action.isChecked():
+            # hiding is allowed with or without a project
+            if self.dock_survey_dashboard is not None:
+                self.dock_survey_dashboard.setUserVisible(False)
+            return
+        if not self.prj_manager.is_mzs_project:
+            # the action is checkable: undo the toggle refused by require_mzs_project
+            self.survey_dashboard_action.setChecked(False)
+        self._show_survey_dashboard()
+
+    @require_mzs_project
+    def _show_survey_dashboard(self):
         if self.dock_survey_dashboard is None:
             self.dock_survey_dashboard = DockSurveyDashboard(self.iface, self.iface.mainWindow())
             self.iface.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.dock_survey_dashboard)
             self.dock_survey_dashboard.visibilityChanged.connect(self.survey_dashboard_action.setChecked)
             self.dock_survey_dashboard.on_project_changed()
-        self.dock_survey_dashboard.setUserVisible(self.survey_dashboard_action.isChecked())
+        self.dock_survey_dashboard.setUserVisible(True)
 
     def _show_not_available_for_multi_comune(self):
         QMessageBox.information(
@@ -761,6 +772,10 @@ class MzSTools:
         # let the survey dashboard enable/disable itself (also when the project is not an MzS project)
         if self.dock_survey_dashboard is not None:
             self.dock_survey_dashboard.on_project_changed()
+            if not is_active_project:
+                # its action is now disabled: close the dock instead of leaving it open and unusable
+                self.dock_survey_dashboard.setUserVisible(False)
+                self.survey_dashboard_action.setChecked(False)
 
         if not self.prj_manager.is_mzs_project:
             return
