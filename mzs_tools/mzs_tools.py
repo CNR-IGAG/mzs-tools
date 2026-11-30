@@ -28,7 +28,7 @@ from qgis.core import (
     QgsProject,
 )
 from qgis.gui import QgisInterface
-from qgis.PyQt.QtCore import QCoreApplication, QTimer
+from qgis.PyQt.QtCore import QCoreApplication, Qt, QTimer
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import (
     QAction,
@@ -51,6 +51,7 @@ from .gui.dlg_manage_attachments import DlgManageAttachments
 from .gui.dlg_merge_projects import DlgMergeProjects
 from .gui.dlg_metadata_edit import DlgMetadataEdit
 from .gui.dlg_settings import PlgOptionsFactory
+from .gui.dock_survey_dashboard import DockSurveyDashboard
 from .plugin_utils.db_utils import check_mdb_connection
 from .plugin_utils.dependency_manager import DependencyManager
 from .plugin_utils.logging import MzSToolsLogger
@@ -70,6 +71,8 @@ class MzSTools:
         self.dlg_create_project = None
         self.dlg_metadata_edit = None
         self.dlg_plugin_info = None
+        self.dock_survey_dashboard = None
+        self.survey_dashboard_action = None
         self.dlg_import_data = None
         self.dlg_export_data = None
         self.dlg_fix_layers = None
@@ -319,6 +322,16 @@ class MzSTools:
             parent=self.iface.mainWindow(),
         )
 
+        self.survey_dashboard_action = self.add_action(
+            QgsApplication.getThemeIcon("mActionFormView.svg"),
+            enabled_flag=enabled_flag,
+            text=self.tr("Survey data dashboard"),
+            status_tip=self.tr("Browse and edit sites, surveys and parameters, with survey log graphs"),
+            callback=self.on_survey_dashboard_action,
+            parent=self.iface.mainWindow(),
+        )
+        self.survey_dashboard_action.setCheckable(True)
+
         self.toolbar.addSeparator()
 
         # -- Tools menu button
@@ -377,6 +390,12 @@ class MzSTools:
 
         # Clean up preferences panel in QGIS settings
         self.iface.unregisterOptionsWidgetFactory(self.options_factory)
+
+        if self.dock_survey_dashboard is not None:
+            self.dock_survey_dashboard.cleanup()
+            self.iface.removeDockWidget(self.dock_survey_dashboard)
+            self.dock_survey_dashboard.deleteLater()
+            self.dock_survey_dashboard = None
 
         for action in self.actions:
             self.iface.removePluginDatabaseMenu(self.tr("&MzS Tools"), action)
@@ -595,6 +614,26 @@ class MzSTools:
 
         self.dlg_export_data.exec()
 
+    def on_survey_dashboard_action(self):
+        if not self.survey_dashboard_action.isChecked():
+            # hiding is allowed with or without a project
+            if self.dock_survey_dashboard is not None:
+                self.dock_survey_dashboard.setUserVisible(False)
+            return
+        if not self.prj_manager.is_mzs_project:
+            # the action is checkable: undo the toggle refused by require_mzs_project
+            self.survey_dashboard_action.setChecked(False)
+        self._show_survey_dashboard()
+
+    @require_mzs_project
+    def _show_survey_dashboard(self):
+        if self.dock_survey_dashboard is None:
+            self.dock_survey_dashboard = DockSurveyDashboard(self.iface, self.iface.mainWindow())
+            self.iface.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.dock_survey_dashboard)
+            self.dock_survey_dashboard.visibilityChanged.connect(self.survey_dashboard_action.setChecked)
+            self.dock_survey_dashboard.on_project_changed()
+        self.dock_survey_dashboard.setUserVisible(True)
+
     def _show_not_available_for_multi_comune(self):
         QMessageBox.information(
             self.iface.mainWindow(),
@@ -727,7 +766,16 @@ class MzSTools:
         # initialize the project manager
         self.prj_manager.init_manager()
 
-        self.enable_plugin_actions(self.prj_manager.is_mzs_project and not self.prj_manager.project_updateable)
+        is_active_project = self.prj_manager.is_mzs_project and not self.prj_manager.project_updateable
+        self.enable_plugin_actions(is_active_project)
+
+        # let the survey dashboard enable/disable itself (also when the project is not an MzS project)
+        if self.dock_survey_dashboard is not None:
+            self.dock_survey_dashboard.on_project_changed()
+            if not is_active_project:
+                # its action is now disabled: close the dock instead of leaving it open and unusable
+                self.dock_survey_dashboard.setUserVisible(False)
+                self.survey_dashboard_action.setChecked(False)
 
         if not self.prj_manager.is_mzs_project:
             return

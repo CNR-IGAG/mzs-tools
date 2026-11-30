@@ -40,6 +40,9 @@ Gli strumenti richiamabili tramite la toolbar sono:
 .. |ico9| image:: ../img/plugin_toolbar_layers_button.png
   :height: 25
 
+.. |ico10| image:: https://docs.qgis.org/3.34/it/_images/mActionFormView.png
+  :height: 25
+
 |ico1| **Strumenti per la gestione del progetto**: Questo menu contiene gli strumenti per la creazione di un nuovo
 progetto, per l'apertura di un progetto esistente, strumenti di gestione dei backup e degli allegati e per la modifica
 dei metadati del progetto.
@@ -49,6 +52,9 @@ dei metadati del progetto.
 |ico2| **Importa dati da un progetto esistente** → :ref:`importazione`
 
 |ico3| **Esporta dati in una struttura di progetto standard** → :ref:`esportazione`
+
+|ico10| **Cruscotto dati delle indagini**: apre un pannello per consultare e modificare siti, indagini e parametri,
+con il log grafico delle indagini → :ref:`cruscotto-indagini`
 
 |ico7| **Strumenti di utilità** → :ref:`plugin-settings`
 

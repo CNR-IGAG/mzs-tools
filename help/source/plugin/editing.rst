@@ -56,6 +56,9 @@ Inserimento indagini puntuali e lineari
 
 Per le indagini puntuali e lineari è necessario inserire una notevole quantità di informazioni strutturate (sito, indagini, parametri), per cui in questo caso l’interfaccia di inserimento risulta più complessa, con menu a scelta multipla per i codici ed una serie di altri elementi grafici.
 
+.. Tip:: Siti, indagini, parametri e curve possono essere consultati e modificati anche tramite il
+  :ref:`cruscotto-indagini`, che li presenta in un unico pannello e mostra il log grafico delle indagini.
+
 .. image:: ../img/siti_ind_param.png
   :width: 540
   :align: center
@@ -140,6 +143,139 @@ Il valore ‘No Peak’ della misura si ottiene dando un valore nullo o ‘0’ 
     :align: center
 
 Per ulteriori informazioni sulla simbologia e sui layout cartografici per le stazioni singole: :ref:`layout-hvsr`
+
+.. _cruscotto-indagini:
+
+Cruscotto dati delle indagini
+"""""""""""""""""""""""""""""
+
+Il **Cruscotto dati delle indagini** è un pannello che riunisce in un unico punto siti, indagini, parametri, curve e
+misure HVSR, organizzati ad albero, con il **log grafico** di ciascuna indagine. È un'alternativa alle maschere di
+inserimento descritte nelle sezioni precedenti, che restano comunque disponibili: i dati sono gli stessi e le modifiche
+fatte in un modo sono visibili anche nell'altro.
+
+Il pannello si apre e si chiude con il pulsante **Cruscotto dati delle indagini** della toolbar di MzS Tools; è
+disponibile solo con un progetto MzS Tools aperto.
+
+.. image:: ../img/dashboard_dati.png
+  :width: 450
+  :align: center
+
+Elenco dei siti
+===============
+
+Nella parte superiore del pannello si sceglie se elencare i **Siti puntuali** o i **Siti lineari**. Ogni sito può
+essere espanso per mostrare le sue indagini, e ogni indagine per mostrare i suoi parametri (e, per le indagini HVSR,
+le misure a stazione singola). La colonna *Dettagli* riporta in sintesi il numero di indagini del sito, il tipo e
+l'intervallo di profondità delle indagini, il tipo e il valore dei parametri.
+
+Gli strumenti in alto permettono di:
+
+* **cercare** un sito o un'indagine digitandone l'ID (anche in parte);
+* creare un **nuovo sito** (vedi sotto);
+* fare lo **zoom** sulla mappa sul sito corrente;
+* **sincronizzare la selezione** con la mappa (attivo di default): selezionando un sito su mappa, questo viene
+  evidenziato nell'elenco e, viceversa, selezionando un sito nell'elenco questo viene selezionato su mappa;
+* mostrare i **problemi dei siti**: controlla le indagini di tutti i siti e segnala con un'icona di avviso i siti che
+  presentano incongruenze (vedi :ref:`cruscotto-log`). Con molti siti il controllo può richiedere tempo, per questo è
+  disattivato di default; le indagini vengono comunque controllate quando si espande un sito;
+* **aggiornare** l'elenco.
+
+Consultazione e modifica dei dati
+=================================
+
+Selezionando un elemento nell'elenco, la scheda **Dati** mostra un riepilogo (ad esempio, per un'indagine, i
+parametri presenti e l'intervallo di profondità) e la maschera con tutti i campi del record. I pulsanti in basso
+permettono di:
+
+* **Salva**: salva le modifiche;
+* **Annulla**: scarta le modifiche non salvate;
+* **Elimina**: elimina il record. Vengono eliminati anche tutti i record collegati (ad esempio, eliminando
+  un'indagine si eliminano i suoi parametri e le relative curve): il numero di record coinvolti viene indicato nella
+  richiesta di conferma. Se ai record eliminati sono collegati dei file allegati non usati da altri record, viene
+  chiesto se eliminare anche i file;
+* **Aggiungi**: aggiunge un elemento "figlio": un'indagine a un sito, un parametro a un'indagine; per le indagini HVSR
+  è possibile scegliere tra un parametro e una misura HVSR;
+* **Calcola quote**: calcola le quote s.l.m. del top e del bottom dalla quota del sito e dalle profondità inserite.
+
+Gli **ID** dei nuovi record vengono generati automaticamente al salvataggio. Il tipo di un'indagine o di un parametro
+che ha già record collegati non è modificabile, perché il cambio di tipo cambierebbe l'ID e i record collegati
+resterebbero orfani.
+
+Per i parametri di tipo litologico (``L``, ``LID``) il campo *Valore* propone l'elenco dei codici litologici. Per un
+nuovo parametro, come profondità di top viene proposta la profondità di bottom più grande tra i parametri dello stesso
+tipo già inseriti nell'indagine.
+
+Al salvataggio i dati vengono controllati: i campi con **errori** (ad esempio un campo obbligatorio vuoto o una
+profondità di bottom minore di quella di top) sono evidenziati in **rosso** e impediscono il salvataggio; i campi con
+**avvisi** (ad esempio un file allegato non trovato) sono evidenziati in **arancione** ma il record viene salvato.
+Passando con il mouse sul campo viene mostrato il messaggio.
+
+Se si seleziona un altro elemento dell'elenco con modifiche non salvate, viene chiesto se scartarle.
+
+Per i campi che contengono un **file allegato** (*Documento indagine*, *File tabella curve*) sono disponibili i
+pulsanti per scegliere il file, aprirlo e rimuoverlo. Il file scelto viene copiato nella cartella
+``Allegati/Documenti`` del progetto, con l'ID dell'indagine come prefisso del nome. Rimuovendo un allegato, viene
+chiesto se rimuovere solo il collegamento o anche il file; il file non viene eliminato se è collegato anche ad altri
+record.
+
+Per i **parametri puntuali**, la scheda **Curve** permette di inserire e modificare le curve di riferimento associate,
+in forma di tabella (*Condizione curva*, *Variabile X*, *Variabile Y*), con i pulsanti per aggiungere e rimuovere righe
+e per salvare le curve.
+
+.. Note:: Il cruscotto salva i dati tramite i layer del progetto. Se uno dei layer coinvolti ha modifiche non salvate
+  fatte con gli strumenti di QGIS, il cruscotto lo segnala e non salva: occorre prima salvare o scartare quelle
+  modifiche. Le modifiche fatte con gli strumenti di QGIS vengono invece mostrate automaticamente nel cruscotto, una
+  volta salvate.
+
+Nuovo sito
+==========
+
+Il pulsante **Nuovo sito** crea un sito del tipo selezionato (puntuale o lineare):
+
+* per un sito puntuale, fare clic sulla mappa nel punto in cui posizionare il sito;
+* per un sito lineare, fare clic sui due estremi.
+
+Il clic destro o il tasto :kbd:`Esc` annullano l'operazione. Il nuovo sito viene selezionato nell'elenco, pronto per
+l'inserimento degli altri dati e delle indagini.
+
+.. _cruscotto-log:
+
+Log dell'indagine
+=================
+
+Selezionando un'indagine o un parametro, la scheda **Log dell'indagine** mostra la rappresentazione grafica
+dell'indagine in funzione della profondità:
+
+* la colonna **litologica**, costruita dai parametri ``L`` / ``LID``, con i colori della Carta geologico-tecnica.
+  Se l'indagine non ha parametri litologici, viene mostrata la litologia di un'altra indagine dello stesso sito,
+  indicandone l'ID;
+* il livello della **falda** (parametri ``SG``);
+* un **profilo** dei valori numerici dei parametri (ad esempio ``VS`` per una MASW), scelto tramite il menu
+  *Profilo*; per le analisi di laboratorio è disponibile anche la **granulometria** (ghiaia, sabbia, limo, argilla).
+
+Selezionando un parametro, questo viene evidenziato nel log. Il pulsante **Esporta…** salva il log come immagine
+(PNG o SVG).
+
+.. image:: ../img/dashboard_log.png
+  :width: 450
+  :align: center
+
+.. image:: ../img/dashboard_log_masw.png
+  :width: 450
+  :align: center
+
+Sotto il log sono elencati gli eventuali **problemi** rilevati sull'indagine, che vengono segnalati anche con
+un'icona di avviso nell'elenco delle indagini:
+
+* nessuno strato litologico registrato, per i tipi di indagine che lo prevedono;
+* strati con profondità mancante, o con top più profondo del bottom;
+* codice litologico sconosciuto;
+* strati sovrapposti, o lacune tra gli strati;
+* primo strato che non inizia al top dell'indagine; strati che superano il bottom dell'indagine o terminano sopra di
+  esso;
+* file allegato non trovato;
+* nessun parametro registrato per l'indagine.
 
 Strumenti di editing avanzato
 """""""""""""""""""""""""""""
