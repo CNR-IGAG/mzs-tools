@@ -108,6 +108,8 @@ class ImportDataTaskManager:
             self.file_logger.addHandler(handler)
 
         self.task_failed: bool = False
+        # set when the import ends (all tasks done or cancelled)
+        self.finished: bool = False
         self.progress_bar: QProgressBar | None = None
         self.log_file_path: Path | None = None
         self.file_handler: logging.FileHandler | None = None
@@ -240,6 +242,7 @@ class ImportDataTaskManager:
         self.task_failed = True
 
     def _on_tasks_completed(self):
+        self.finished = True
         if not self.task_failed:
             msg = self.tr("Data imported successfully")
             level = Qgis.MessageLevel.Success
@@ -263,6 +266,7 @@ class ImportDataTaskManager:
         self._cleanup_logger()
 
     def cancel_tasks(self):
+        self.finished = True
         self.file_logger.warning(f"{'#' * 15} Data import cancelled. Terminating all tasks")
         self._disconnect_signals()
         QgsApplication.taskManager().cancelAll()

@@ -129,6 +129,21 @@ def disable_layers_added_handler(monkeypatch):
         pass
 
 
+@pytest.fixture(autouse=True)
+def reset_map_canvas_crs(qgis_iface):
+    """Reset the map canvas CRS after each test.
+
+    The pytest-qgis canvas shows the layers of the projects read by the tests and keeps their CRS
+    after the project is cleared. With QGIS 4.4 a stale projected CRS (e.g. EPSG:32633 of the test
+    projects) makes the QgsLayerTreeMapCanvasBridge of later qgis_show_map tests fail with
+    "Exception: unknown".
+    """
+    yield
+    from qgis.core import QgsCoordinateReferenceSystem
+
+    qgis_iface.mapCanvas().setDestinationCrs(QgsCoordinateReferenceSystem())
+
+
 @pytest.fixture()
 def plugin(qgis_iface, monkeypatch):
     """Fixture that imports the plugin main class lazily and returns the class."""
@@ -308,7 +323,12 @@ def wait_tasks_done(qtbot, qgis_app):
     """Return a function waiting until no QGIS task is active and `done()` is true."""
 
     def _wait(done, timeout_ms: int = 120_000) -> None:
-        qtbot.waitUntil(lambda: qgis_app.taskManager().countActiveTasks() == 0 and done(), timeout=timeout_ms)
+        task_manager = qgis_app.taskManager()
+        try:
+            qtbot.waitUntil(lambda: task_manager.countActiveTasks() == 0 and done(), timeout=timeout_ms)
+        except qtbot.TimeoutError as e:
+            active = [f"{t.description()!r} (status {t.status()})" for t in task_manager.activeTasks()]
+            raise AssertionError(f"Timed out, done()={done()}, active tasks: {active or 'none'}") from e
 
     return _wait
 

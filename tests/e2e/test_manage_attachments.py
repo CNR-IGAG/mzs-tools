@@ -17,7 +17,6 @@
 # along with MzS Tools.  If not, see <https://www.gnu.org/licenses/>.
 # -----------------------------------------------------------------------------
 
-from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
@@ -25,10 +24,6 @@ from qgis.core import QgsProject
 
 from mzs_tools.gui.dlg_manage_attachments import DlgManageAttachments
 from mzs_tools.tasks.attachments_task import AttachmentsTask
-
-
-def _log_has(path: Path | None, text: str) -> bool:
-    return path is not None and path.exists() and text in path.read_text(encoding="utf-8")
 
 
 @pytest.mark.display
@@ -55,7 +50,8 @@ def test_manage_attachments(
     dialog.accept()
     # save task description for later checks
     task_description = dialog.manager.manage_attachments_task.description()
-    wait_tasks_done(lambda: _log_has(dialog.manager.log_file_path, "Attachment check"), timeout_ms=60_000)
+    wait_tasks_done(lambda: dialog.manager.finished, timeout_ms=60_000)
+    assert dialog.manager.task_failed is False
 
     assert dialog.manager.log_file_path.exists() is True
     log_text = dialog.manager.log_file_path.read_text(encoding="utf-8")
@@ -75,7 +71,8 @@ def test_manage_attachments(
     dialog.accept()
     # save task description for later checks
     task_description = dialog.manager.manage_attachments_task.description()
-    wait_tasks_done(lambda: _log_has(dialog.manager.log_file_path, "Attachment check"), timeout_ms=60_000)
+    wait_tasks_done(lambda: dialog.manager.finished, timeout_ms=60_000)
+    assert dialog.manager.task_failed is False
 
     assert dialog.manager.log_file_path.exists() is True
     log_text = dialog.manager.log_file_path.read_text(encoding="utf-8")

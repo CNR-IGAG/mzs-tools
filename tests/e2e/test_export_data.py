@@ -19,7 +19,6 @@
 
 import shutil
 import warnings
-from pathlib import Path
 from unittest.mock import Mock
 
 from qgis.core import QgsProject
@@ -31,14 +30,9 @@ from mzs_tools.tasks.export_siti_lineari_task import ExportSitiLineariTask
 from mzs_tools.tasks.export_siti_puntuali_task import ExportSitiPuntualiTask
 
 
-def _log_has(path: Path | None, text: str) -> bool:
-    return path is not None and path.exists() and text in path.read_text(encoding="utf-8")
-
-
 def _export_done(dialog) -> bool:
-    """True when the export manager has written its final (success or error) log line."""
-    log_path = dialog.export_data_task_manager.log_file_path
-    return _log_has(log_path, "Data exported") or _log_has(log_path, "Data export completed")
+    """True when the export manager has finished (successfully or with errors)."""
+    return dialog.export_data_task_manager.finished
 
 
 def test_export_data(

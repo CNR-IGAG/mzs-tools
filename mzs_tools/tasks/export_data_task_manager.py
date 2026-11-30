@@ -100,6 +100,8 @@ class ExportDataTaskManager:
         self._tasks: list[QgsTask] = []
         self._task_failed: bool = False
         self._completed_count: int = 0
+        # set when the export ends (all tasks done or cancelled)
+        self.finished: bool = False
 
         self.progress_bar: QProgressBar | None = None
         self.log_file_path: Path | None = None
@@ -234,6 +236,7 @@ class ExportDataTaskManager:
             self._on_all_tasks_done()
 
     def _on_all_tasks_done(self):
+        self.finished = True
         if not self._task_failed:
             msg = self.tr("Data exported successfully")
             level = Qgis.MessageLevel.Success
@@ -256,6 +259,7 @@ class ExportDataTaskManager:
         self._cleanup_logger()
 
     def cancel_tasks(self):
+        self.finished = True
         self.file_logger.warning(f"{'#' * 15} Data export cancelled. Terminating all tasks")
         self._disconnect_signals()
         QgsApplication.taskManager().cancelAll()

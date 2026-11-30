@@ -17,7 +17,6 @@
 # along with MzS Tools.  If not, see <https://www.gnu.org/licenses/>.
 # -----------------------------------------------------------------------------
 
-from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
@@ -27,10 +26,6 @@ from mzs_tools.gui.dlg_import_data import DlgImportData
 from mzs_tools.tasks.import_shapefile_task import ImportShapefileTask
 from mzs_tools.tasks.import_siti_lineari_task import ImportSitiLineariTask
 from mzs_tools.tasks.import_siti_puntuali_task import ImportSitiPuntualiTask
-
-
-def _log_has(path: Path | None, text: str) -> bool:
-    return path is not None and path.exists() and text in path.read_text(encoding="utf-8")
 
 
 def test_import_data(
@@ -93,11 +88,9 @@ def test_import_data(
 
     # accept() will run start_import_tasks
     dialog.accept()
-    log_path = dialog.import_data_task_manager.log_file_path
-    wait_tasks_done(lambda: _log_has(log_path, "Data imported") or _log_has(log_path, "Data import completed"))
+    wait_tasks_done(lambda: dialog.import_data_task_manager.finished)
 
-    log_text = log_path.read_text(encoding="utf-8")
-    assert dialog.import_data_task_manager.tr("Data imported successfully") in log_text
+    assert dialog.import_data_task_manager.task_failed is False
 
 
 @pytest.mark.parametrize("source", ["mdb", "csv", "sqlite"])

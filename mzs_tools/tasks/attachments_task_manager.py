@@ -56,6 +56,8 @@ class AttachmentsTaskManager:
         self.manage_attachments_task = None
 
         self.task_failed = False
+        # set when the check ends (task completed, terminated or cancelled)
+        self.finished = False
 
         self.debug = PlgOptionsManager.get_plg_settings().debug_mode
 
@@ -113,6 +115,7 @@ class AttachmentsTaskManager:
             self.task_failed = True
 
     def _on_task_completed(self):
+        self.finished = True
         msg = self.tr("Attachment check completed successfully. Check the log for missing files or other problems.")
         self.file_logger.info(f"{'#' * 15} {msg}")
 
@@ -130,6 +133,8 @@ class AttachmentsTaskManager:
         self.file_handler.close()
 
     def _on_task_terminated(self):
+        self.finished = True
+        self.task_failed = True
         msg = self.tr("Attachment check terminated. Check the log for details.")
         self.file_logger.info(f"{'#' * 15} {msg}")
 
@@ -147,6 +152,7 @@ class AttachmentsTaskManager:
         self.file_handler.close()
 
     def cancel_tasks(self):
+        self.finished = True
         self.file_logger.warning(f"{'#' * 15} Attachment check cancelled. Terminating all tasks")
         QgsApplication.taskManager().cancelAll()
 
