@@ -12,6 +12,10 @@
   - "Update MzS Tools project" and "Update MzS Tools projects in folder" algorithms to update projects >= 2.0.0 without opening them
   - "Create MzS Tools project from standard project" and "Create MzS Tools projects from standard projects in folder" to create new projects and import all the data of standard projects without opening them
   - "Export MzS Tools project to standard project" and "Export MzS Tools projects in folder to standard projects" to export projects to the standard SM structure without opening them
+- Added experimental "Survey data dashboard" panel to browse and edit point/line sites, surveys, parameters, curves and HVSR data in a single tree synced with the map selection, with:
+  - graphical survey logs (lithology column with the CGT colours, water table, numeric depth profiles, laboratory grain size), exportable as PNG or SVG
+  - consistency checks on lithology strata and attachments, shown on surveys and (on demand) on sites
+  - data validation before saving, creation of new sites on the map, management of attached files
 
 ## [2.0.8] - 2026-05-12
 
