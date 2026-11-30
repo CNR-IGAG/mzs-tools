@@ -222,8 +222,8 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
         self.dockWidgetContents.setEnabled(False)
         self._clear_detail()
 
-    def tr(self, message: str) -> str:
-        return QCoreApplication.translate(self.__class__.__name__, message)
+    def tr(self, message: str, disambiguation: str | None = None, n: int = -1) -> str:
+        return QCoreApplication.translate(self.__class__.__name__, message, disambiguation, n)
 
     # ------------------------------------------------------------------ project / layers
 
@@ -375,7 +375,7 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
             self.tree_model.removeRows(0, self.tree_model.rowCount())
             for pkuid, site_id, indirizzo, n_surveys in self.repo.list_sites(kind, search):  # type: ignore[arg-type]
                 text = f"{site_id} ({indirizzo})" if indirizzo else str(site_id)
-                row = self._make_row(NodeRef(table, pkuid), text, self.tr("{} surveys").format(n_surveys), icon_name)
+                row = self._make_row(NodeRef(table, pkuid), text, self.tr("%n survey(s)", None, n_surveys), icon_name)
                 if n_surveys:
                     row[0].appendRow([QStandardItem(""), QStandardItem("")])  # dummy child: lazy loading
                 else:
@@ -697,9 +697,9 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
             counts = Counter(str(s.get("tipo_ind") or "?") for s in surveys)
             if counts:
                 detail = ", ".join(f"{code} × {n}" for code, n in sorted(counts.items()))
-                text += "<br>" + self.tr("{} surveys").format(len(surveys)) + f": {html.escape(detail)}"
+                text += "<br>" + self.tr("%n survey(s)", None, len(surveys)) + f": {html.escape(detail)}"
             else:
-                text += "<br>" + self.tr("{} surveys").format(0)
+                text += "<br>" + self.tr("%n survey(s)", None, 0)
         elif ref.table in SURVEY_TABLES.values():
             params = self.repo.list_children(PARAM_TABLES[kind], record[spec.id_field])  # type: ignore[index]
             type_field = PARAM_TYPE_FIELDS[PARAM_TABLES[kind]]
