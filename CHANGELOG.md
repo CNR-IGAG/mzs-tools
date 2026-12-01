@@ -2,12 +2,12 @@
 
 ## [2.0.9-beta3] - 2026-11-28
 
-- Added experimental tool "Merge MzS Tools projects" to create a multi-municipality project from existing projects
 - Updated "Carta di microzonazione sismica (FA)" layout group (#49) and "Carta delle indagini" layout group
 - Fixed hidden layers saved in projects by layout group updates (since 2.0.1)
 - Added project migration step removing the hidden layers left in projects updated with previous versions
 - Fixed empty legends in print layouts: the legends of the default print layouts now follow the layers shown in the map (#50)
 - Fixed print layout layers wrongly removed as duplicates ("Required MzS Tools layers cannot be duplicated" warnings) when opening a project while another MzS Tools project was open (since 2.0.8)
+- Added experimental tool "Merge MzS Tools projects" to create a multi-municipality project from existing projects
 - Added new processing provider with initial project management algorithms (also in batch mode and `qgis_process`):
   - "Update MzS Tools project" and "Update MzS Tools projects in folder" algorithms to update projects >= 2.0.0 without opening them
   - "Create MzS Tools project from standard project" and "Create MzS Tools projects from standard projects in folder" to create new projects and import all the data of standard projects without opening them

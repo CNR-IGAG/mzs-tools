@@ -158,7 +158,7 @@ Il pannello si apre e si chiude con il pulsante **Cruscotto dati delle indagini*
 disponibile solo con un progetto MzS Tools aperto.
 
 .. image:: ../img/dashboard_dati.png
-  :width: 450
+  :width: 350
   :align: center
 
 Elenco dei siti
@@ -257,13 +257,15 @@ dell'indagine in funzione della profondità:
 Selezionando un parametro, questo viene evidenziato nel log. Il pulsante **Esporta…** salva il log come immagine
 (PNG o SVG).
 
-.. image:: ../img/dashboard_log.png
-  :width: 450
-  :align: center
+.. list-table::
+   :widths: 50 50
+   :class: borderless
+   :align: center
 
-.. image:: ../img/dashboard_log_masw.png
-  :width: 450
-  :align: center
+   * - .. image:: ../img/dashboard_log.png
+          :width: 350
+     - .. image:: ../img/dashboard_log_masw.png
+          :width: 350
 
 Sotto il log sono elencati gli eventuali **problemi** rilevati sull'indagine, che vengono segnalati anche con
 un'icona di avviso nell'elenco delle indagini:

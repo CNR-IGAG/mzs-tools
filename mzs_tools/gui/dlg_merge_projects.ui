@@ -27,6 +27,16 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
+    <widget class="QLabel" name="label_warning">
+     <property name="text">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; color:#e01b24;&quot;&gt;Warning:&lt;/span&gt;&lt;span style=&quot; color:#e01b24;&quot;&gt; a merged project must not be used for project creation and data collection. It is meant to be used only as a utility project (e.g. for consultation, analysis or cartographic outputs covering multiple municipalities). Always edit the data in the original single-municipality projects.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="groupBox_input">
      <property name="font">
       <font>

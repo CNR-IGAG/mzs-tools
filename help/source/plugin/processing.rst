@@ -1,0 +1,129 @@
+.. _processing:
+
+Algoritmi di Processing
+-----------------------
+
+A partire dalla versione **2.0.9**, MzS Tools aggiunge a QGIS un *provider* di Processing, che rende disponibili gli
+strumenti del plugin come algoritmi del framework Processing di QGIS.
+
+In questa prima versione il provider contiene un gruppo iniziale di algoritmi pensati soprattutto per la **gestione di
+più progetti**: aggiornamento, creazione da progetti standard ed esportazione nella struttura standard di molti progetti
+in un'unica operazione, **senza doverli aprire in QGIS**. Altri strumenti di elaborazione verranno aggiunti al
+provider nelle prossime versioni del plugin.
+
+Gli algoritmi si trovano nel pannello **Strumenti di Processing** (menu **Processing → Strumenti**), nel gruppo
+**MzS Tools**:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Gruppo
+     - Algoritmi
+   * - Gestione progetti
+     - *Aggiorna progetto MzS Tools*, *Aggiorna i progetti MzS Tools di una cartella*
+   * - Importazione da progetto standard
+     - *Crea progetto MzS Tools da progetto standard*, *Crea progetti MzS Tools dai progetti standard di una cartella*
+   * - Esportazione in progetto standard
+     - *Esporta progetto MzS Tools in progetto standard*, *Esporta i progetti MzS Tools di una cartella in progetti
+       standard*
+
+.. image:: ../img/processing_provider.png
+    :align: center
+    :width: 400
+
+Ogni gruppo comprende due algoritmi:
+
+- un algoritmo che elabora **un singolo progetto**: può essere eseguito anche in **modalità batch** (pulsante
+  *Esegui come processo batch...* della finestra dell'algoritmo), indicando un progetto per ogni riga;
+- un algoritmo che **cerca i progetti in una cartella**, comprese le sue sottocartelle, e li elabora uno dopo l'altro.
+  Un errore su un progetto non interrompe l'elaborazione dei successivi: al termine il registro dell'algoritmo riporta
+  il numero di progetti elaborati, saltati e non riusciti, e l'elenco dei progetti non riusciti.
+
+La descrizione di ogni parametro è riportata nel pannello di aiuto della finestra dell'algoritmo.
+
+.. Note:: Gli algoritmi lavorano direttamente sui file dei progetti e non modificano il progetto aperto in QGIS.
+   Si consiglia comunque di lavorare su copie dei dati o di mantenere attiva la creazione delle copie di backup.
+
+Aggiornamento dei progetti
+""""""""""""""""""""""""""
+
+Gli algoritmi *Aggiorna progetto MzS Tools* e *Aggiorna i progetti MzS Tools di una cartella* aggiornano i progetti
+(file ``progetto_MS.qgz``) alla versione corrente del plugin, eseguendo le stesse operazioni dell'aggiornamento proposto
+da MzS Tools all'apertura di un progetto realizzato con una versione precedente.
+
+- Se è attiva l'opzione *Crea una copia di backup del progetto prima dell'aggiornamento* (attiva in modo predefinito),
+  prima dell'aggiornamento viene creata, accanto alla cartella del progetto, una cartella di backup denominata
+  ``<progetto>_backup_v<versione>_<data e ora>``. Le cartelle di backup vengono ignorate nella ricerca dei progetti.
+- I progetti già aggiornati alla versione corrente non vengono modificati.
+- I progetti realizzati con versioni di MzS Tools precedenti alla **2.0.0** vengono saltati: per aggiornarli è necessario
+  aprirli in QGIS con il plugin MzS Tools.
+- Il progetto aperto in QGIS viene saltato: per aggiornarlo si utilizza la finestra di aggiornamento proposta dal plugin.
+
+Creazione di progetti da progetti standard
+""""""""""""""""""""""""""""""""""""""""""
+
+Gli algoritmi *Crea progetto MzS Tools da progetto standard* e *Crea progetti MzS Tools dai progetti standard di una
+cartella* creano un nuovo progetto MzS Tools per ogni progetto standard (shapefile e dati delle indagini
+``CdI_Tabelle``) e vi importano tutti i dati presenti, come lo strumento di :ref:`importazione`.
+
+- Il codice ISTAT del comune viene individuato dagli identificativi dei siti di indagine (campi ``ID_SPU`` e ``ID_SLN``).
+  Con l'algoritmo per un singolo progetto è possibile indicarlo esplicitamente.
+- Il nuovo progetto viene creato nella cartella di output, in una cartella denominata ``<codice ISTAT>_<Comune>``. Se la
+  cartella esiste già, il progetto standard viene saltato.
+- Il parametro *Fonte dei dati delle indagini* consente di scegliere da quale fonte importare i dati delle indagini:
+  database SQLite (``CdI_Tabelle.sqlite``), database Access (``CdI_Tabelle.mdb``) o file CSV. Con l'opzione
+  *Automatica* viene utilizzata la prima fonte disponibile, nell'ordine SQLite, Access, CSV. I file CSV vengono cercati
+  nella sottocartella ``CSV`` del progetto standard; con l'algoritmo per un singolo progetto è possibile indicare una
+  cartella diversa.
+- Per i database Access protetti è possibile indicare la password; l'autore dello studio e il suo indirizzo email
+  vengono inseriti nei metadati dei nuovi progetti.
+- L'algoritmo per le cartelle considera progetto standard ogni cartella che contiene una sottocartella ``Indagini``; la
+  cartella di output e i progetti MzS Tools presenti nella cartella non vengono esaminati.
+- Se l'importazione dei dati non va a buon fine, il progetto creato viene comunque mantenuto. Il report
+  dell'importazione viene salvato nella cartella ``Allegati/log`` del nuovo progetto.
+
+.. Note:: L'importazione dei dati delle indagini dal database Access richiede Java e le librerie Python di MzS Tools
+   (vedi: :ref:`plugin-deps`).
+
+Esportazione dei progetti in progetti standard
+""""""""""""""""""""""""""""""""""""""""""""""
+
+Gli algoritmi *Esporta progetto MzS Tools in progetto standard* e *Esporta i progetti MzS Tools di una cartella in
+progetti standard* esportano i progetti nella struttura prevista dagli Standard MS, come lo strumento di
+:ref:`esportazione`.
+
+- Ogni progetto viene esportato nella cartella di output, in una cartella denominata
+  ``<codice ISTAT>_<Comune>_S42_Shapefile``, contenente gli shapefile, il database delle indagini ``CdI_Tabelle`` e gli
+  allegati previsti dagli Standard MS. Se la cartella esiste già, al nome viene aggiunta la data e l'ora.
+- Il parametro *Formato di output dei dati delle indagini* consente di scegliere tra database SQLite
+  (``CdI_Tabelle.sqlite``) e database Access (``CdI_Tabelle.mdb``). L'esportazione in formato Access richiede Java e le
+  librerie Python di MzS Tools (vedi: :ref:`plugin-deps`).
+- I progetti che devono essere aggiornati alla versione corrente di MzS Tools vengono saltati: è possibile aggiornarli
+  in precedenza con gli algoritmi di aggiornamento.
+- Il report dell'esportazione viene salvato nella cartella ``Allegati/log`` di ogni progetto.
+
+.. tip:: E\' consigliabile effettuare il :ref:`controllo-allegati` dei progetti prima di eseguire l'esportazione.
+
+Modelli e qgis_process
+""""""""""""""""""""""
+
+Come tutti gli algoritmi di Processing, gli algoritmi di MzS Tools possono essere utilizzati nel **Modellatore grafico**
+di QGIS, per concatenare più operazioni (ad esempio l'aggiornamento e la successiva esportazione dei progetti di una
+cartella): tutti gli algoritmi restituiscono in output la cartella elaborata o creata, che può essere utilizzata come
+input dell'algoritmo successivo.
+
+Gli algoritmi possono essere eseguiti anche da riga di comando, senza avviare l'interfaccia di QGIS, tramite
+``qgis_process``. Ad esempio, per aggiornare tutti i progetti di una cartella:
+
+.. code-block:: console
+
+   qgis_process plugins enable mzs_tools
+   qgis_process run mzs_tools:update_projects_in_folder -- INPUT_FOLDER=/percorso/progetti BACKUP=true
+
+L'elenco degli algoritmi disponibili e la descrizione dei relativi parametri si ottengono con:
+
+.. code-block:: console
+
+   qgis_process list
+   qgis_process help mzs_tools:update_projects_in_folder

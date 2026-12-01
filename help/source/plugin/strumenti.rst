@@ -69,6 +69,8 @@ Strumenti di gestione del progetto
 - **Apri un progetto basato su 'Standard MS'**: questo strumento permette di importare uno studio di MS esistente, la
   cui struttura sia conforme agli Standard MS. Lo strumento crea un nuovo progetto MzS Tools per il comune indicato e
   successivamente avvia in modo automatico l'importazione dei dati.
+- **Unisci progetti MzS Tools**: crea un nuovo progetto multicomunale a partire da più progetti MzS Tools esistenti, ciascuno
+  relativo ad un singolo comune. Vedi: :ref:`unione-progetti`
 - **Backup database**: effettua il backup del solo database del progetto corrente.
 - **Backup progetto**: effettua il backup completo del progetto corrente.
 - **Controllo dei file allegati**: avvia lo strumento di controllo dei file allegati. Vedi: :ref:`controllo-allegati`

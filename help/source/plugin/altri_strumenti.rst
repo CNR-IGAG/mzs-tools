@@ -46,6 +46,41 @@ ulteriori informazioni.
   :width: 600
   :align: center
 
+.. _unione-progetti:
+
+Unione di progetti
+""""""""""""""""""
+
+Lo strumento *Unisci progetti MzS Tools*, disponibile nel menu dei progetti, crea un **nuovo** progetto multicomunale
+a partire da più progetti MzS Tools esistenti, ciascuno relativo ad un singolo comune. Lo strumento è utilizzabile
+solo quando non è aperto alcun progetto.
+
+.. Warning:: L'unione di progetti è un'operazione di utilità e il progetto e il database risultanti **non sono conformi** agli standard
+  MS. **NON UTILIZZARE** durante la fase di creazione del progetto e di inserimento dei dati. Gli strumenti di importazione ed esportazione
+  dei dati in formato Standard MS verranno disabilitati nel progetto unito.
+
+Nella finestra dello strumento occorre selezionare:
+
+- la cartella che contiene i progetti da unire (ogni progetto deve trovarsi in una sottocartella);
+- i progetti da unire (almeno due);
+- la cartella di destinazione ed il nome del nuovo progetto.
+
+I progetti non utilizzabili vengono mostrati disabilitati, con l'indicazione del problema rilevato. In particolare,
+i progetti devono essere aggiornati alla versione corrente del plugin (aprendoli con MzS Tools prima dell'unione),
+devono contenere un solo comune, e ciascun comune può essere presente una sola volta.
+
+Il progetto unito contiene tutti i comuni dei progetti di origine, i dati cartografici, le indagini, i metadati
+(un record per comune) ed i file allegati. Gli ID delle indagini (siti, indagini e parametri) dei progetti di origine
+vengono mantenuti, mentre i nuovi siti inseriti nel progetto unito ricevono il codice del comune in cui ricadono
+(o del comune più vicino). I file allegati con lo stesso nome ma con contenuto diverso vengono rinominati aggiungendo
+il codice ISTAT del comune come prefisso. Il resoconto dell'operazione viene salvato nella cartella ``Allegati/log``
+del progetto unito.
+
+.. Note::
+    Gli strumenti di importazione ed esportazione dei dati in formato Standard MS non sono disponibili per i
+    progetti multicomunali. In caso di errore durante l'unione, il progetto risulta incompleto: occorre eliminarne la
+    cartella e ripetere l'operazione.
+
 .. _controllo-allegati:
 
 Controllo dei file allegati

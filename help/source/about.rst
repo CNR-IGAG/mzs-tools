@@ -1,6 +1,33 @@
 About
 """""
 
+Credits
+=======
+
+**Contributors**
+
+* Giuseppe Cosentino (CNR-GEO)
+* Francesco Pennica (CNR-GEO)
+* Emanuele Tarquini (v1.x)
+
+**Special Thanks**
+
+* Francesco Stigliano (MS projects support)
+* Monia Coltella (MS standard support)
+* Alessandro Pasotti (QGIS 3 port, v1.5)
+
+**License**
+
+This project is licensed under the **GPL-3.0 License**.
+
+**Acknowledgements**
+
+* External libraries:
+    * `UCanAccess <https://github.com/spannm/ucanaccess>`_ (Apache-2.0 license)
+    * `JayDeBeApi <https://github.com/baztian/jaydebeapi>`_ (LGPL-3.0 license)
+* 'CNR' logo, 'IGAG' logo, 'LabGIS' logo, 'DPC' logo, 'Conferenza regioni e provincie autonome' logo and 'Regioni' logos belong to their respective owners who retain all rights in law;
+* Italian administrative boundaries data by `Istituto Nazionale di Statistica (ISTAT) <https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/>`_ - CC BY 4.0 Deed;
+
 Licenza
 =======
 
@@ -25,6 +52,36 @@ Per maggiori informazioni sulla CC BY 4.0, visita: `<https://creativecommons.org
 
 Changelog
 =========
+
+v2.0.9-beta3
+    - Aggiornati i gruppi di layout "Carta di microzonazione sismica (FA)" (#49) e "Carta delle indagini"
+    - Corretti i layer nascosti salvati nei progetti dagli aggiornamenti dei gruppi di layout (dalla versione 2.0.1)
+    - Aggiunto un passaggio di migrazione del progetto che rimuove i layer nascosti lasciati nei progetti aggiornati
+      con le versioni precedenti
+    - Corrette le legende vuote nei layout di stampa: le legende dei layout di stampa predefiniti ora seguono i layer
+      visualizzati nella mappa (#50)
+    - Corretta la rimozione errata, come duplicati, dei layer dei layout di stampa (avvisi "I layer richiesti da MzS
+      Tools non possono essere duplicati") all'apertura di un progetto mentre era aperto un altro progetto MzS Tools
+      (dalla versione 2.0.8)
+    - Aggiunto lo strumento sperimentale "Unisci progetti MzS Tools" per creare un progetto multi-comunale a partire da
+      progetti esistenti
+    - Aggiunto un nuovo provider di processing con i primi algoritmi per la gestione dei progetti (utilizzabili anche in
+      modalità batch e con ``qgis_process``):
+
+      - "Aggiorna progetto MzS Tools" e "Aggiorna i progetti MzS Tools di una cartella", per aggiornare i progetti
+        >= 2.0.0 senza aprirli
+      - "Crea progetto MzS Tools da progetto standard" e "Crea progetti MzS Tools dai progetti standard di una
+        cartella", per creare nuovi progetti e importare tutti i dati dei progetti standard senza aprirli
+      - "Esporta progetto MzS Tools in progetto standard" e "Esporta i progetti MzS Tools di una cartella in progetti
+        standard", per esportare i progetti nella struttura standard MS senza aprirli
+
+    - Aggiunto il pannello sperimentale "Cruscotto dati delle indagini" per consultare e modificare siti puntuali e
+      lineari, indagini, parametri, curve e dati HVSR in un unico albero sincronizzato con la selezione sulla mappa, con:
+
+      - log grafici delle indagini (colonna litologica con i colori della CGT, falda, profili numerici in profondità,
+        granulometria di laboratorio), esportabili in PNG o SVG
+      - controlli di coerenza sugli strati litologici e sugli allegati, mostrati sulle indagini e (su richiesta) sui siti
+      - validazione dei dati prima del salvataggio, creazione di nuovi siti sulla mappa, gestione dei file allegati
 
 v2.0.8
     - Sistemato un problema con l'eliminazione di un'indagine quando sono presenti dati estesi HVSR correlati
@@ -217,30 +274,3 @@ v0.5
 
 v0.4
     -  initial relase.
-
-Credits
-=======
-
-**Contributors**
-
-* Giuseppe Cosentino
-* Francesco Pennica
-* Emanuele Tarquini (v1.x)
-
-**Special Thanks**
-
-* Francesco Stigliano (MS projects support)
-* Monia Coltella (MS standard support)
-* Alessandro Pasotti (QGIS 3 port, v1.5)
-
-**License**
-
-This project is licensed under the **GPL-3.0 License**.
-
-**Acknowledgements**
-
-* External libraries:
-    * `UCanAccess <https://github.com/spannm/ucanaccess>`_ (Apache-2.0 license)
-    * `JayDeBeApi <https://github.com/baztian/jaydebeapi>`_ (LGPL-3.0 license)
-* 'CNR' logo, 'IGAG' logo, 'LabGIS' logo, 'DPC' logo, 'Conferenza regioni e provincie autonome' logo and 'Regioni' logos belong to their respective owners who retain all rights in law;
-* Italian administrative boundaries data by `Istituto Nazionale di Statistica (ISTAT) <https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/>`_ - CC BY 4.0 Deed;

@@ -11,4 +11,5 @@ Il plugin MzS Tools
    plugin/editing.rst
    plugin/esportazione.rst
    plugin/layout_stampa.rst
+   plugin/processing.rst
    plugin/altri_strumenti.rst
