@@ -51,6 +51,7 @@ from .gui.dlg_manage_attachments import DlgManageAttachments
 from .gui.dlg_merge_projects import DlgMergeProjects
 from .gui.dlg_metadata_edit import DlgMetadataEdit
 from .gui.dlg_settings import PlgOptionsFactory
+from .gui.dock_project_dashboard import DockProjectDashboard
 from .gui.dock_survey_dashboard import DockSurveyDashboard
 from .plugin_utils.db_utils import check_mdb_connection
 from .plugin_utils.dependency_manager import DependencyManager
@@ -73,6 +74,8 @@ class MzSTools:
         self.dlg_plugin_info = None
         self.dock_survey_dashboard = None
         self.survey_dashboard_action = None
+        self.dock_project_dashboard = None
+        self.project_dashboard_action = None
         self.dlg_import_data = None
         self.dlg_export_data = None
         self.dlg_fix_layers = None
@@ -332,6 +335,19 @@ class MzSTools:
         )
         self.survey_dashboard_action.setCheckable(True)
 
+        ico_dashboard = DIR_PLUGIN_ROOT / "resources" / "icons" / "ico_dashboard.svg"
+        self.project_dashboard_action = self.add_action(
+            str(ico_dashboard),
+            enabled_flag=enabled_flag,
+            text=self.tr("Project dashboard"),
+            status_tip=self.tr(
+                "Project statistics, charts, deliverables status and Standard MS 4.2 compliance checks"
+            ),
+            callback=self.on_project_dashboard_action,
+            parent=self.iface.mainWindow(),
+        )
+        self.project_dashboard_action.setCheckable(True)
+
         self.toolbar.addSeparator()
 
         # -- Tools menu button
@@ -396,6 +412,12 @@ class MzSTools:
             self.iface.removeDockWidget(self.dock_survey_dashboard)
             self.dock_survey_dashboard.deleteLater()
             self.dock_survey_dashboard = None
+
+        if self.dock_project_dashboard is not None:
+            self.dock_project_dashboard.cleanup()
+            self.iface.removeDockWidget(self.dock_project_dashboard)
+            self.dock_project_dashboard.deleteLater()
+            self.dock_project_dashboard = None
 
         for action in self.actions:
             self.iface.removePluginDatabaseMenu(self.tr("&MzS Tools"), action)
@@ -634,6 +656,26 @@ class MzSTools:
             self.dock_survey_dashboard.on_project_changed()
         self.dock_survey_dashboard.setUserVisible(True)
 
+    def on_project_dashboard_action(self):
+        if not self.project_dashboard_action.isChecked():
+            # hiding is allowed with or without a project
+            if self.dock_project_dashboard is not None:
+                self.dock_project_dashboard.setUserVisible(False)
+            return
+        if not self.prj_manager.is_mzs_project:
+            # the action is checkable: undo the toggle refused by require_mzs_project
+            self.project_dashboard_action.setChecked(False)
+        self._show_project_dashboard()
+
+    @require_mzs_project
+    def _show_project_dashboard(self):
+        if self.dock_project_dashboard is None:
+            self.dock_project_dashboard = DockProjectDashboard(self.iface, self.iface.mainWindow())
+            self.iface.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.dock_project_dashboard)
+            self.dock_project_dashboard.visibilityChanged.connect(self.project_dashboard_action.setChecked)
+            self.dock_project_dashboard.on_project_changed()
+        self.dock_project_dashboard.setUserVisible(True)
+
     def _show_not_available_for_multi_comune(self):
         QMessageBox.information(
             self.iface.mainWindow(),
@@ -776,6 +818,13 @@ class MzSTools:
                 # its action is now disabled: close the dock instead of leaving it open and unusable
                 self.dock_survey_dashboard.setUserVisible(False)
                 self.survey_dashboard_action.setChecked(False)
+
+        # same for the project dashboard
+        if self.dock_project_dashboard is not None:
+            self.dock_project_dashboard.on_project_changed()
+            if not is_active_project:
+                self.dock_project_dashboard.setUserVisible(False)
+                self.project_dashboard_action.setChecked(False)
 
         if not self.prj_manager.is_mzs_project:
             return

@@ -11,6 +11,10 @@ SOURCES = mzs_tools.py \
           gui/dlg_merge_projects.py \
           gui/dlg_settings.py \
           gui/dock_survey_dashboard.py \
+          gui/dock_project_dashboard.py \
+          gui/project_dashboard/charts.py \
+          gui/project_dashboard/checks.py \
+          gui/project_dashboard/geometry_checks.py \
           gui/survey_dashboard/log_view.py \
           gui/survey_dashboard/record_editor.py \
           gui/survey_dashboard/repository.py \
@@ -48,7 +52,8 @@ FORMS = gui/dlg_create_project.ui \
         gui/dlg_metadata_edit.ui \
         gui/dlg_merge_projects.ui \
         gui/dlg_settings.ui \
-        gui/dock_survey_dashboard.ui
+        gui/dock_survey_dashboard.ui \
+        gui/dock_project_dashboard.ui
 
 
 TRANSLATIONS = i18n/MzSTools_it.ts

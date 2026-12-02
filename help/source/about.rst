@@ -53,18 +53,8 @@ Per maggiori informazioni sulla CC BY 4.0, visita: `<https://creativecommons.org
 Changelog
 =========
 
-v2.0.9-beta3
+v2.0.9-beta4
     - Aggiornati i gruppi di layout "Carta di microzonazione sismica (FA)" (#49) e "Carta delle indagini"
-    - Corretti i layer nascosti salvati nei progetti dagli aggiornamenti dei gruppi di layout (dalla versione 2.0.1)
-    - Aggiunto un passaggio di migrazione del progetto che rimuove i layer nascosti lasciati nei progetti aggiornati
-      con le versioni precedenti
-    - Corrette le legende vuote nei layout di stampa: le legende dei layout di stampa predefiniti ora seguono i layer
-      visualizzati nella mappa (#50)
-    - Corretta la rimozione errata, come duplicati, dei layer dei layout di stampa (avvisi "I layer richiesti da MzS
-      Tools non possono essere duplicati") all'apertura di un progetto mentre era aperto un altro progetto MzS Tools
-      (dalla versione 2.0.8)
-    - Aggiunto lo strumento sperimentale "Unisci progetti MzS Tools" per creare un progetto multi-comunale a partire da
-      progetti esistenti
     - Aggiunto un nuovo provider di processing con i primi algoritmi per la gestione dei progetti (utilizzabili anche in
       modalità batch e con ``qgis_process``):
 
@@ -82,6 +72,24 @@ v2.0.9-beta3
         granulometria di laboratorio), esportabili in PNG o SVG
       - controlli di coerenza sugli strati litologici e sugli allegati, mostrati sulle indagini e (su richiesta) sui siti
       - validazione dei dati prima del salvataggio, creazione di nuovi siti sulla mappa, gestione dei file allegati
+
+    - Aggiunto il pannello sperimentale "Cruscotto del progetto" che riassume lo stato dello studio, con:
+
+      - dati principali, grafici sulle indagini e sulla zonazione, avanzamento degli elaborati con i dati mancanti e i
+        controlli non superati, stato del progetto e metadati dello studio
+      - controlli di conformità agli Standard MS 4.2 su indagini, CGT, zonazione e metadati, e controlli geometrici
+        eseguiti in background, con un punteggio di conformità e gli elementi non conformi mostrati sulla mappa
+      - esportazione di un report HTML
+
+    - Aggiunto lo strumento sperimentale "Unisci progetti MzS Tools" per creare un progetto multi-comunale a partire da
+      progetti esistenti
+    - Corretti i layer nascosti salvati nei progetti dagli aggiornamenti dei gruppi di layout (dalla versione 2.0.1) e
+      aggiunto un passaggio di migrazione del progetto che rimuove i layer nascosti lasciati nei progetti aggiornati con
+      le versioni precedenti
+    - Corrette le legende vuote nei layout di stampa: le legende dei layout di stampa predefiniti ora seguono i layer
+      visualizzati nella mappa (#50)
+    - Corretta la rimozione errata, come duplicati, dei layer dei layout di stampa all'apertura di un progetto mentre
+      era aperto un altro progetto MzS Tools (dalla versione 2.0.8)
 
 v2.0.8
     - Sistemato un problema con l'eliminazione di un'indagine quando sono presenti dati estesi HVSR correlati

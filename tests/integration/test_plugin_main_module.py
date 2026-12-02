@@ -272,6 +272,48 @@ def test_check_project_closes_survey_dashboard(plugin, qgis_iface, monkeypatch):
     assert not action.isChecked()
 
 
+def test_on_project_dashboard_action(plugin, qgis_iface, monkeypatch):
+    """The checkable project dashboard action is unchecked when no MzS project is open, and can always hide the dock."""
+    from qgis.PyQt.QtWidgets import QAction
+
+    plugin_instance = plugin(qgis_iface)
+    action = QAction()
+    action.setCheckable(True)
+    plugin_instance.project_dashboard_action = action
+    monkeypatch.setattr(plugin_instance.prj_manager, "is_mzs_project", False)
+
+    # a click checks the action before calling the callback
+    action.setChecked(True)
+    plugin_instance.on_project_dashboard_action()
+    assert not action.isChecked()
+    assert plugin_instance.dock_project_dashboard is None
+
+    # a dock left open from a closed project can still be hidden
+    plugin_instance.dock_project_dashboard = Mock()
+    plugin_instance.on_project_dashboard_action()
+    plugin_instance.dock_project_dashboard.setUserVisible.assert_called_once_with(False)
+
+
+def test_check_project_closes_project_dashboard(plugin, qgis_iface, monkeypatch):
+    """Opening a non-MzS project (or a new one) closes the project dashboard, whose action gets disabled."""
+    from qgis.PyQt.QtWidgets import QAction
+
+    plugin_instance = plugin(qgis_iface)
+    action = QAction()
+    action.setCheckable(True)
+    action.setChecked(True)
+    plugin_instance.project_dashboard_action = action
+    plugin_instance.dock_project_dashboard = Mock()
+    monkeypatch.setattr(plugin_instance.prj_manager, "init_manager", lambda: None)
+    monkeypatch.setattr(plugin_instance.prj_manager, "is_mzs_project", False)
+
+    plugin_instance.check_project()
+
+    plugin_instance.dock_project_dashboard.on_project_changed.assert_called_once()
+    plugin_instance.dock_project_dashboard.setUserVisible.assert_called_once_with(False)
+    assert not action.isChecked()
+
+
 def test_on_dependency_manager_action(plugin, qgis_iface, monkeypatch):
     """Test the on_dependency_manager_action action callback."""
     plugin_instance = plugin(qgis_iface)
