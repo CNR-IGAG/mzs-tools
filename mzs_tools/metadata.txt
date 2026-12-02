@@ -1,6 +1,6 @@
 [general]
 name=MzS Tools
-version=2.0.9-beta3
+version=2.0.9-beta4
 author=Francesco Pennica, Giuseppe Cosentino
 email=labgis@igag.cnr.it
 

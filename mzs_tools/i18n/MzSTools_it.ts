@@ -183,6 +183,14 @@
     </message>
 </context>
 <context>
+    <name>DashboardCharts</name>
+    <message>
+        <location filename="../gui/project_dashboard/charts.py" line="122"/>
+        <source>No data</source>
+        <translation>Nessun dato</translation>
+    </message>
+</context>
+<context>
     <name>DependencyManager</name>
     <message>
         <location filename="../plugin_utils/dependency_manager.py" line="153"/>
@@ -825,6 +833,728 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
     </message>
 </context>
 <context>
+    <name>DockProjectDashboard</name>
+    <message>
+        <location filename="../gui/dock_project_dashboard.ui" line="14"/>
+        <source>MzS Tools - Project dashboard</source>
+        <translation>MzS Tools - Cruscotto del progetto</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.ui" line="42"/>
+        <source>Refresh statistics and checks</source>
+        <translation>Aggiorna statistiche e controlli</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.ui" line="45"/>
+        <source>Refresh</source>
+        <translation>Aggiorna</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.ui" line="52"/>
+        <source>Run the geometric checks (overlaps, validity, SMS surveys, coverage) in background</source>
+        <translation>Esegue in background i controlli geometrici (sovrapposizioni, validità, indagini SMS, copertura)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1111"/>
+        <source>Geometric checks</source>
+        <translation>Controlli geometrici</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.ui" line="65"/>
+        <source>Export an HTML report</source>
+        <translation>Esporta un report HTML</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1167"/>
+        <source>Export HTML report</source>
+        <translation>Esporta report HTML</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.ui" line="97"/>
+        <source>Overview</source>
+        <translation>Riepilogo</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1129"/>
+        <source>Surveys</source>
+        <translation>Indagini</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1133"/>
+        <source>Zonation</source>
+        <translation>Zonazione</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1110"/>
+        <source>Compliance</source>
+        <translation>Conformità</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.ui" line="236"/>
+        <source>Show only failed checks</source>
+        <translation>Mostra solo i controlli non superati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="277"/>
+        <source>Point sites</source>
+        <translation>Siti puntuali</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="278"/>
+        <source>Line sites</source>
+        <translation>Siti lineari</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="279"/>
+        <source>Point surveys</source>
+        <translation>Indagini puntuali</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="280"/>
+        <source>Line surveys</source>
+        <translation>Indagini lineari</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="281"/>
+        <source>Point parameters</source>
+        <translation>Parametri puntuali</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="282"/>
+        <source>Line parameters</source>
+        <translation>Parametri lineari</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="283"/>
+        <source>HVSR records</source>
+        <translation>Record HVSR</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="284"/>
+        <source>Curve points</source>
+        <translation>Punti delle curve</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="285"/>
+        <source>Level 1 zones</source>
+        <translation>Zone di livello 1</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="286"/>
+        <source>Level 2/3 zones</source>
+        <translation>Zone di livello 2/3</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="287"/>
+        <source>CGT features</source>
+        <translation>Elementi CGT</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="288"/>
+        <source>Attached files</source>
+        <translation>File allegati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1107"/>
+        <source>Key figures</source>
+        <translation>Dati principali</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1121"/>
+        <source>Deliverables</source>
+        <translation>Elaborati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="303"/>
+        <source>Each bar counts the criteria met: required data present and related checks passed. Hover a bar to see all the criteria.</source>
+        <translation>Ogni barra conta i criteri soddisfatti: presenza dei dati richiesti e superamento dei relativi controlli. Passare il mouse su una barra per vedere tutti i criteri.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1142"/>
+        <source>Status</source>
+        <translation>Stato</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="353"/>
+        <source>Surveys by class</source>
+        <translation>Indagini per classe</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="353"/>
+        <source>Most frequent survey types</source>
+        <translation>Tipi di indagine più frequenti</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="353"/>
+        <source>Surveys by year (n.d. = unknown date)</source>
+        <translation>Indagini per anno (n.d. = data non nota)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="353"/>
+        <source>Most frequent parameters</source>
+        <translation>Parametri più frequenti</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="353"/>
+        <source>Data completeness</source>
+        <translation>Completezza dei dati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="366"/>
+        <source>Level 1 (MOPS) – area by zone category</source>
+        <translation>Livello 1 (MOPS) – superficie per categoria di zona</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="366"/>
+        <source>Level 1 – area by zone code</source>
+        <translation>Livello 1 – superficie per codice di zona</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="366"/>
+        <source>Level 2/3 – area by zone category</source>
+        <translation>Livello 2/3 – superficie per categoria di zona</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="366"/>
+        <source>Level 2/3 zones by level</source>
+        <translation>Zone di livello 2/3 per livello</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="366"/>
+        <source>Level 2/3 – FA distribution</source>
+        <translation>Livello 2/3 – distribuzione di FA</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1140"/>
+        <source>Check</source>
+        <translation>Controllo</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1141"/>
+        <source>Level</source>
+        <translation>Livello</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1143"/>
+        <source>Items</source>
+        <translation>Elementi</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="545"/>
+        <source>Cannot read project data: {}</source>
+        <translation>Impossibile leggere i dati del progetto: {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="585"/>
+        <source>{} municipalities</source>
+        <translation>{} comuni</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="611"/>
+        <source>Survey map (CdI)</source>
+        <translation>Carta delle indagini (CdI)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="612"/>
+        <source>Geological-technical map (CGT)</source>
+        <translation>Carta geologico-tecnica (CGT)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="613"/>
+        <source>Level 1 map (MOPS)</source>
+        <translation>Carta di livello 1 (MOPS)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="614"/>
+        <source>Level 2/3 maps (MS)</source>
+        <translation>Carte di livello 2/3 (MS)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1105"/>
+        <source>Metadata</source>
+        <translation>Metadati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="616"/>
+        <source>Exported maps (Allegati/Plot)</source>
+        <translation>Carte esportate (Allegati/Plot)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="622"/>
+        <source>survey sites</source>
+        <translation>siti di indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="623"/>
+        <source>surveys</source>
+        <translation>indagini</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="624"/>
+        <source>survey parameters</source>
+        <translation>parametri delle indagini</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="625"/>
+        <source>geological-technical units (Geotec)</source>
+        <translation>unità geologico-tecniche (Geotec)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="626"/>
+        <source>geomorphological forms or geological elements (Forme, Elineari, Epuntuali)</source>
+        <translation>forme geomorfologiche o elementi geologici (Forme, Elineari, Epuntuali)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="627"/>
+        <source>hydrogeological elements (Geoidr)</source>
+        <translation>elementi idrogeologici (Geoidr)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="628"/>
+        <source>level 1 zones (Stab, Instab)</source>
+        <translation>zone di livello 1 (Stab, Instab)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="629"/>
+        <source>level 2/3 zones (Stab, Instab)</source>
+        <translation>zone di livello 2/3 (Stab, Instab)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="643"/>
+        <source>{} of {} required fields</source>
+        <translation>{} di {} campi obbligatori</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="644"/>
+        <source>Required metadata fields filled (Standard MS 4.2, p.63–64)</source>
+        <translation>Campi obbligatori dei metadati compilati (Standard MS 4.2, p.63–64)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="756"/>
+        <source>No metadata record: fill it in with &apos;Edit project metadata&apos;</source>
+        <translation>Nessun record dei metadati: compilarlo con 'Modifica i metadati del progetto'</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="650"/>
+        <source>Empty required fields: {}</source>
+        <translation>Campi obbligatori vuoti: {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="652"/>
+        <source>{} PDF files</source>
+        <translation>{} file PDF</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="654"/>
+        <source>One PDF per map, exported from the print layouts into Allegati/Plot: {}</source>
+        <translation>Un PDF per carta, esportato dai layout di stampa in Allegati/Plot: {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="658"/>
+        <source>{} of {} expected PDF maps missing in Allegati/Plot</source>
+        <translation>Mancano in Allegati/Plot {} delle {} carte PDF previste</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="679"/>
+        <source>Data: {}</source>
+        <translation>Dati: {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="682"/>
+        <source>Check: survey error checks</source>
+        <translation>Controllo: controlli delle indagini con severità errore</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="691"/>
+        <source>Check: {}</source>
+        <translation>Controllo: {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="694"/>
+        <source> (not run)</source>
+        <translation> (non eseguito)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="703"/>
+        <source>Missing data: {}</source>
+        <translation>Dati mancanti: {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="705"/>
+        <source>Failed checks: {}</source>
+        <translation>Controlli non superati: {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="707"/>
+        <source>Not evaluated until the geometric checks are run: {}</source>
+        <translation>Non valutati finché non si eseguono i controlli geometrici: {}</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../gui/dock_project_dashboard.py" line="713"/>
+        <source>%n error(s)</source>
+        <translation>
+            <numerusform>%n errore</numerusform>
+            <numerusform>%n errori</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../gui/dock_project_dashboard.py" line="714"/>
+        <source>%n warning(s)</source>
+        <translation>
+            <numerusform>%n avviso</numerusform>
+            <numerusform>%n avvisi</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../gui/dock_project_dashboard.py" line="715"/>
+        <source>%n notice(s)</source>
+        <translation>
+            <numerusform>%n nota</numerusform>
+            <numerusform>%n note</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="722"/>
+        <source>Project version</source>
+        <translation>Versione del progetto</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="723"/>
+        <source>Plugin version</source>
+        <translation>Versione del plugin</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="724"/>
+        <source>Database version</source>
+        <translation>Versione del database</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="725"/>
+        <source>Last structure update</source>
+        <translation>Ultimo aggiornamento della struttura</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="726"/>
+        <source>Database last modified</source>
+        <translation>Ultima modifica del database</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="685"/>
+        <source>Metadata author</source>
+        <translation type="obsolete">Autore dei metadati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="727"/>
+        <source>Project status</source>
+        <translation>Stato del progetto</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="727"/>
+        <source>Up to date</source>
+        <translation>Aggiornato</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="727"/>
+        <source>Update available</source>
+        <translation>Aggiornamento disponibile</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="821"/>
+        <source>Surveys with an attached document</source>
+        <translation>Indagini con documento allegato</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="822"/>
+        <source>Attached documents found</source>
+        <translation>Documenti allegati trovati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="823"/>
+        <source>Surveys with parameters</source>
+        <translation>Indagini con parametri</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="824"/>
+        <source>Surveys with a known date</source>
+        <translation>Indagini con data nota</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="825"/>
+        <source>Point surveys with depth range</source>
+        <translation>Indagini puntuali con intervallo di profondità</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="829"/>
+        <source>Other</source>
+        <translation>Altro</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="856"/>
+        <source>Stable zones</source>
+        <translation>Zone stabili</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="857"/>
+        <source>Amplification zones</source>
+        <translation>Zone di amplificazione</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="858"/>
+        <source>Slope instability</source>
+        <translation>Instabilità di versante</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="859"/>
+        <source>Liquefaction</source>
+        <translation>Liquefazione</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="860"/>
+        <source>Active and capable faults</source>
+        <translation>Faglie attive e capaci</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="861"/>
+        <source>Other instabilities</source>
+        <translation>Altre instabilità</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="862"/>
+        <source>Unknown code</source>
+        <translation>Codice sconosciuto</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="885"/>
+        <source>Level 1 zones cover {:.1f} ha ({:.1f}% of the municipality area)</source>
+        <translation>Le zone di livello 1 coprono {:.1f} ha ({:.1f}% della superficie comunale)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="889"/>
+        <source>Level 1 zones cover {:.1f} ha</source>
+        <translation>Le zone di livello 1 coprono {:.1f} ha</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="908"/>
+        <source>Level not set</source>
+        <translation>Livello non indicato</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="908"/>
+        <source>Level {}</source>
+        <translation>Livello {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="921"/>
+        <source>Geometric checks not run yet: press &apos;Geometric checks&apos;.</source>
+        <translation>Controlli geometrici non ancora eseguiti: premere 'Controlli geometrici'.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="922"/>
+        <source>Geometric checks run at {}.</source>
+        <translation>Controlli geometrici eseguiti alle {}.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="924"/>
+        <source> Data changed after the run: results may be outdated.</source>
+        <translation> I dati sono cambiati dopo l'esecuzione: i risultati potrebbero non essere aggiornati.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="930"/>
+        <source>Compliance score: &lt;b&gt;{}&lt;/b&gt; — {}</source>
+        <translation>Punteggio di conformità: &lt;b&gt;{}&lt;/b&gt; — {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="964"/>
+        <source>all</source>
+        <translation>tutti</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="976"/>
+        <source>Double-click to show on the map</source>
+        <translation>Doppio clic per mostrare in mappa</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1150"/>
+        <source>… and {} more</source>
+        <translation>… e altri {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1022"/>
+        <source>No map feature to show for this item</source>
+        <translation>Nessun elemento in mappa da mostrare per questa voce</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1066"/>
+        <source>Geometric checks failed: {}</source>
+        <translation>Controlli geometrici non riusciti: {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1090"/>
+        <source>MzS Tools – Project dashboard</source>
+        <translation>MzS Tools – Cruscotto del progetto</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1097"/>
+        <source>General</source>
+        <translation>Generale</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1111"/>
+        <source>Compliance score</source>
+        <translation>Punteggio di conformità</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1111"/>
+        <source>Errors</source>
+        <translation>Errori</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1111"/>
+        <source>Warnings</source>
+        <translation>Avvisi</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1111"/>
+        <source>Notices</source>
+        <translation>Note</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1138"/>
+        <source>Checks</source>
+        <translation>Controlli</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1144"/>
+        <source>Passed</source>
+        <translation>Superato</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1145"/>
+        <source>Failed</source>
+        <translation>Non superato</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1146"/>
+        <source>Not run</source>
+        <translation>Non eseguito</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1147"/>
+        <source>Error</source>
+        <translation>Errore</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1148"/>
+        <source>Warning</source>
+        <translation>Avviso</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1149"/>
+        <source>Notice</source>
+        <translation>Nota</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1179"/>
+        <source>Cannot export the HTML report to {}</source>
+        <translation>Impossibile esportare il report HTML in {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1181"/>
+        <source>HTML report exported to {}</source>
+        <translation>Report HTML esportato in {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1100"/>
+        <source>Study metadata</source>
+        <translation>Metadati dello studio</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="405"/>
+        <source>Experimental feature</source>
+        <translation>Funzionalità sperimentale</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="405"/>
+        <source>The project dashboard is experimental and may still be incomplete or inaccurate. Feedback and bug reports are welcome on {}.</source>
+        <translation>Il cruscotto del progetto è sperimentale e potrebbe essere ancora incompleto o impreciso. Suggerimenti e segnalazioni di errori sono benvenuti su {}.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="405"/>
+        <source>The compliance score and the checks are meant to guide you through the study: they do not guarantee in any way that the study will pass the official validation checks.</source>
+        <translation>Il punteggio di conformità e i controlli servono da guida durante lo svolgimento dello studio: non garantiscono in alcun modo che lo studio superi i controlli ufficiali di validazione.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="733"/>
+        <source>Description</source>
+        <translation>Descrizione</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="734"/>
+        <source>Metadata ID</source>
+        <translation>ID metadato</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="735"/>
+        <source>Author</source>
+        <translation>Autore</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="736"/>
+        <source>Author email</source>
+        <translation>Email dell'autore</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="737"/>
+        <source>Metadata date</source>
+        <translation>Data del metadato</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="738"/>
+        <source>Data owner</source>
+        <translation>Proprietario dei dati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="739"/>
+        <source>Contact point</source>
+        <translation>Punto di contatto</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="740"/>
+        <source>Data date</source>
+        <translation>Data dei dati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="741"/>
+        <source>Nominal scale</source>
+        <translation>Scala nominale</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="742"/>
+        <source>Accuracy (m)</source>
+        <translation>Precisione (m)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="743"/>
+        <source>Reference system (EPSG)</source>
+        <translation>Sistema di riferimento (EPSG)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="744"/>
+        <source>Keywords</source>
+        <translation>Parole chiave</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="745"/>
+        <source>Lineage</source>
+        <translation>Genealogia</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock_project_dashboard.py" line="1105"/>
+        <source>No metadata record</source>
+        <translation>Nessun record dei metadati</translation>
+    </message>
+</context>
+<context>
     <name>DockSurveyDashboard</name>
     <message>
         <location filename="../gui/dock_survey_dashboard.ui" line="14"/>
@@ -1348,7 +2078,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="377"/>
         <source>Keywords</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Parole chiave</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="384"/>
@@ -1626,6 +2356,44 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
     </message>
 </context>
 <context>
+    <name>GeometryChecksTask</name>
+    <message>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="177"/>
+        <source>MzS Tools - geometric checks</source>
+        <translation>MzS Tools - controlli geometrici</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="245"/>
+        <source>Layer not found: {}</source>
+        <translation>Layer non trovato: {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="256"/>
+        <source>empty geometry</source>
+        <translation>geometria vuota</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="256"/>
+        <source>invalid geometry</source>
+        <translation>geometria non valida</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="287"/>
+        <source>No municipality geometry</source>
+        <translation>Nessuna geometria del comune</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="310"/>
+        <source>Zone {}: no SMS survey inside its polygons</source>
+        <translation>Zona {}: nessuna indagine SMS all'interno dei suoi poligoni</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="321"/>
+        <source>No level 1 zones</source>
+        <translation>Nessuna zona di livello 1</translation>
+    </message>
+</context>
+<context>
     <name>ImportDataTaskManager</name>
     <message>
         <location filename="../tasks/import_data_task_manager.py" line="195"/>
@@ -1823,17 +2591,17 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>MzSTools</name>
     <message>
-        <location filename="../mzs_tools.py" line="401"/>
+        <location filename="../mzs_tools.py" line="423"/>
         <source>&amp;MzS Tools</source>
         <translation>&amp;MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="172"/>
+        <location filename="../mzs_tools.py" line="175"/>
         <source>New project</source>
         <translation>Nuovo progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="309"/>
+        <location filename="../mzs_tools.py" line="312"/>
         <source>Import project folder from geodatabase</source>
         <translation>Importa dati da un progetto esistente</translation>
     </message>
@@ -1868,17 +2636,17 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Aiuto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="241"/>
+        <location filename="../mzs_tools.py" line="244"/>
         <source>Edit project metadata</source>
         <translation>Modifica i metadati del progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="345"/>
+        <location filename="../mzs_tools.py" line="361"/>
         <source>MzS Tools Settings</source>
         <translation>Impostazioni di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="681"/>
+        <location filename="../mzs_tools.py" line="723"/>
         <source>Warning</source>
         <translation>Attenzione</translation>
     </message>
@@ -1893,7 +2661,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Non è al momento possibile rinominare un layer richiesto dal plugin MzS Tools! Si prega di ritornare al nome precedente per evitare possibili problemi.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="366"/>
+        <location filename="../mzs_tools.py" line="382"/>
         <source>MzS Tools Help</source>
         <translation>Aiuto di MzS Tools</translation>
     </message>
@@ -1903,12 +2671,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">ATTENZIONE!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="490"/>
+        <location filename="../mzs_tools.py" line="512"/>
         <source>Close the current project before creating a new one.</source>
         <translation>Chiudi il progetto corrente prima di crearne uno nuovo.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="512"/>
+        <location filename="../mzs_tools.py" line="534"/>
         <source>Error during project creation</source>
         <translation>Errore durante la creazione del progetto</translation>
     </message>
@@ -1923,12 +2691,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Il progetto è stato creato correttamente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="795"/>
+        <location filename="../mzs_tools.py" line="844"/>
         <source>MzS Tools - Project Update</source>
         <translation>MzS Tools - Aggiornamento del progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="928"/>
+        <location filename="../mzs_tools.py" line="977"/>
         <source>MzS Tools</source>
         <translation></translation>
     </message>
@@ -1938,12 +2706,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Il tool deve essere utilizzato all'interno di un progetto di MS aperto!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="799"/>
+        <location filename="../mzs_tools.py" line="848"/>
         <source>Do you want to proceed?</source>
         <translation>Vuoi proseguire?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="820"/>
+        <location filename="../mzs_tools.py" line="869"/>
         <source>It is possible to cancel the update process and continue using the current project version, but it is highly recommended to proceed with the update to avoid possible issues.
 The QGIS project content (layers, styles, symbols, print layout) will be updated to the latest plugin version.
 The database will be updated if necessary but all data will be preserved.
@@ -1954,107 +2722,107 @@ Il database sarà aggiornato se necessario, ma tutti i dati verranno conservati.
 Il progetto corrente verrà salvato in una cartella di backup prima dell'aggiornamento.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="168"/>
+        <location filename="../mzs_tools.py" line="171"/>
         <source>Tools for managing MzS Tools project and database</source>
         <translation>Strumenti per la gestione del progetto e del database di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="172"/>
+        <location filename="../mzs_tools.py" line="175"/>
         <source>Create a new MzS Tools project for the provided municipality</source>
         <translation>Crea un nuovo progetto MzS Tools per il comune selezionato</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="183"/>
+        <location filename="../mzs_tools.py" line="186"/>
         <source>Open a &apos;Standard MS&apos; project</source>
         <translation>Apri un progetto basato su 'Standard MS'</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="183"/>
+        <location filename="../mzs_tools.py" line="186"/>
         <source>Open an existing &apos;Standard MS&apos; project and import the data in a new MzS Tools project</source>
         <translation>Apre un progetto esistente basato sugli 'Standard MS' ed importa i dati in un nuovo progetto MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="209"/>
+        <location filename="../mzs_tools.py" line="212"/>
         <source>Backup database</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="209"/>
+        <location filename="../mzs_tools.py" line="212"/>
         <source>Backup the current MzS Tools project database</source>
         <translation>Effettua un backup del database per il progetto corrente di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="219"/>
+        <location filename="../mzs_tools.py" line="222"/>
         <source>Backup project</source>
         <translation>Backup progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="219"/>
+        <location filename="../mzs_tools.py" line="222"/>
         <source>Backup the entire MzS Tools project</source>
         <translation>Effettua un backup dell'intero progetto di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="229"/>
+        <location filename="../mzs_tools.py" line="232"/>
         <source>Check file attachments</source>
         <translation>Controllo dei file allegati</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="229"/>
+        <location filename="../mzs_tools.py" line="232"/>
         <source>Check, collect and consolidate file attachments</source>
         <translation>Controlla, raccogli e sistema i file allegati</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="256"/>
+        <location filename="../mzs_tools.py" line="259"/>
         <source>Tools for managing MzS Tools QGIS layers</source>
         <translation>Strumenti per la gestione dei layer QGIS di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="259"/>
+        <location filename="../mzs_tools.py" line="262"/>
         <source>Check the integrity of the current MzS Tools QGIS project</source>
         <translation>Controlla l'integrità del progetto QGIS corrente di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="259"/>
+        <location filename="../mzs_tools.py" line="262"/>
         <source>Check the current MzS Tools QGIS project for common issues</source>
         <translation>Effettua un controllo del progetto QGIS corrente per individuare errori comuni</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="269"/>
+        <location filename="../mzs_tools.py" line="272"/>
         <source>Replace/repair default MzS Tools project layers</source>
         <translation>Ripristina/sostituisci i layer di default del progetto MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="269"/>
+        <location filename="../mzs_tools.py" line="272"/>
         <source>Replace or repair the default MzS Tools project layers to fix common issues</source>
         <translation>Ripristina o sostituisci i layer di default del progetto MzS Tools per risolvere problemi comuni</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="280"/>
+        <location filename="../mzs_tools.py" line="283"/>
         <source>Load default MzS Tools print layouts</source>
         <translation>Carica i layout di stampa di default di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="280"/>
+        <location filename="../mzs_tools.py" line="283"/>
         <source>Load the default MzS Tools print layouts, existing layouts will be preserved</source>
         <translation>Carica i layout di stampa di default di MzS Tools, i layout esistenti verranno conservati</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="293"/>
+        <location filename="../mzs_tools.py" line="296"/>
         <source>Load WMS/WFS services</source>
         <translation>Carica servizi WMS/WFS</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="293"/>
+        <location filename="../mzs_tools.py" line="296"/>
         <source>Load useful OGC services (such as regional CTR and MS services) in the current project</source>
         <translation>Carica servizi OGC utili (quali CTR regionali e servizi MS) nel progetto corrente</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="317"/>
+        <location filename="../mzs_tools.py" line="320"/>
         <source>Export data to Ms standard data structure</source>
         <translation>Esporta i dati in una struttura conforme agli Standard MS</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="436"/>
+        <location filename="../mzs_tools.py" line="458"/>
         <source>This tool allows to open an existing Seismic Microzonation project based on italian &apos;Standard MS&apos; by creating a new MzS Tools project for the provided municipality and then importing the data from the &apos;Standard MS&apos; project.
 
 The original project data format must be: 
@@ -2069,22 +2837,22 @@ Il formato dei dati del progetto originale deve essere:
 - Shapefiles (layer vettoriali quali 'Instab', 'Geotec', ecc.)</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="861"/>
+        <location filename="../mzs_tools.py" line="910"/>
         <source>MzS Tools - Project Issues</source>
         <translation>MzS Tools Problemi nel progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="544"/>
+        <location filename="../mzs_tools.py" line="566"/>
         <source>No issues found in the current project.</source>
         <translation>Nessun problema rilevato nel progetto corrente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="552"/>
+        <location filename="../mzs_tools.py" line="574"/>
         <source>MzS Tools - Load default print layouts</source>
         <translation>MzS Tools - Carica i layout di stampa di default</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="552"/>
+        <location filename="../mzs_tools.py" line="574"/>
         <source>Load the default MzS Tools print layouts. The existing layouts will be preserved.
 
 Do you want to proceed?</source>
@@ -2093,17 +2861,17 @@ Do you want to proceed?</source>
 Vuoi procedere?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="562"/>
+        <location filename="../mzs_tools.py" line="584"/>
         <source>Print layouts loaded.</source>
         <translation>Layout di stampa caricati.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="584"/>
+        <location filename="../mzs_tools.py" line="606"/>
         <source>Warning!</source>
         <translation>Attenzione!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="585"/>
+        <location filename="../mzs_tools.py" line="607"/>
         <source>The project already contains &apos;Indagini&apos; data (siti, indagini, parametri, curve).
 
 The imported data numeric IDs (and composite ID such as &apos;ID_SPU&apos;, &apos;ID_INDPU&apos;, etc.), will be different from the original data.
@@ -2116,17 +2884,17 @@ Gli ID numerici dei dati importati (e gli ID composti quali 'ID_SPU', 'ID_INDPU'
 Per conservare gli ID originali è necessario utilizzare un progetto vuoto, oppure eliminare tutti i dati delle indagini puntuali e lineari prima di procedere all'importazione.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="841"/>
+        <location filename="../mzs_tools.py" line="890"/>
         <source>Project update cancelled! Most of the plugin functionality will be disabled until the project is updated. It is highly recommended to update the project to avoid possible issues.</source>
         <translation>Aggiornamento del progetto annullato! La maggior parte delle funzionalità del plugin verranno disabilitate. E' fortemente consigliato procedere all'aggiornamento per evitare possibili problemi.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="845"/>
+        <location filename="../mzs_tools.py" line="894"/>
         <source>Update project</source>
         <translation>Aggiorna progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="862"/>
+        <location filename="../mzs_tools.py" line="911"/>
         <source>Some issues have been found in the current MzS Tools project.
 
 It is suggested to use the &apos;Replace/repair layers&apos; function in the MzS Tools toolbar to try to solve the issues.</source>
@@ -2135,62 +2903,62 @@ It is suggested to use the &apos;Replace/repair layers&apos; function in the MzS
 Utilizzare gli strumenti per la gestione dei layer nella toolbar di MzS Tools per provare a risolverli.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="796"/>
+        <location filename="../mzs_tools.py" line="845"/>
         <source>The project will be updated from version</source>
         <translation>Il progetto verrà aggiornato dalla versione</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="797"/>
+        <location filename="../mzs_tools.py" line="846"/>
         <source>to version</source>
         <translation>alla versione</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="661"/>
+        <location filename="../mzs_tools.py" line="703"/>
         <source>Select backup directory</source>
         <translation>Seleziona la cartella in cui effettuare il backup</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="694"/>
+        <location filename="../mzs_tools.py" line="736"/>
         <source>Project backup created in:</source>
         <translation>Backup del progetto creato in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="649"/>
+        <location filename="../mzs_tools.py" line="691"/>
         <source>Error during database backup:</source>
         <translation>Errore durante il backup del database:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="891"/>
+        <location filename="../mzs_tools.py" line="940"/>
         <source>MzS Tools error</source>
         <translation>Errore di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="656"/>
+        <location filename="../mzs_tools.py" line="698"/>
         <source>Database backup created in:</source>
         <translation>Backup del database creato in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="672"/>
+        <location filename="../mzs_tools.py" line="714"/>
         <source>The backup directory cannot be the same as the project directory. Select a different directory.</source>
         <translation>Il percorso del backup non può essere lo stesso di quello del progetto. Seleziona una cartella differente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="678"/>
+        <location filename="../mzs_tools.py" line="720"/>
         <source>The selected directory seems to contain an MzS Tools project. Select a different directory.</source>
         <translation>La cartella selezionata sembra contenere un progetto di MzS Tools. Seleziona una cartella differente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="687"/>
+        <location filename="../mzs_tools.py" line="729"/>
         <source>Error during project backup:</source>
         <translation>Errore durante il backup del progetto:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="484"/>
+        <location filename="../mzs_tools.py" line="506"/>
         <source>Project created successfully in:</source>
         <translation>Progetto creato correttamente in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="341"/>
+        <location filename="../mzs_tools.py" line="357"/>
         <source>Additional Tools and Plugin Info</source>
         <translation>Strumenti Aggiuntivi e Informazioni sul Plugin</translation>
     </message>
@@ -2205,7 +2973,7 @@ Utilizzare gli strumenti per la gestione dei layer nella toolbar di MzS Tools pe
         <translation type="obsolete">Controlla ed installa le librerie Python richieste per l'accesso ai database Access</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="928"/>
+        <location filename="../mzs_tools.py" line="977"/>
         <source>Python dependencies for Access database support are missing.
 
 You can install them using the &apos;Manage Python Dependencies&apos; tool.
@@ -2222,32 +2990,32 @@ Nota: Dovrai anche installare Java JRE sul tuo sistema per abilitare l'accesso a
 Sei sicuro di voler procedere?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="887"/>
+        <location filename="../mzs_tools.py" line="936"/>
         <source>An error occurred during project update.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="890"/>
+        <location filename="../mzs_tools.py" line="939"/>
         <source>You can can find a backup of the project in: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="907"/>
+        <location filename="../mzs_tools.py" line="956"/>
         <source>Python dependencies are available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="913"/>
+        <location filename="../mzs_tools.py" line="962"/>
         <source>Some Python dependencies are missing. Use the &apos;Manage Python Dependencies&apos; tool or QPIP plugin to install them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="946"/>
+        <location filename="../mzs_tools.py" line="995"/>
         <source>Dependencies Available</source>
         <translation>Dipendenze Rilevate</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="946"/>
+        <location filename="../mzs_tools.py" line="995"/>
         <source>Python dependencies are already installed and available.
 
 Do you want to reinstall them anyway?</source>
@@ -2256,22 +3024,22 @@ Do you want to reinstall them anyway?</source>
 Vuoi reinstallarle comunque?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="355"/>
+        <location filename="../mzs_tools.py" line="371"/>
         <source>Check Plugin Dependencies</source>
         <translation>Controllo Dipendenze Plugin</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="355"/>
+        <location filename="../mzs_tools.py" line="371"/>
         <source>Check Python dependencies and Java JVM for Access database support</source>
         <translation>Controlla l'installazione delle librerie Python e della JVM per l'accesso ai database Access</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="718"/>
+        <location filename="../mzs_tools.py" line="760"/>
         <source>Python dependencies</source>
         <translation>Dipendenze Python</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="722"/>
+        <location filename="../mzs_tools.py" line="764"/>
         <source>Connection to Access test database successful</source>
         <translation>Connessione al database Access riuscita</translation>
     </message>
@@ -2291,12 +3059,12 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="742"/>
+        <location filename="../mzs_tools.py" line="784"/>
         <source>MzS Tools - Dependency Manager</source>
         <translation>MzS Tools - Manager Dipendenze</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="735"/>
+        <location filename="../mzs_tools.py" line="777"/>
         <source>All dependencies are installed and the connection to Access database is successful.
 
 </source>
@@ -2305,7 +3073,7 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="742"/>
+        <location filename="../mzs_tools.py" line="784"/>
         <source>Some dependencies are missing or the connection to Access database failed.
 
 </source>
@@ -2314,12 +3082,12 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="720"/>
+        <location filename="../mzs_tools.py" line="762"/>
         <source>Java JRE v. 11 or later</source>
         <translation>Java JRE v. 11 o successiva</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="728"/>
+        <location filename="../mzs_tools.py" line="770"/>
         <source>
 
 Java JRE (v. 11 or later) was not detected.
@@ -2334,39 +3102,49 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="196"/>
+        <location filename="../mzs_tools.py" line="199"/>
         <source>Merge MzS Tools projects</source>
         <translation>Unisci progetti MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="196"/>
+        <location filename="../mzs_tools.py" line="199"/>
         <source>Create a new multi-municipality MzS Tools project by merging existing projects</source>
         <translation>Crea un nuovo progetto MzS Tools multi-comunale unendo progetti esistenti</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="638"/>
+        <location filename="../mzs_tools.py" line="680"/>
         <source>This tool is not available for multi-municipality projects.</source>
         <translation>Questo strumento non è disponibile per i progetti multi-comunali.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="811"/>
+        <location filename="../mzs_tools.py" line="860"/>
         <source>Changes to be applied:</source>
         <translation>Modifiche da applicare:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="813"/>
+        <location filename="../mzs_tools.py" line="862"/>
         <source>  Project version &lt; 2.0.0 will be completely cleared and rebuilt!</source>
         <translation>  Il progetto con versione &lt; 2.0.0 verrà completamente svuotato e ricostruito!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="325"/>
+        <location filename="../mzs_tools.py" line="328"/>
         <source>Survey data dashboard</source>
         <translation>Cruscotto dati delle indagini</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="325"/>
+        <location filename="../mzs_tools.py" line="328"/>
         <source>Browse and edit sites, surveys and parameters, with survey log graphs</source>
         <translation>Consulta e modifica siti, indagini e parametri, con i log grafici delle indagini</translation>
+    </message>
+    <message>
+        <location filename="../mzs_tools.py" line="339"/>
+        <source>Project dashboard</source>
+        <translation>Cruscotto del progetto</translation>
+    </message>
+    <message>
+        <location filename="../mzs_tools.py" line="339"/>
+        <source>Project statistics, charts, deliverables status and Standard MS 4.2 compliance checks</source>
+        <translation>Statistiche e grafici del progetto, stato degli elaborati e controlli di conformità agli Standard MS 4.2</translation>
     </message>
 </context>
 <context>
@@ -2431,6 +3209,454 @@ Consulta il manuale del plugin per ulteriori informazioni.
         <location filename="../gui/dlg_info.py" line="175"/>
         <source>(Local or development version)</source>
         <translation type="obsolete">(Versione locale o di sviluppo)</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectChecks</name>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="116"/>
+        <source>Project layers, relations and municipality data</source>
+        <translation>Layer, relazioni e dati del comune del progetto</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="116"/>
+        <source>The project must contain the standard MzS Tools layers, relations and municipality data.</source>
+        <translation>Il progetto deve contenere i layer, le relazioni e i dati del comune standard di MzS Tools.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="125"/>
+        <source>Site province/municipality ISTAT codes</source>
+        <translation>Codici ISTAT di provincia/comune dei siti</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="125"/>
+        <source>The province and municipality ISTAT codes of every site must be filled and match a project municipality.</source>
+        <translation>I codici ISTAT di provincia e comune di ogni sito devono essere compilati e corrispondere a un comune del progetto.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="134"/>
+        <source>Site, survey and parameter IDs filled and unique</source>
+        <translation>ID di siti, indagini e parametri compilati e univoci</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="134"/>
+        <source>Site, survey and parameter IDs must be filled and unique.</source>
+        <translation>Gli ID di siti, indagini e parametri devono essere compilati e univoci.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="143"/>
+        <source>Records linked to a missing parent</source>
+        <translation>Record collegati a un record padre mancante</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="143"/>
+        <source>Surveys, parameters, curves and HVSR records must refer to an existing parent record.</source>
+        <translation>Indagini, parametri, curve e record HVSR devono riferirsi a un record padre esistente.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="152"/>
+        <source>Survey class/type and parameter type codes</source>
+        <translation>Codici di classe/tipo di indagine e tipo di parametro</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="152"/>
+        <source>Survey class, survey type and parameter type must be valid Standard 4.2 codes.</source>
+        <translation>Classe e tipo di indagine e tipo di parametro devono essere codici validi degli Standard 4.2.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="163"/>
+        <source>Parameters deeper than their survey</source>
+        <translation>Parametri più profondi della propria indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="163"/>
+        <source>The bottom depth of a parameter must not exceed the bottom depth of its survey.</source>
+        <translation>La profondità di base di un parametro non deve superare quella della propria indagine.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="174"/>
+        <source>Coordinate/elevation methods and measurement reliability codes</source>
+        <translation>Codici delle modalità di coordinate/quota e dell'attendibilità della misura</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="174"/>
+        <source>Coordinate identification method, elevation method and measurement reliability must be valid codes.</source>
+        <translation>Modalità di identificazione delle coordinate, modalità della quota e attendibilità della misura devono essere codici validi.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="185"/>
+        <source>Sites without surveys</source>
+        <translation>Siti senza indagini</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="185"/>
+        <source>Every site should have at least one survey.</source>
+        <translation>Ogni sito dovrebbe avere almeno un'indagine.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="194"/>
+        <source>Surveys without parameters</source>
+        <translation>Indagini senza parametri</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="194"/>
+        <source>Surveys whose type has parameters should have at least one parameter.</source>
+        <translation>Le indagini di un tipo che prevede parametri dovrebbero averne almeno uno.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="205"/>
+        <source>Parameters without a value</source>
+        <translation>Parametri senza valore</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="205"/>
+        <source>Every parameter must have a value.</source>
+        <translation>Ogni parametro deve avere un valore.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="214"/>
+        <source>Surveys without an attached document</source>
+        <translation>Indagini senza documento allegato</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="214"/>
+        <source>Every survey should have an attached document.</source>
+        <translation>Ogni indagine dovrebbe avere un documento allegato.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="223"/>
+        <source>Attached survey documents not found</source>
+        <translation>Documenti allegati alle indagini non trovati</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="223"/>
+        <source>The documents attached to surveys must exist in the project folder.</source>
+        <translation>I documenti allegati alle indagini devono esistere nella cartella del progetto.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="234"/>
+        <source>Surveys with unknown date</source>
+        <translation>Indagini con data non nota</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="234"/>
+        <source>The survey date should be known: an unknown date is stored as 1900-01-01.</source>
+        <translation>La data dell'indagine dovrebbe essere nota: una data non nota è registrata come 1900-01-01.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="245"/>
+        <source>CGT feature type codes</source>
+        <translation>Codici dei tipi degli elementi CGT</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="245"/>
+        <source>The type, state and genesis codes of the geological-technical map features must be valid Standard 4.2 codes.</source>
+        <translation>I codici di tipo, stato e genesi degli elementi della carta geologico-tecnica devono essere codici validi degli Standard 4.2.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="254"/>
+        <source>State/genesis only on cover soils</source>
+        <translation>Stato/genesi solo per i terreni di copertura</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="254"/>
+        <source>State and genesis must be filled only for cover soil types.</source>
+        <translation>Stato e genesi vanno compilati solo per i tipi di terreno di copertura.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="263"/>
+        <source>Line element codes not in Standard 4.2</source>
+        <translation>Codici di elementi lineari non presenti negli Standard 4.2</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="263"/>
+        <source>Line element codes 5401, 5411 and 5431 are not defined in Standard 4.2.</source>
+        <translation>I codici di elementi lineari 5401, 5411 e 5431 non sono definiti negli Standard 4.2.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="274"/>
+        <source>Level 1 (MOPS) zones present</source>
+        <translation>Presenza delle zone di livello 1 (MOPS)</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="274"/>
+        <source>Level 1 (MOPS) zones are mandatory.</source>
+        <translation>Le zone di livello 1 (MOPS) sono obbligatorie.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="283"/>
+        <source>Stable/amplification zone codes (Tipo_z)</source>
+        <translation>Codici delle zone stabili/suscettibili di amplificazione (Tipo_z)</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="283"/>
+        <source>The type of stable and amplification zones must be a valid Standard 4.2 code.</source>
+        <translation>Il tipo delle zone stabili e suscettibili di amplificazione deve essere un codice valido degli Standard 4.2.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="294"/>
+        <source>Instability zone codes (Tipo_i)</source>
+        <translation>Codici delle zone di instabilità (Tipo_i)</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="294"/>
+        <source>The type of instability zones must be a valid Standard 4.2 code.</source>
+        <translation>Il tipo delle zone di instabilità deve essere un codice valido degli Standard 4.2.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="305"/>
+        <source>Instability codes not in Standard 4.2</source>
+        <translation>Codici di instabilità non presenti negli Standard 4.2</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="305"/>
+        <source>Instability codes 3054, 3055, 3056, 3075, 3081, 3082, 3090, 3091 and 3092 are not defined in Standard 4.2.</source>
+        <translation>I codici di instabilità 3054, 3055, 3056, 3075, 3081, 3082, 3090, 3091 e 3092 non sono definiti negli Standard 4.2.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="314"/>
+        <source>Level 1 zones without amplification factors</source>
+        <translation>Zone di livello 1 senza fattori di amplificazione</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="314"/>
+        <source>Level 1 zones must leave the amplification factors empty.</source>
+        <translation>Nelle zone di livello 1 i fattori di amplificazione devono restare vuoti.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="323"/>
+        <source>Level 2/3 requires level 1</source>
+        <translation>Il livello 2/3 richiede il livello 1</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="323"/>
+        <source>Level 2 and 3 zones require the level 1 zones.</source>
+        <translation>Le zone di livello 2 e 3 richiedono le zone di livello 1.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="332"/>
+        <source>Level 2/3 zones with LIVELLO 2 or 3</source>
+        <translation>Zone di livello 2/3 con LIVELLO 2 o 3</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="332"/>
+        <source>The LIVELLO field of level 2/3 zones must be 2 or 3.</source>
+        <translation>Il campo LIVELLO delle zone di livello 2/3 deve valere 2 o 3.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="341"/>
+        <source>Amplification factors of level 2/3 zones</source>
+        <translation>Fattori di amplificazione delle zone di livello 2/3</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="341"/>
+        <source>Level 2/3 amplification zones need at least one amplification factor.</source>
+        <translation>Le zone suscettibili di amplificazione di livello 2/3 richiedono almeno un fattore di amplificazione.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="352"/>
+        <source>Subsoil category (CAT) of level 2/3 zones</source>
+        <translation>Categoria di sottosuolo (CAT) delle zone di livello 2/3</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="352"/>
+        <source>Level 2/3 amplification zones need a valid subsoil category (CAT).</source>
+        <translation>Le zone suscettibili di amplificazione di livello 2/3 richiedono una categoria di sottosuolo (CAT) valida.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="363"/>
+        <source>Amplification = 1.0 in stable zones</source>
+        <translation>Amplificazione = 1.0 nelle zone stabili</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="363"/>
+        <source>The amplification factors of stable zones must be 1.0.</source>
+        <translation>I fattori di amplificazione delle zone stabili devono valere 1.0.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="372"/>
+        <source>FA0105, FA0408, FA0711 at level 3</source>
+        <translation>FA0105, FA0408, FA0711 al livello 3</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="372"/>
+        <source>FA0105, FA0408 and FA0711 are mandatory in level 3 amplification zones.</source>
+        <translation>FA0105, FA0408 e FA0711 sono obbligatori nelle zone suscettibili di amplificazione di livello 3.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="383"/>
+        <source>Representative spectra at level 3</source>
+        <translation>Spettri rappresentativi al livello 3</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="383"/>
+        <source>Level 3 amplification zones need a representative spectrum file.</source>
+        <translation>Le zone suscettibili di amplificazione di livello 3 richiedono un file dello spettro rappresentativo.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="394"/>
+        <source>Level 3 fields filled in level 2 zones</source>
+        <translation>Campi del livello 3 compilati in zone di livello 2</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="394"/>
+        <source>Spectra and instability parameters (FRT, FRR, IL, DISL) are for level 3 zones only.</source>
+        <translation>Spettri e parametri di instabilità (FRT, FRR, IL, DISL) riguardano solo le zone di livello 3.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="405"/>
+        <source>Instability parameters (FRT/FRR, IL, DISL) at level 3</source>
+        <translation>Parametri di instabilità (FRT/FRR, IL, DISL) al livello 3</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="405"/>
+        <source>Level 3 instability zones need the parameters of their instability type: FRT/FRR, IL or DISL.</source>
+        <translation>Le zone di instabilità di livello 3 richiedono i parametri del proprio tipo di instabilità: FRT/FRR, IL o DISL.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="414"/>
+        <source>Study metadata present</source>
+        <translation>Presenza dei metadati dello studio</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="414"/>
+        <source>The study metadata record must be present.</source>
+        <translation>Il record dei metadati dello studio deve essere presente.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="423"/>
+        <source>Required metadata fields filled</source>
+        <translation>Campi obbligatori dei metadati compilati</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="423"/>
+        <source>All the required metadata fields must be filled.</source>
+        <translation>Tutti i campi obbligatori dei metadati devono essere compilati.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="432"/>
+        <source>Metadata reference system EPSG:32633</source>
+        <translation>Sistema di riferimento dei metadati EPSG:32633</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="432"/>
+        <source>The reference system declared in the metadata must be EPSG:32633.</source>
+        <translation>Il sistema di riferimento dichiarato nei metadati deve essere EPSG:32633.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="443"/>
+        <source>Empty or invalid geometries</source>
+        <translation>Geometrie vuote o non valide</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="443"/>
+        <source>Geometries must not be empty or invalid.</source>
+        <translation>Le geometrie non devono essere vuote o non valide.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="453"/>
+        <source>Overlapping polygons in Stab, Instab, Geotec</source>
+        <translation>Poligoni sovrapposti in Stab, Instab, Geotec</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="453"/>
+        <source>Polygons of the Stab, Instab and Geotec layers must not overlap.</source>
+        <translation>I poligoni dei layer Stab, Instab e Geotec non devono sovrapporsi.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="465"/>
+        <source>Overlaps between stable and unstable zones</source>
+        <translation>Sovrapposizioni tra zone stabili e instabili</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="465"/>
+        <source>Stable and unstable zones should not overlap.</source>
+        <translation>Le zone stabili e quelle instabili non dovrebbero sovrapporsi.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="475"/>
+        <source>Survey sites outside the municipality</source>
+        <translation>Siti di indagine esterni al comune</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="475"/>
+        <source>Survey sites must be inside the municipality.</source>
+        <translation>I siti di indagine devono trovarsi all'interno del comune.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="485"/>
+        <source>SMS survey inside each amplification zone</source>
+        <translation>Indagine SMS in ogni zona suscettibile di amplificazione</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="485"/>
+        <source>Each homogeneous amplification zone must contain at least one SMS survey site.</source>
+        <translation>Ogni zona omogenea suscettibile di amplificazione deve contenere almeno un sito con indagine SMS.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="497"/>
+        <source>Level 2/3 zones outside level 1 zones</source>
+        <translation>Zone di livello 2/3 esterne alle zone di livello 1</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="497"/>
+        <source>Level 2/3 zones must be inside level 1 zones.</source>
+        <translation>Le zone di livello 2/3 devono trovarsi all'interno delle zone di livello 1.</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="515"/>
+        <source>Project</source>
+        <translation>Progetto</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="516"/>
+        <source>Surveys (CdI)</source>
+        <translation>Indagini (CdI)</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="517"/>
+        <source>Geological-technical map (CGT)</source>
+        <translation>Carta geologico-tecnica (CGT)</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="518"/>
+        <source>Seismic zonation (MS)</source>
+        <translation>Microzonazione sismica (MS)</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="519"/>
+        <source>Metadata</source>
+        <translation>Metadati</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="520"/>
+        <source>Geometry</source>
+        <translation>Geometrie</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="553"/>
+        <source>Check could not be run: {}</source>
+        <translation>Impossibile eseguire il controllo: {}</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="771"/>
+        <source>No level 1 (MOPS) zones</source>
+        <translation>Nessuna zona di livello 1 (MOPS)</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="806"/>
+        <source>Level 2/3 zones without level 1 zones</source>
+        <translation>Zone di livello 2/3 senza zone di livello 1</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="841"/>
+        <source>missing</source>
+        <translation>mancante</translation>
+    </message>
+    <message>
+        <location filename="../gui/project_dashboard/checks.py" line="873"/>
+        <source>No metadata record</source>
+        <translation>Nessun record dei metadati</translation>
     </message>
 </context>
 <context>
