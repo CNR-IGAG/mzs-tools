@@ -47,16 +47,16 @@ from qgis.PyQt.QtCore import QCoreApplication
 
 from .constants import NO_OVERLAPS_LAYER_GROUPS, NO_SELF_OVERLAPS_TABLES
 
-try:
-    from qgis.core import QgsNotSupportedException
-except ImportError:  # pragma: no cover - older QGIS builds
-    QgsNotSupportedException = Exception
-
 if TYPE_CHECKING:
     from .db_manager import DatabaseManager
 
 Key = tuple[str, int]  # (layer name, fid/pkuid)
-COVERAGE_TOOLS_AVAILABLE = hasattr(QgsGeometry, "simplifyCoverageVW") and hasattr(QgsGeometry, "validateCoverage")
+# the QGIS coverage API (3.36+) raises QgsNotSupportedException when QGIS is built against GEOS < 3.12
+COVERAGE_TOOLS_AVAILABLE = (
+    hasattr(QgsGeometry, "simplifyCoverageVW")
+    and hasattr(QgsGeometry, "validateCoverage")
+    and (Qgis.geosVersionMajor(), Qgis.geosVersionMinor()) >= (3, 12)
+)
 
 # tables written by write_table_edits and restore_tables_from_backup
 CLEANABLE_TABLES = frozenset(NO_SELF_OVERLAPS_TABLES)
@@ -338,12 +338,7 @@ def clean_polygons(
         collection = QgsGeometryCollection()
         for face_id, _ in face_keys:
             collection.addGeometry(faces[face_id].constGet().clone())
-        try:
-            simplified = QgsGeometry(collection).simplifyCoverageVW(params.simplify_tolerance, False)
-        except QgsNotSupportedException as e:
-            raise CleanerError(
-                tr("Topology-preserving simplification requires QGIS 3.36 or later with GEOS 3.12 or later.")
-            ) from e
+        simplified = QgsGeometry(collection).simplifyCoverageVW(params.simplify_tolerance, False)
         simplified_faces = simplified.asGeometryCollection() if not simplified.isNull() else []
         if len(simplified_faces) != len(face_keys):
             raise CleanerError(tr("Coverage simplification failed."))
@@ -375,11 +370,8 @@ def clean_polygons(
         collection = QgsGeometryCollection()
         for g in geometries.values():
             collection.addGeometry(g.constGet().clone())
-        try:
-            validity, _ = QgsGeometry(collection).validateCoverage(0.0)
-            stats.coverage_valid = validity == Qgis.CoverageValidityResult.Valid
-        except QgsNotSupportedException:
-            stats.coverage_valid = None
+        validity, _ = QgsGeometry(collection).validateCoverage(0.0)
+        stats.coverage_valid = validity == Qgis.CoverageValidityResult.Valid
     progress.set(100)
 
     return CleanerResult(geometries, deleted, stats)

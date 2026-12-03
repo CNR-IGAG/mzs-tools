@@ -27,6 +27,7 @@ import pytest
 from qgis.core import QgsProject
 from qgis.PyQt.QtWidgets import QFileDialog, QMessageBox
 
+from mzs_tools.core.polygon_cleaner import COVERAGE_TOOLS_AVAILABLE
 from mzs_tools.gui.dlg_clean_polygons import DlgCleanPolygons
 from mzs_tools.gui.project_dashboard.geometry_checks import find_overlaps
 
@@ -122,7 +123,8 @@ def test_dialog_cleanup_apply_stale_guard_and_restore(
     assert dialog.btn_run.isEnabled() is True
     assert dialog.progress_bar.isHidden()
     assert "instab_l1: " in dialog.txt_summary.toPlainText()
-    assert "Valid coverage: yes" in dialog.txt_summary.toPlainText()
+    expected_coverage = "Valid coverage: yes" if COVERAGE_TOOLS_AVAILABLE else "Valid coverage: not checked"
+    assert expected_coverage in dialog.txt_summary.toPlainText()
     assert dialog.edits is not None
     assert duplicate_pk in dialog.edits["instab_l1"][1]
     group = _preview_group(dialog)
