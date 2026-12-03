@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING
 
 from qgis.PyQt.QtCore import QCoreApplication
 
-from ...core.db_manager import DatabaseError
+from ...core.db_manager import DatabaseError, DatabaseManager
 from ...plugin_utils.logging import MzSToolsLogger
 from .stats_model import (
     AMPLIFICATION_FIELDS,
@@ -532,7 +532,11 @@ class ProjectChecker:
     def __init__(self, prj_manager: "MzSProjectManager", definitions: dict[str, CheckDef]):
         self.prj_manager = prj_manager
         self.definitions = definitions
-        self.db = prj_manager.db
+
+    @property
+    def db(self) -> "DatabaseManager":
+        # resolved on every access: the project manager replaces its DatabaseManager when another project is opened
+        return self.prj_manager.db
 
     # ------------------------------------------------------------------ API
 

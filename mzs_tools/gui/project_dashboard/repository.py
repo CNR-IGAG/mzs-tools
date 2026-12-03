@@ -27,6 +27,7 @@ from .checks import META_REQUIRED_FIELDS
 from .stats_model import ProjectStats, ZoneArea, year_histogram
 
 if TYPE_CHECKING:
+    from ...core.db_manager import DatabaseManager
     from ...core.mzs_project_manager import MzSProjectManager
 
 COUNTED_TABLES = (
@@ -60,7 +61,11 @@ class ProjectStatsRepository:
 
     def __init__(self, prj_manager: "MzSProjectManager"):
         self.prj_manager = prj_manager
-        self.db = prj_manager.db
+
+    @property
+    def db(self) -> "DatabaseManager":
+        # resolved on every access: the project manager replaces its DatabaseManager when another project is opened
+        return self.prj_manager.db
 
     def collect(self) -> ProjectStats:
         stats = ProjectStats()
