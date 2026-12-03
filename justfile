@@ -144,7 +144,8 @@ test TESTS_TO_RUN="tests": test-sync
 test-gui TESTS_TO_RUN="tests" GUI_TIMEOUT="2": test-sync
     GUI_TIMEOUT={{ GUI_TIMEOUT }} uv run pytest --cov={{ PLUGIN_SLUG }} --cov-report=term-missing --basetemp=.pytest_tmp -rs -v {{ TESTS_TO_RUN }}
 
-# Run the test suite in official QGIS Docker images: a matrix entry of the Tester workflow (e.g. "stable-resolute", "3.44-jammy") or "all"
+# Run the test suite in official QGIS Docker images: a matrix entry of the Tester workflow (e.g. "stable-resolute", "3.44-jammy") or "all".
+# Extra arguments are passed to pytest, e.g. test paths: just test-docker 3.44-jammy tests/integration/test_polygon_cleaner.py
 test-docker IMAGE="stable-resolute" *PYTEST_ARGS:
     #!/bin/bash
     set -uo pipefail

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Run the test suite inside an official qgis/qgis Docker image.
 # Used by the Tester workflow, `just test-docker` and `just test-act`.
-# Usage: tests/run_docker_tests.sh [extra pytest args...]
+# Usage: tests/run_docker_tests.sh [pytest args and test paths...]
+# Without test paths, pytest runs the `testpaths` of pyproject.toml (tests/).
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -35,5 +36,5 @@ python3 --version
 
 uv venv "$UV_PROJECT_ENVIRONMENT" --clear --system-site-packages --python /usr/bin/python3
 uv sync --locked --only-group testing
-uv run --no-sync python -m pytest tests/ -v -rs --qgis_disable_gui -p no:cacheprovider \
+uv run --no-sync python -m pytest -v -rs --qgis_disable_gui -p no:cacheprovider \
     --basetemp=/tmp/mzs-tools-pytest "$@"

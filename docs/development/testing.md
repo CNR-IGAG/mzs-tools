@@ -152,10 +152,15 @@ The script, running as root in the container with the repository mounted anywher
 
 1. installs the Java runtime (needed for the MDB tests) and uv;
 2. creates a virtual environment in `/tmp/mzs-tools-venv` with access to the system site packages (QGIS) and installs the `testing` group from `uv.lock` (`uv sync --locked --only-group testing`);
-3. runs `pytest tests/ -v -rs --qgis_disable_gui` with the arguments passed to it;
+3. runs `pytest -v -rs --qgis_disable_gui` with the arguments passed to it: pytest options and test paths. Without test paths, pytest runs the `testpaths` of `pyproject.toml` (`tests/`);
 4. gives the files created as root in the mounted repository back to the owner of the repository.
 
-`just test-docker` runs it with `docker run --rm -t --tmpfs /tmp:exec -v "$PWD":/tests_directory qgis/qgis:<image>`. With `all` the recipe keeps going after a failure and lists the failed images at the end.
+`just test-docker` runs it with `docker run --rm -t --tmpfs /tmp:exec -v "$PWD":/tests_directory qgis/qgis:<image>`. With `all` the recipe keeps going after a failure and lists the failed images at the end. Arguments after the image are passed to pytest, so a subset of the tests can be run:
+
+```bash
+just test-docker 3.44-jammy tests/integration/test_polygon_cleaner.py tests/e2e/test_clean_polygons_dialog.py
+just test-docker all -k clean_polygons
+```
 
 Notes:
 
