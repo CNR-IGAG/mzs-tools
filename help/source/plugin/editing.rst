@@ -184,6 +184,21 @@ Gli strumenti in alto permettono di:
 Consultazione e modifica dei dati
 =================================
 
+Il modo più semplice per consultare i dati di un sito già presente in mappa è selezionarlo con gli strumenti di
+QGIS:
+
+#. verificare che l'opzione **sincronizzare la selezione** del cruscotto sia attiva (lo è di default);
+#. nel pannello dei layer, selezionare il layer **Siti puntuali** o **Siti lineari** del gruppo *Indagini*;
+#. con gli strumenti di selezione di QGIS (ad esempio *Seleziona elementi per area o singolo clic*), selezionare
+   in mappa **un solo** sito (punto o linea).
+
+Il sito viene evidenziato nell'elenco del cruscotto e i suoi dati vengono mostrati nella scheda **Dati**; da qui si
+può espandere il sito per consultarne le indagini e i parametri. Se necessario, il cruscotto passa automaticamente
+dall'elenco dei siti puntuali a quello dei siti lineari (o viceversa) e azzera la ricerca in corso.
+
+.. Note:: La sincronizzazione avviene solo quando sul layer è selezionato **un solo** sito: se la selezione comprende
+  più siti (o nessuno), l'elenco del cruscotto non cambia.
+
 Selezionando un elemento nell'elenco, la scheda **Dati** mostra un riepilogo (ad esempio, per un'indagine, i
 parametri presenti e l'intervallo di profondità) e la maschera con tutti i campi del record. I pulsanti in basso
 permettono di:
