@@ -375,3 +375,78 @@ richiedono, senza però interferire con le impostazioni personali effettuate a l
 
 Questo comportamento automatico può comunque essere disattivato o riattivato tramite lo strumento di configurazione di
 MzS Tools (vedi: :ref:`plugin-settings`):
+
+.. _pulizia-topologica:
+
+Pulizia topologica dei poligoni
+"""""""""""""""""""""""""""""""
+
+Gli Standard MS non ammettono sovrapposizioni tra i poligoni di uno stesso shapefile (zone stabili, zone instabili,
+unità geologico-tecniche), e le zone stabili e instabili di uno stesso livello devono formare un'unica suddivisione del
+territorio, senza sovrapposizioni tra loro. Lo strumento **Pulizia topologica dei poligoni**, disponibile nel menu
+|ico_layers| *Strumenti di gestione dei layer*, corregge automaticamente questi errori nei dati del progetto aperto.
+
+.. |ico_layers| image:: ../img/plugin_toolbar_layers_button.png
+  :height: 25
+
+Nella finestra dello strumento, che può rimanere aperta mentre si consulta la mappa, occorre scegliere i **layer da
+ripulire**:
+
+* una **coppia Stab + Instab** (livello 1, oppure livelli 2-3): vengono rimosse le sovrapposizioni all'interno di ciascun
+  layer e quelle tra zone stabili e instabili;
+* **un singolo layer** (``stab_l1``, ``instab_l1``, ``stab_l23``, ``instab_l23`` oppure ``geotec``): vengono rimosse solo
+  le sovrapposizioni tra i poligoni di quel layer, senza modificare gli altri.
+
+Lo strumento esegue, in ordine, le seguenti operazioni:
+
+#. **riparazione** delle geometrie non valide (le geometrie vuote o non poligonali vengono ignorate e lasciate
+   invariate);
+#. **rimozione dei duplicati e delle sovrapposizioni**: ogni area coperta da più poligoni viene assegnata a uno solo di
+   essi. Nel caso di una coppia Stab + Instab prevale il layer scelto in *Layer prevalente nelle sovrapposizioni*; tra i
+   poligoni di uno stesso layer prevale il poligono **più piccolo** (ad esempio una zona disegnata sopra una zona più
+   ampia mantiene la propria forma) oppure, se indicato in *Regola per le sovrapposizioni all'interno di un layer*, il
+   poligono **più grande**. I poligoni duplicati o interamente coperti vengono eliminati;
+#. **assorbimento dei poligoni piccoli**: le parti con area inferiore all'*Area minima dei poligoni* vengono unite al
+   poligono adiacente con il bordo in comune più lungo, anche se appartiene all'altro layer della coppia. Le parti
+   piccole senza poligoni adiacenti vengono mantenute oppure, se selezionata l'opzione corrispondente, eliminate;
+#. **riempimento dei piccoli vuoti**: i vuoti interamente racchiusi dai poligoni, con area non superiore all'*Area
+   massima dei vuoti da riempire*, vengono assegnati al poligono adiacente con il bordo in comune più lungo. I vuoti
+   più grandi e quelli aperti verso l'esterno non vengono modificati;
+#. **semplificazione** facoltativa (*Tolleranza della semplificazione*): riduce i vertici in eccesso preservando la
+   topologia, cioè senza creare nuove sovrapposizioni o nuovi vuoti tra i poligoni. Richiede QGIS 3.36 o successivo con
+   GEOS 3.12 o successivo; nelle versioni precedenti l'opzione è disattivata.
+
+Un valore pari a 0 disattiva il passaggio corrispondente. Le aree sono espresse in m², la tolleranza in m.
+
+Facendo clic su **Esegui** l'elaborazione viene avviata in background, senza bloccare QGIS. Al termine la finestra
+riporta un riepilogo (elementi letti, geometrie riparate, area sovrapposta risolta, elementi eliminati, poligoni
+assorbiti, vuoti riempiti, validità della copertura) e il numero di elementi da modificare e da eliminare per ciascun
+layer. **I dati del progetto non vengono ancora modificati**: nella legenda viene aggiunto il gruppo *Anteprima pulizia
+topologica dei poligoni*, che contiene:
+
+* un layer *ripulito* per ogni layer elaborato, con lo stesso stile del layer originale;
+* il layer **Aree modificate**, che evidenzia le aree aggiunte (in verde) e rimosse (in rosso) da ogni poligono e i
+  poligoni eliminati (in grigio).
+
+Dopo aver verificato l'anteprima, il pulsante **Applica al database** scrive le modifiche nel database del progetto.
+Prima della scrittura viene creata automaticamente una **copia di backup del database** nella cartella ``db`` del
+progetto (``indagini_backup_v<versione>_<data e ora>.sqlite``). Le modifiche vengono scritte in un'unica operazione:
+in caso di errore il database non viene modificato. I poligoni modificati mantengono i propri identificativi
+(``ID_z``, ``ID_i``, ``ID_gt``) e i propri attributi; i poligoni duplicati o interamente coperti vengono eliminati.
+Dopo l'applicazione i layer *ripuliti* dell'anteprima vengono rimossi, mentre il layer *Aree modificate* viene
+mantenuto per consultazione.
+
+Il pulsante **Ripristina da backup…** consente di annullare la pulizia: dopo aver selezionato un file di backup, tutti
+gli elementi dei layer selezionati vengono sostituiti con quelli contenuti nel backup. Anche in questo caso viene prima
+creata una copia di backup del database attuale. Gli altri layer del progetto non vengono modificati.
+
+.. Note:: Prima di eseguire la pulizia occorre **terminare la modifica** dei layer interessati (salvando o annullando
+   le modifiche) e **rimuovere eventuali filtri** impostati sui layer. Se i layer vengono modificati dopo l'anteprima,
+   l'applicazione viene bloccata ed è necessario eseguire nuovamente la pulizia.
+
+.. tip:: Dopo la pulizia è possibile verificare il risultato con i controlli geometrici del
+   :ref:`cruscotto-progetto` (*Poligoni sovrapposti in Stab, Instab, Geotec* e *Sovrapposizioni tra zone stabili e
+   instabili*).
+
+La stessa elaborazione è disponibile, per qualsiasi layer poligonale e senza modificare i dati di input, come algoritmo
+di Processing (vedi: :ref:`processing-pulizia-topologica`).

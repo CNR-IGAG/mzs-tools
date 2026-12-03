@@ -1981,9 +1981,13 @@ class MzSProjectManager:
         if not out_dir:
             out_dir = self.project_path / "db"
 
-        db_backup_path = (
-            out_dir / f"indagini_backup_v{self.project_version}_{datetime.now().strftime('%Y_%m_%d_%H_%M')}.sqlite"
-        )
+        stem = f"indagini_backup_v{self.project_version}_{datetime.now().strftime('%Y_%m_%d_%H_%M_%S')}"
+        db_backup_path = out_dir / f"{stem}.sqlite"
+        # never overwrite an existing backup (e.g. the one being restored, created in the same second)
+        n = 1
+        while db_backup_path.exists():
+            db_backup_path = out_dir / f"{stem}_{n}.sqlite"
+            n += 1
 
         self.log(f"Backing up database in {db_backup_path}...")
         shutil.copy(self.db_path, db_backup_path)

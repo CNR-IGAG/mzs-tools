@@ -23,6 +23,7 @@ from qgis.PyQt.QtGui import QIcon
 from ..__about__ import DIR_PLUGIN_ROOT
 from ..plugin_utils.misc import install_translator
 from .algorithms import (
+    CleanPolygonsAlgorithm,
     ExportProjectsInFolderToStandardAlgorithm,
     ExportProjectToStandardAlgorithm,
     ImportStandardProjectAlgorithm,
@@ -49,6 +50,7 @@ class MzSToolsProvider(QgsProcessingProvider):
         self.addAlgorithm(ImportStandardProjectsInFolderAlgorithm())
         self.addAlgorithm(ExportProjectToStandardAlgorithm())
         self.addAlgorithm(ExportProjectsInFolderToStandardAlgorithm())
+        self.addAlgorithm(CleanPolygonsAlgorithm())
 
 
 class MzSToolsProcessingPlugin:

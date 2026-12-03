@@ -92,7 +92,8 @@ La scheda **Conformità** elenca i controlli, raggruppati per tema:
   EPSG:32633;
 * **Geometrie**: geometrie vuote o non valide, sovrapposizioni tra i poligoni dei layer Stab, Instab e Geotec e tra
   zone stabili e instabili, siti di indagine esterni al comune, presenza di un'indagine SMS in ogni zona suscettibile
-  di amplificazione, zone di livello 2/3 esterne alle zone di livello 1.
+  di amplificazione, zone di livello 2/3 esterne alle zone di livello 1. Le sovrapposizioni tra poligoni possono
+  essere corrette con lo strumento di :ref:`pulizia-topologica`.
 
 Per ogni controllo sono indicati la gravità (icona rossa per gli errori, arancione per gli avvisi, blu per le note,
 grigia per i controlli non eseguiti), il livello di approfondimento dello studio a cui si applica e il numero di

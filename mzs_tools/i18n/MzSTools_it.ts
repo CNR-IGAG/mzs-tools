@@ -153,6 +153,106 @@
         <source>Project exported to {0}.</source>
         <translation>Progetto esportato in {0}.</translation>
     </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="196"/>
+        <source>No valid polygon geometries to process.</source>
+        <translation>Nessuna geometria poligonale valida da elaborare.</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="202"/>
+        <source>Noding of the polygon boundaries failed.</source>
+        <translation>Il calcolo dei nodi dei contorni dei poligoni non è riuscito.</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="344"/>
+        <source>Topology-preserving simplification requires QGIS 3.36 or later with GEOS 3.12 or later.</source>
+        <translation>La semplificazione con preservazione della topologia richiede QGIS 3.36 o successivo con GEOS 3.12 o successivo.</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="349"/>
+        <source>Coverage simplification failed.</source>
+        <translation>La semplificazione della copertura non è riuscita.</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="430"/>
+        <source>Features read: {0}</source>
+        <translation>Elementi letti: {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="431"/>
+        <source>Geometries repaired: {0}</source>
+        <translation>Geometrie riparate: {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="432"/>
+        <source>Features skipped (empty or non-polygonal geometry): {0}</source>
+        <translation>Elementi ignorati (geometria vuota o non poligonale): {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="433"/>
+        <source>Overlapping area resolved: {0:.2f}</source>
+        <translation>Area sovrapposta risolta: {0:.2f}</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="434"/>
+        <source>Features removed (duplicates or entirely covered): {0}</source>
+        <translation>Elementi rimossi (duplicati o interamente coperti): {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="435"/>
+        <source>Small polygons absorbed: {0}; without neighbours: {1} ({2})</source>
+        <translation>Poligoni piccoli assorbiti: {0}; senza poligoni adiacenti: {1} ({2})</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="435"/>
+        <source>deleted</source>
+        <translation>eliminati</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="435"/>
+        <source>kept</source>
+        <translation>mantenuti</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="438"/>
+        <source>Gaps filled: {0}; gaps left: {1}</source>
+        <translation>Vuoti riempiti: {0}; vuoti rimasti: {1}</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="441"/>
+        <source>Topology-preserving simplification applied</source>
+        <translation>Semplificazione con preservazione della topologia applicata</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="443"/>
+        <source>not checked</source>
+        <translation>non verificata</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="445"/>
+        <source>yes</source>
+        <translation>sì</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="447"/>
+        <source>no</source>
+        <translation>no</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="448"/>
+        <source>Valid coverage: {0}</source>
+        <translation>Copertura valida: {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="491"/>
+        <source>Table {} not found in the backup.</source>
+        <translation>Tabella {} non trovata nel backup.</translation>
+    </message>
+    <message>
+        <location filename="../core/polygon_cleaner.py" line="493"/>
+        <source>Table {} in the backup has a different structure.</source>
+        <translation>La tabella {} nel backup ha una struttura diversa.</translation>
+    </message>
 </context>
 <context>
     <name>AttachmentsTaskManager</name>
@@ -180,6 +280,129 @@
         <location filename="../tasks/attachments_task_manager.py" line="160"/>
         <source>Attachment check cancelled!</source>
         <translation>Controllo degli allegati annullato!</translation>
+    </message>
+</context>
+<context>
+    <name>CleanPolygonsAlgorithm</name>
+    <message>
+        <location filename="../processing/algorithms.py" line="676"/>
+        <source>Clean polygon topology</source>
+        <translation>Pulizia topologica dei poligoni</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="679"/>
+        <source>Geometry</source>
+        <translation>Geometrie</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="685"/>
+        <source>Repair the geometries of a polygon layer and remove duplicates and overlaps within the layer. Optionally a second layer (e.g. Instab with Stab) is cleaned together with the first one: overlaps between the two layers are removed too, the layer chosen as prevailing wins and the result is split back into the two layers. Within a layer (and between layers with no priority) the overlap rule decides which polygon wins: the smaller or the larger one. Small polygons are absorbed by the neighbour with the longest shared border and small gaps between polygons are filled. The input layers are not modified. A threshold of 0 disables the corresponding step; areas and tolerances are in the units of the working CRS. The optional simplification preserves the topology between polygons and requires QGIS 3.36 or later with GEOS 3.12 or later.</source>
+        <translation>Ripara le geometrie di un layer poligonale e rimuove i duplicati e le sovrapposizioni all'interno del layer. Facoltativamente un secondo layer (ad es. Instab con Stab) viene elaborato insieme al primo: vengono rimosse anche le sovrapposizioni tra i due layer, prevale il layer scelto e il risultato viene nuovamente suddiviso nei due layer. All'interno di un layer (e tra layer senza priorità) la regola delle sovrapposizioni stabilisce quale poligono prevale: il più piccolo o il più grande. I poligoni piccoli vengono assorbiti dal poligono adiacente con il bordo in comune più lungo e i piccoli vuoti tra i poligoni vengono riempiti. I layer di input non vengono modificati. Una soglia pari a 0 disattiva il passaggio corrispondente; aree e tolleranze sono espresse nelle unità del SR di lavoro. La semplificazione facoltativa preserva la topologia tra i poligoni e richiede QGIS 3.36 o successivo con GEOS 3.12 o successivo.</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="700"/>
+        <source>Polygon layer</source>
+        <translation>Layer poligonale</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="701"/>
+        <source>Second polygon layer, cleaned together with the first one (e.g. Instab with Stab)</source>
+        <translation>Secondo layer poligonale, elaborato insieme al primo (ad es. Instab con Stab)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="709"/>
+        <source>Prevailing layer (ignored without a second layer)</source>
+        <translation>Layer prevalente (ignorato senza un secondo layer)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="709"/>
+        <source>First layer prevails</source>
+        <translation>Prevale il primo layer</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="709"/>
+        <source>Second layer prevails</source>
+        <translation>Prevale il secondo layer</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="717"/>
+        <source>Overlap rule</source>
+        <translation>Regola per le sovrapposizioni</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="717"/>
+        <source>Smaller polygon prevails</source>
+        <translation>Prevale il poligono più piccolo</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="717"/>
+        <source>Larger polygon prevails</source>
+        <translation>Prevale il poligono più grande</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="725"/>
+        <source>Working CRS, projected (empty = CRS of the first layer)</source>
+        <translation>SR di lavoro, proiettato (vuoto = SR del primo layer)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="732"/>
+        <source>Minimum polygon area (CRS units², 0 = disabled)</source>
+        <translation>Area minima dei poligoni (unità del SR², 0 = disattivato)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="741"/>
+        <source>Delete small polygons without neighbours</source>
+        <translation>Elimina i poligoni piccoli senza poligoni adiacenti</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="746"/>
+        <source>Maximum area of the gaps to fill (CRS units², 0 = disabled)</source>
+        <translation>Area massima dei vuoti da riempire (unità del SR², 0 = disattivato)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="755"/>
+        <source>Topology-preserving simplification tolerance (CRS units, 0 = disabled)</source>
+        <translation>Tolleranza della semplificazione con preservazione della topologia (unità del SR, 0 = disattivato)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="764"/>
+        <source>Cleaned layer</source>
+        <translation>Layer ripulito</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="765"/>
+        <source>Cleaned second layer</source>
+        <translation>Secondo layer ripulito</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="774"/>
+        <source>Cleaned merge (LAYER_SRC field)</source>
+        <translation>Unione ripulita (campo LAYER_SRC)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="783"/>
+        <source>Changed areas</source>
+        <translation>Aree modificate</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="827"/>
+        <source>The output for the second layer is required when a second layer is given.</source>
+        <translation>L'output del secondo layer è obbligatorio quando viene indicato un secondo layer.</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="842"/>
+        <source>A projected CRS is required to compute areas: set the working CRS.</source>
+        <translation>Per il calcolo delle aree è necessario un SR proiettato: imposta il SR di lavoro.</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="913"/>
+        <source>{0}: {1} features modified, {2} deleted</source>
+        <translation>{0}: {1} elementi modificati, {2} eliminati</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="923"/>
+        <source>Skipped {0} feature {1}: empty or non-polygonal geometry</source>
+        <translation>Ignorato elemento {1} di {0}: geometria vuota o non poligonale</translation>
     </message>
 </context>
 <context>
@@ -268,6 +491,254 @@ Vuoi installarle ora con pip?
 In alternativa usa il plugin QPIP.
 
 Nota: Dovrai anche installare Java JRE sul tuo sistema per poter accedere ai database Access. Consulta la documentazione per i dettagli.</translation>
+    </message>
+</context>
+<context>
+    <name>DlgCleanPolygons</name>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="14"/>
+        <source>Clean polygon topology</source>
+        <translation>Pulizia topologica dei poligoni</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="20"/>
+        <source>Layers to clean</source>
+        <translation>Layer da ripulire</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="32"/>
+        <source>Parameters</source>
+        <translation>Parametri</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="38"/>
+        <source>Layer prevailing in overlaps</source>
+        <translation>Layer prevalente nelle sovrapposizioni</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="46"/>
+        <source>Stab prevails over Instab</source>
+        <translation>Stab prevale su Instab</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="51"/>
+        <source>Instab prevails over Stab</source>
+        <translation>Instab prevale su Stab</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="59"/>
+        <source>Rule for overlaps within a layer</source>
+        <translation>Regola per le sovrapposizioni all'interno di un layer</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="69"/>
+        <source>Minimum polygon area (smaller polygons are absorbed by the neighbour with the longest shared border, 0 = disabled)</source>
+        <translation>Area minima dei poligoni (i poligoni più piccoli vengono assorbiti dal poligono adiacente con il bordo in comune più lungo, 0 = disattivato)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="112"/>
+        <source> m²</source>
+        <translation> m²</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="95"/>
+        <source>Delete small polygons without neighbours</source>
+        <translation>Elimina i poligoni piccoli senza poligoni adiacenti</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="102"/>
+        <source>Maximum area of the gaps to fill (0 = disabled)</source>
+        <translation>Area massima dei vuoti da riempire (0 = disattivato)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="128"/>
+        <source>Topology-preserving simplification tolerance (0 = disabled)</source>
+        <translation>Tolleranza della semplificazione con preservazione della topologia (0 = disattivato)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="138"/>
+        <source> m</source>
+        <translation> m</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="189"/>
+        <source>Run</source>
+        <translation>Esegui</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="199"/>
+        <source>Apply to database</source>
+        <translation>Applica al database</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.ui" line="219"/>
+        <source>Restore from backup…</source>
+        <translation>Ripristina da backup…</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="87"/>
+        <source>Requires QGIS 3.36 or later with GEOS 3.12 or later</source>
+        <translation>Richiede QGIS 3.36 o successivo con GEOS 3.12 o successivo</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="109"/>
+        <source>Stab, level 1 only (stab_l1)</source>
+        <translation>Solo Stab, livello 1 (stab_l1)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="110"/>
+        <source>Instab, level 1 only (instab_l1)</source>
+        <translation>Solo Instab, livello 1 (instab_l1)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="111"/>
+        <source>Stab, levels 2-3 only (stab_l23)</source>
+        <translation>Solo Stab, livelli 2-3 (stab_l23)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="112"/>
+        <source>Instab, levels 2-3 only (instab_l23)</source>
+        <translation>Solo Instab, livelli 2-3 (instab_l23)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="113"/>
+        <source>Geotec units only (geotec)</source>
+        <translation>Solo unità geologico-tecniche (geotec)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="115"/>
+        <source>Stab + Instab, level 1 (stab_l1, instab_l1)</source>
+        <translation>Stab + Instab, livello 1 (stab_l1, instab_l1)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="115"/>
+        <source>Stab + Instab, levels 2-3 (stab_l23, instab_l23)</source>
+        <translation>Stab + Instab, livelli 2-3 (stab_l23, instab_l23)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="125"/>
+        <source>Smaller polygon prevails</source>
+        <translation>Prevale il poligono più piccolo</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="126"/>
+        <source>Larger polygon prevails</source>
+        <translation>Prevale il poligono più grande</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="175"/>
+        <source>Layer {} not found in the project.</source>
+        <translation>Layer {} non trovato nel progetto.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="178"/>
+        <source>Stop editing layer {} (save or discard the changes) before running the cleanup.</source>
+        <translation>Termina la modifica del layer {} (salva o annulla le modifiche) prima di eseguire la pulizia.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="185"/>
+        <source>Remove the filter from layer {} before running the cleanup.</source>
+        <translation>Rimuovi il filtro dal layer {} prima di eseguire la pulizia.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="203"/>
+        <source>MzS Tools - Clean polygon topology</source>
+        <translation>MzS Tools - Pulizia topologica dei poligoni</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="222"/>
+        <source>Database backup failed: the changes were not applied.</source>
+        <translation>Backup del database non riuscito: le modifiche non sono state applicate.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="271"/>
+        <source>{0}: {1} features to modify, {2} to delete</source>
+        <translation>{0}: {1} elementi da modificare, {2} da eliminare</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="276"/>
+        <source>No changes needed.</source>
+        <translation>Nessuna modifica necessaria.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="291"/>
+        <source>Polygon topology cleanup failed:</source>
+        <translation>Pulizia topologica dei poligoni non riuscita:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="321"/>
+        <source>Polygon topology cleanup preview</source>
+        <translation>Anteprima pulizia topologica dei poligoni</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="346"/>
+        <source>Changed areas</source>
+        <translation>Aree modificate</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="366"/>
+        <source>added</source>
+        <translation>aggiunte</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="366"/>
+        <source>removed</source>
+        <translation>rimosse</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="366"/>
+        <source>deleted</source>
+        <translation>eliminati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="402"/>
+        <source>The layers changed after the preview: run the cleanup again.</source>
+        <translation>I layer sono stati modificati dopo l'anteprima: esegui di nuovo la pulizia.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="405"/>
+        <source>Apply the changes to {0}? A backup copy of the database is created first.</source>
+        <translation>Applicare le modifiche a {0}? Prima viene creata una copia di backup del database.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="418"/>
+        <source>Error writing the changes, the database was not modified:</source>
+        <translation>Errore durante la scrittura delle modifiche, il database non è stato modificato:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="424"/>
+        <source>Polygon topology cleanup applied. Database backup:</source>
+        <translation>Pulizia topologica dei poligoni applicata. Backup del database:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="437"/>
+        <source>Select a database backup</source>
+        <translation>Seleziona un backup del database</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="443"/>
+        <source>Select a backup file, not the project database.</source>
+        <translation>Seleziona un file di backup, non il database del progetto.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="445"/>
+        <source>Replace all the features of {0} with those in {1}? A backup copy of the current database is created first.</source>
+        <translation>Sostituire tutti gli elementi di {0} con quelli di {1}? Prima viene creata una copia di backup del database attuale.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="457"/>
+        <source>Error restoring the tables, the database was not modified:</source>
+        <translation>Errore durante il ripristino delle tabelle, il database non è stato modificato:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="462"/>
+        <source>Restored from {0}: {1}</source>
+        <translation>Ripristinato da {0}: {1}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_clean_polygons.py" line="326"/>
+        <source>cleaned</source>
+        <translation>ripulito</translation>
     </message>
 </context>
 <context>
@@ -2267,37 +2738,37 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>ExportProjectToStandardAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="503"/>
+        <location filename="../processing/algorithms.py" line="536"/>
         <source>Export MzS Tools project to standard project</source>
         <translation>Esporta progetto MzS Tools in progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="506"/>
+        <location filename="../processing/algorithms.py" line="539"/>
         <source>Export a MzS Tools project (progetto_MS.qgz) to the standard SM project structure. Use batch mode to export several projects.</source>
         <translation>Esporta un progetto MzS Tools (progetto_MS.qgz) nella struttura di progetto standard MS. Usa la modalità batch per esportare più progetti.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="516"/>
+        <location filename="../processing/algorithms.py" line="549"/>
         <source>MzS Tools project file (progetto_MS.qgz)</source>
         <translation>File del progetto MzS Tools (progetto_MS.qgz)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="525"/>
+        <location filename="../processing/algorithms.py" line="558"/>
         <source>Export status</source>
         <translation>Stato dell'esportazione</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="526"/>
+        <location filename="../processing/algorithms.py" line="559"/>
         <source>Exported standard project folder</source>
         <translation>Cartella del progetto standard esportato</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="527"/>
+        <location filename="../processing/algorithms.py" line="560"/>
         <source>ISTAT code</source>
         <translation>Codice ISTAT</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="528"/>
+        <location filename="../processing/algorithms.py" line="561"/>
         <source>Export log file</source>
         <translation>File di log dell'esportazione</translation>
     </message>
@@ -2305,52 +2776,52 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>ExportProjectsInFolderToStandardAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="560"/>
+        <location filename="../processing/algorithms.py" line="593"/>
         <source>Export MzS Tools projects in folder to standard projects</source>
         <translation>Esporta i progetti MzS Tools di una cartella in progetti standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="563"/>
+        <location filename="../processing/algorithms.py" line="596"/>
         <source>Recursively scan a folder for MzS Tools projects and export each of them to the standard SM project structure. Backup folders created by project updates are ignored.</source>
         <translation>Cerca ricorsivamente i progetti MzS Tools in una cartella ed esporta ciascuno di essi nella struttura di progetto standard MS. Le cartelle di backup create dagli aggiornamenti dei progetti vengono ignorate.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="573"/>
+        <location filename="../processing/algorithms.py" line="606"/>
         <source>Root folder to scan for MzS Tools projects</source>
         <translation>Cartella principale in cui cercare i progetti MzS Tools</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="581"/>
+        <location filename="../processing/algorithms.py" line="614"/>
         <source>Exported projects</source>
         <translation>Progetti esportati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="582"/>
+        <location filename="../processing/algorithms.py" line="615"/>
         <source>Skipped projects</source>
         <translation>Progetti saltati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="583"/>
+        <location filename="../processing/algorithms.py" line="616"/>
         <source>Failed projects</source>
         <translation>Progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="584"/>
+        <location filename="../processing/algorithms.py" line="617"/>
         <source>Exported standard project folders</source>
         <translation>Cartelle dei progetti standard esportati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="585"/>
+        <location filename="../processing/algorithms.py" line="618"/>
         <source>Failed project files</source>
         <translation>File dei progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="599"/>
+        <location filename="../processing/algorithms.py" line="632"/>
         <source>No MzS Tools projects found.</source>
         <translation>Nessun progetto MzS Tools trovato.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="620"/>
+        <location filename="../processing/algorithms.py" line="653"/>
         <source>Exported: {0}, skipped: {1}, failed: {2}</source>
         <translation>Esportati: {0}, saltati: {1}, non riusciti: {2}</translation>
     </message>
@@ -2358,37 +2829,37 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>GeometryChecksTask</name>
     <message>
-        <location filename="../gui/project_dashboard/geometry_checks.py" line="177"/>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="176"/>
         <source>MzS Tools - geometric checks</source>
         <translation>MzS Tools - controlli geometrici</translation>
     </message>
     <message>
-        <location filename="../gui/project_dashboard/geometry_checks.py" line="245"/>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="244"/>
         <source>Layer not found: {}</source>
         <translation>Layer non trovato: {}</translation>
     </message>
     <message>
-        <location filename="../gui/project_dashboard/geometry_checks.py" line="256"/>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="255"/>
         <source>empty geometry</source>
         <translation>geometria vuota</translation>
     </message>
     <message>
-        <location filename="../gui/project_dashboard/geometry_checks.py" line="256"/>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="255"/>
         <source>invalid geometry</source>
         <translation>geometria non valida</translation>
     </message>
     <message>
-        <location filename="../gui/project_dashboard/geometry_checks.py" line="287"/>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="286"/>
         <source>No municipality geometry</source>
         <translation>Nessuna geometria del comune</translation>
     </message>
     <message>
-        <location filename="../gui/project_dashboard/geometry_checks.py" line="310"/>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="309"/>
         <source>Zone {}: no SMS survey inside its polygons</source>
         <translation>Zona {}: nessuna indagine SMS all'interno dei suoi poligoni</translation>
     </message>
     <message>
-        <location filename="../gui/project_dashboard/geometry_checks.py" line="321"/>
+        <location filename="../gui/project_dashboard/geometry_checks.py" line="320"/>
         <source>No level 1 zones</source>
         <translation>Nessuna zona di livello 1</translation>
     </message>
@@ -2424,52 +2895,52 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>ImportStandardProjectAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="301"/>
+        <location filename="../processing/algorithms.py" line="334"/>
         <source>Create MzS Tools project from standard project</source>
         <translation>Crea progetto MzS Tools da progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="304"/>
+        <location filename="../processing/algorithms.py" line="337"/>
         <source>Create a new MzS Tools project from a standard SM project (shapefiles and CdI_Tabelle survey data). The ISTAT code is detected from the survey site IDs, unless set explicitly. Use batch mode to import several projects.</source>
         <translation>Crea un nuovo progetto MzS Tools a partire da un progetto standard MS (shapefile e dati delle indagini CdI_Tabelle). Il codice ISTAT viene individuato dagli identificativi dei siti di indagine, se non specificato esplicitamente. Usa la modalità batch per importare più progetti.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="315"/>
+        <location filename="../processing/algorithms.py" line="348"/>
         <source>Standard project folder</source>
         <translation>Cartella del progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="320"/>
+        <location filename="../processing/algorithms.py" line="353"/>
         <source>ISTAT code of the municipality (empty: detect from the survey sites)</source>
         <translation>Codice ISTAT del comune (vuoto: individuato dai siti di indagine)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="328"/>
+        <location filename="../processing/algorithms.py" line="361"/>
         <source>Folder with the survey data CSV files (empty: &apos;CSV&apos; subfolder of the standard project)</source>
         <translation>Cartella dei file CSV dei dati delle indagini (vuoto: sottocartella 'CSV' del progetto standard)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="337"/>
+        <location filename="../processing/algorithms.py" line="370"/>
         <source>Import status</source>
         <translation>Stato dell'importazione</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="338"/>
+        <location filename="../processing/algorithms.py" line="371"/>
         <source>New project folder</source>
         <translation>Cartella del nuovo progetto</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="339"/>
+        <location filename="../processing/algorithms.py" line="372"/>
         <source>ISTAT code</source>
         <translation>Codice ISTAT</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="340"/>
+        <location filename="../processing/algorithms.py" line="373"/>
         <source>Survey data source</source>
         <translation>Fonte dei dati delle indagini</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="341"/>
+        <location filename="../processing/algorithms.py" line="374"/>
         <source>Import log file</source>
         <translation>File di log dell'importazione</translation>
     </message>
@@ -2477,52 +2948,52 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>ImportStandardProjectsInFolderAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="377"/>
+        <location filename="../processing/algorithms.py" line="410"/>
         <source>Create MzS Tools projects from standard projects in folder</source>
         <translation>Crea progetti MzS Tools dai progetti standard di una cartella</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="380"/>
+        <location filename="../processing/algorithms.py" line="413"/>
         <source>Recursively scan a folder for standard SM projects (folders containing an &apos;Indagini&apos; subfolder) and create a new MzS Tools project from each of them. The ISTAT code is detected from the survey site IDs and the survey data CSV files are searched in the &apos;CSV&apos; subfolder of each standard project. The output folder and MzS Tools projects are not scanned.</source>
         <translation>Cerca ricorsivamente i progetti standard MS in una cartella (cartelle che contengono una sottocartella 'Indagini') e crea un nuovo progetto MzS Tools da ciascuno di essi. Il codice ISTAT viene individuato dagli identificativi dei siti di indagine e i file CSV dei dati delle indagini vengono cercati nella sottocartella 'CSV' di ciascun progetto standard. La cartella di output e i progetti MzS Tools non vengono esaminati.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="392"/>
+        <location filename="../processing/algorithms.py" line="425"/>
         <source>Root folder to scan for standard projects</source>
         <translation>Cartella principale in cui cercare i progetti standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="400"/>
+        <location filename="../processing/algorithms.py" line="433"/>
         <source>Created projects</source>
         <translation>Progetti creati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="401"/>
+        <location filename="../processing/algorithms.py" line="434"/>
         <source>Skipped projects</source>
         <translation>Progetti saltati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="402"/>
+        <location filename="../processing/algorithms.py" line="435"/>
         <source>Failed projects</source>
         <translation>Progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="403"/>
+        <location filename="../processing/algorithms.py" line="436"/>
         <source>New project folders</source>
         <translation>Cartelle dei nuovi progetti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="404"/>
+        <location filename="../processing/algorithms.py" line="437"/>
         <source>Failed standard project folders</source>
         <translation>Cartelle dei progetti standard non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="418"/>
+        <location filename="../processing/algorithms.py" line="451"/>
         <source>No standard projects found.</source>
         <translation>Nessun progetto standard trovato.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="448"/>
+        <location filename="../processing/algorithms.py" line="481"/>
         <source>Created: {0}, skipped: {1}, failed: {2}</source>
         <translation>Creati: {0}, saltati: {1}, non riusciti: {2}</translation>
     </message>
@@ -2591,17 +3062,17 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>MzSTools</name>
     <message>
-        <location filename="../mzs_tools.py" line="423"/>
+        <location filename="../mzs_tools.py" line="441"/>
         <source>&amp;MzS Tools</source>
         <translation>&amp;MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="175"/>
+        <location filename="../mzs_tools.py" line="177"/>
         <source>New project</source>
         <translation>Nuovo progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="312"/>
+        <location filename="../mzs_tools.py" line="325"/>
         <source>Import project folder from geodatabase</source>
         <translation>Importa dati da un progetto esistente</translation>
     </message>
@@ -2636,17 +3107,17 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Aiuto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="244"/>
+        <location filename="../mzs_tools.py" line="246"/>
         <source>Edit project metadata</source>
         <translation>Modifica i metadati del progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="361"/>
+        <location filename="../mzs_tools.py" line="374"/>
         <source>MzS Tools Settings</source>
         <translation>Impostazioni di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="723"/>
+        <location filename="../mzs_tools.py" line="749"/>
         <source>Warning</source>
         <translation>Attenzione</translation>
     </message>
@@ -2661,7 +3132,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Non è al momento possibile rinominare un layer richiesto dal plugin MzS Tools! Si prega di ritornare al nome precedente per evitare possibili problemi.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="382"/>
+        <location filename="../mzs_tools.py" line="395"/>
         <source>MzS Tools Help</source>
         <translation>Aiuto di MzS Tools</translation>
     </message>
@@ -2671,12 +3142,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">ATTENZIONE!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="512"/>
+        <location filename="../mzs_tools.py" line="530"/>
         <source>Close the current project before creating a new one.</source>
         <translation>Chiudi il progetto corrente prima di crearne uno nuovo.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="534"/>
+        <location filename="../mzs_tools.py" line="552"/>
         <source>Error during project creation</source>
         <translation>Errore durante la creazione del progetto</translation>
     </message>
@@ -2691,12 +3162,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Il progetto è stato creato correttamente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="844"/>
+        <location filename="../mzs_tools.py" line="870"/>
         <source>MzS Tools - Project Update</source>
         <translation>MzS Tools - Aggiornamento del progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="977"/>
+        <location filename="../mzs_tools.py" line="1003"/>
         <source>MzS Tools</source>
         <translation></translation>
     </message>
@@ -2706,12 +3177,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Il tool deve essere utilizzato all'interno di un progetto di MS aperto!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="848"/>
+        <location filename="../mzs_tools.py" line="874"/>
         <source>Do you want to proceed?</source>
         <translation>Vuoi proseguire?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="869"/>
+        <location filename="../mzs_tools.py" line="895"/>
         <source>It is possible to cancel the update process and continue using the current project version, but it is highly recommended to proceed with the update to avoid possible issues.
 The QGIS project content (layers, styles, symbols, print layout) will be updated to the latest plugin version.
 The database will be updated if necessary but all data will be preserved.
@@ -2722,107 +3193,107 @@ Il database sarà aggiornato se necessario, ma tutti i dati verranno conservati.
 Il progetto corrente verrà salvato in una cartella di backup prima dell'aggiornamento.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="171"/>
+        <location filename="../mzs_tools.py" line="173"/>
         <source>Tools for managing MzS Tools project and database</source>
         <translation>Strumenti per la gestione del progetto e del database di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="175"/>
+        <location filename="../mzs_tools.py" line="177"/>
         <source>Create a new MzS Tools project for the provided municipality</source>
         <translation>Crea un nuovo progetto MzS Tools per il comune selezionato</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="186"/>
+        <location filename="../mzs_tools.py" line="188"/>
         <source>Open a &apos;Standard MS&apos; project</source>
         <translation>Apri un progetto basato su 'Standard MS'</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="186"/>
+        <location filename="../mzs_tools.py" line="188"/>
         <source>Open an existing &apos;Standard MS&apos; project and import the data in a new MzS Tools project</source>
         <translation>Apre un progetto esistente basato sugli 'Standard MS' ed importa i dati in un nuovo progetto MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="212"/>
+        <location filename="../mzs_tools.py" line="214"/>
         <source>Backup database</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="212"/>
+        <location filename="../mzs_tools.py" line="214"/>
         <source>Backup the current MzS Tools project database</source>
         <translation>Effettua un backup del database per il progetto corrente di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="222"/>
+        <location filename="../mzs_tools.py" line="224"/>
         <source>Backup project</source>
         <translation>Backup progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="222"/>
+        <location filename="../mzs_tools.py" line="224"/>
         <source>Backup the entire MzS Tools project</source>
         <translation>Effettua un backup dell'intero progetto di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="232"/>
+        <location filename="../mzs_tools.py" line="234"/>
         <source>Check file attachments</source>
         <translation>Controllo dei file allegati</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="232"/>
+        <location filename="../mzs_tools.py" line="234"/>
         <source>Check, collect and consolidate file attachments</source>
         <translation>Controlla, raccogli e sistema i file allegati</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="259"/>
+        <location filename="../mzs_tools.py" line="261"/>
         <source>Tools for managing MzS Tools QGIS layers</source>
         <translation>Strumenti per la gestione dei layer QGIS di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="262"/>
+        <location filename="../mzs_tools.py" line="264"/>
         <source>Check the integrity of the current MzS Tools QGIS project</source>
         <translation>Controlla l'integrità del progetto QGIS corrente di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="262"/>
+        <location filename="../mzs_tools.py" line="264"/>
         <source>Check the current MzS Tools QGIS project for common issues</source>
         <translation>Effettua un controllo del progetto QGIS corrente per individuare errori comuni</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="272"/>
+        <location filename="../mzs_tools.py" line="274"/>
         <source>Replace/repair default MzS Tools project layers</source>
         <translation>Ripristina/sostituisci i layer di default del progetto MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="272"/>
+        <location filename="../mzs_tools.py" line="274"/>
         <source>Replace or repair the default MzS Tools project layers to fix common issues</source>
         <translation>Ripristina o sostituisci i layer di default del progetto MzS Tools per risolvere problemi comuni</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="283"/>
+        <location filename="../mzs_tools.py" line="285"/>
         <source>Load default MzS Tools print layouts</source>
         <translation>Carica i layout di stampa di default di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="283"/>
+        <location filename="../mzs_tools.py" line="285"/>
         <source>Load the default MzS Tools print layouts, existing layouts will be preserved</source>
         <translation>Carica i layout di stampa di default di MzS Tools, i layout esistenti verranno conservati</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="296"/>
+        <location filename="../mzs_tools.py" line="309"/>
         <source>Load WMS/WFS services</source>
         <translation>Carica servizi WMS/WFS</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="296"/>
+        <location filename="../mzs_tools.py" line="309"/>
         <source>Load useful OGC services (such as regional CTR and MS services) in the current project</source>
         <translation>Carica servizi OGC utili (quali CTR regionali e servizi MS) nel progetto corrente</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="320"/>
+        <location filename="../mzs_tools.py" line="333"/>
         <source>Export data to Ms standard data structure</source>
         <translation>Esporta i dati in una struttura conforme agli Standard MS</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="458"/>
+        <location filename="../mzs_tools.py" line="476"/>
         <source>This tool allows to open an existing Seismic Microzonation project based on italian &apos;Standard MS&apos; by creating a new MzS Tools project for the provided municipality and then importing the data from the &apos;Standard MS&apos; project.
 
 The original project data format must be: 
@@ -2837,22 +3308,22 @@ Il formato dei dati del progetto originale deve essere:
 - Shapefiles (layer vettoriali quali 'Instab', 'Geotec', ecc.)</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="910"/>
+        <location filename="../mzs_tools.py" line="936"/>
         <source>MzS Tools - Project Issues</source>
         <translation>MzS Tools Problemi nel progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="566"/>
+        <location filename="../mzs_tools.py" line="592"/>
         <source>No issues found in the current project.</source>
         <translation>Nessun problema rilevato nel progetto corrente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="574"/>
+        <location filename="../mzs_tools.py" line="600"/>
         <source>MzS Tools - Load default print layouts</source>
         <translation>MzS Tools - Carica i layout di stampa di default</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="574"/>
+        <location filename="../mzs_tools.py" line="600"/>
         <source>Load the default MzS Tools print layouts. The existing layouts will be preserved.
 
 Do you want to proceed?</source>
@@ -2861,17 +3332,17 @@ Do you want to proceed?</source>
 Vuoi procedere?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="584"/>
+        <location filename="../mzs_tools.py" line="610"/>
         <source>Print layouts loaded.</source>
         <translation>Layout di stampa caricati.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="606"/>
+        <location filename="../mzs_tools.py" line="632"/>
         <source>Warning!</source>
         <translation>Attenzione!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="607"/>
+        <location filename="../mzs_tools.py" line="633"/>
         <source>The project already contains &apos;Indagini&apos; data (siti, indagini, parametri, curve).
 
 The imported data numeric IDs (and composite ID such as &apos;ID_SPU&apos;, &apos;ID_INDPU&apos;, etc.), will be different from the original data.
@@ -2884,17 +3355,17 @@ Gli ID numerici dei dati importati (e gli ID composti quali 'ID_SPU', 'ID_INDPU'
 Per conservare gli ID originali è necessario utilizzare un progetto vuoto, oppure eliminare tutti i dati delle indagini puntuali e lineari prima di procedere all'importazione.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="890"/>
+        <location filename="../mzs_tools.py" line="916"/>
         <source>Project update cancelled! Most of the plugin functionality will be disabled until the project is updated. It is highly recommended to update the project to avoid possible issues.</source>
         <translation>Aggiornamento del progetto annullato! La maggior parte delle funzionalità del plugin verranno disabilitate. E' fortemente consigliato procedere all'aggiornamento per evitare possibili problemi.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="894"/>
+        <location filename="../mzs_tools.py" line="920"/>
         <source>Update project</source>
         <translation>Aggiorna progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="911"/>
+        <location filename="../mzs_tools.py" line="937"/>
         <source>Some issues have been found in the current MzS Tools project.
 
 It is suggested to use the &apos;Replace/repair layers&apos; function in the MzS Tools toolbar to try to solve the issues.</source>
@@ -2903,62 +3374,62 @@ It is suggested to use the &apos;Replace/repair layers&apos; function in the MzS
 Utilizzare gli strumenti per la gestione dei layer nella toolbar di MzS Tools per provare a risolverli.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="845"/>
+        <location filename="../mzs_tools.py" line="871"/>
         <source>The project will be updated from version</source>
         <translation>Il progetto verrà aggiornato dalla versione</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="846"/>
+        <location filename="../mzs_tools.py" line="872"/>
         <source>to version</source>
         <translation>alla versione</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="703"/>
+        <location filename="../mzs_tools.py" line="729"/>
         <source>Select backup directory</source>
         <translation>Seleziona la cartella in cui effettuare il backup</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="736"/>
+        <location filename="../mzs_tools.py" line="762"/>
         <source>Project backup created in:</source>
         <translation>Backup del progetto creato in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="691"/>
+        <location filename="../mzs_tools.py" line="717"/>
         <source>Error during database backup:</source>
         <translation>Errore durante il backup del database:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="940"/>
+        <location filename="../mzs_tools.py" line="966"/>
         <source>MzS Tools error</source>
         <translation>Errore di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="698"/>
+        <location filename="../mzs_tools.py" line="724"/>
         <source>Database backup created in:</source>
         <translation>Backup del database creato in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="714"/>
+        <location filename="../mzs_tools.py" line="740"/>
         <source>The backup directory cannot be the same as the project directory. Select a different directory.</source>
         <translation>Il percorso del backup non può essere lo stesso di quello del progetto. Seleziona una cartella differente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="720"/>
+        <location filename="../mzs_tools.py" line="746"/>
         <source>The selected directory seems to contain an MzS Tools project. Select a different directory.</source>
         <translation>La cartella selezionata sembra contenere un progetto di MzS Tools. Seleziona una cartella differente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="729"/>
+        <location filename="../mzs_tools.py" line="755"/>
         <source>Error during project backup:</source>
         <translation>Errore durante il backup del progetto:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="506"/>
+        <location filename="../mzs_tools.py" line="524"/>
         <source>Project created successfully in:</source>
         <translation>Progetto creato correttamente in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="357"/>
+        <location filename="../mzs_tools.py" line="370"/>
         <source>Additional Tools and Plugin Info</source>
         <translation>Strumenti Aggiuntivi e Informazioni sul Plugin</translation>
     </message>
@@ -2973,7 +3444,7 @@ Utilizzare gli strumenti per la gestione dei layer nella toolbar di MzS Tools pe
         <translation type="obsolete">Controlla ed installa le librerie Python richieste per l'accesso ai database Access</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="977"/>
+        <location filename="../mzs_tools.py" line="1003"/>
         <source>Python dependencies for Access database support are missing.
 
 You can install them using the &apos;Manage Python Dependencies&apos; tool.
@@ -2990,32 +3461,32 @@ Nota: Dovrai anche installare Java JRE sul tuo sistema per abilitare l'accesso a
 Sei sicuro di voler procedere?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="936"/>
+        <location filename="../mzs_tools.py" line="962"/>
         <source>An error occurred during project update.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="939"/>
+        <location filename="../mzs_tools.py" line="965"/>
         <source>You can can find a backup of the project in: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="956"/>
+        <location filename="../mzs_tools.py" line="982"/>
         <source>Python dependencies are available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="962"/>
+        <location filename="../mzs_tools.py" line="988"/>
         <source>Some Python dependencies are missing. Use the &apos;Manage Python Dependencies&apos; tool or QPIP plugin to install them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="995"/>
+        <location filename="../mzs_tools.py" line="1021"/>
         <source>Dependencies Available</source>
         <translation>Dipendenze Rilevate</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="995"/>
+        <location filename="../mzs_tools.py" line="1021"/>
         <source>Python dependencies are already installed and available.
 
 Do you want to reinstall them anyway?</source>
@@ -3024,22 +3495,22 @@ Do you want to reinstall them anyway?</source>
 Vuoi reinstallarle comunque?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="371"/>
+        <location filename="../mzs_tools.py" line="384"/>
         <source>Check Plugin Dependencies</source>
         <translation>Controllo Dipendenze Plugin</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="371"/>
+        <location filename="../mzs_tools.py" line="384"/>
         <source>Check Python dependencies and Java JVM for Access database support</source>
         <translation>Controlla l'installazione delle librerie Python e della JVM per l'accesso ai database Access</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="760"/>
+        <location filename="../mzs_tools.py" line="786"/>
         <source>Python dependencies</source>
         <translation>Dipendenze Python</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="764"/>
+        <location filename="../mzs_tools.py" line="790"/>
         <source>Connection to Access test database successful</source>
         <translation>Connessione al database Access riuscita</translation>
     </message>
@@ -3059,12 +3530,12 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="784"/>
+        <location filename="../mzs_tools.py" line="810"/>
         <source>MzS Tools - Dependency Manager</source>
         <translation>MzS Tools - Manager Dipendenze</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="777"/>
+        <location filename="../mzs_tools.py" line="803"/>
         <source>All dependencies are installed and the connection to Access database is successful.
 
 </source>
@@ -3073,7 +3544,7 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="784"/>
+        <location filename="../mzs_tools.py" line="810"/>
         <source>Some dependencies are missing or the connection to Access database failed.
 
 </source>
@@ -3082,12 +3553,12 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="762"/>
+        <location filename="../mzs_tools.py" line="788"/>
         <source>Java JRE v. 11 or later</source>
         <translation>Java JRE v. 11 o successiva</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="770"/>
+        <location filename="../mzs_tools.py" line="796"/>
         <source>
 
 Java JRE (v. 11 or later) was not detected.
@@ -3102,49 +3573,59 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="199"/>
+        <location filename="../mzs_tools.py" line="201"/>
         <source>Merge MzS Tools projects</source>
         <translation>Unisci progetti MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="199"/>
+        <location filename="../mzs_tools.py" line="201"/>
         <source>Create a new multi-municipality MzS Tools project by merging existing projects</source>
         <translation>Crea un nuovo progetto MzS Tools multi-comunale unendo progetti esistenti</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="680"/>
+        <location filename="../mzs_tools.py" line="706"/>
         <source>This tool is not available for multi-municipality projects.</source>
         <translation>Questo strumento non è disponibile per i progetti multi-comunali.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="860"/>
+        <location filename="../mzs_tools.py" line="886"/>
         <source>Changes to be applied:</source>
         <translation>Modifiche da applicare:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="862"/>
+        <location filename="../mzs_tools.py" line="888"/>
         <source>  Project version &lt; 2.0.0 will be completely cleared and rebuilt!</source>
         <translation>  Il progetto con versione &lt; 2.0.0 verrà completamente svuotato e ricostruito!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="328"/>
+        <location filename="../mzs_tools.py" line="341"/>
         <source>Survey data dashboard</source>
         <translation>Cruscotto dati delle indagini</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="328"/>
+        <location filename="../mzs_tools.py" line="341"/>
         <source>Browse and edit sites, surveys and parameters, with survey log graphs</source>
         <translation>Consulta e modifica siti, indagini e parametri, con i log grafici delle indagini</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="339"/>
+        <location filename="../mzs_tools.py" line="352"/>
         <source>Project dashboard</source>
         <translation>Cruscotto del progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="339"/>
+        <location filename="../mzs_tools.py" line="352"/>
         <source>Project statistics, charts, deliverables status and Standard MS 4.2 compliance checks</source>
         <translation>Statistiche e grafici del progetto, stato degli elaborati e controlli di conformità agli Standard MS 4.2</translation>
+    </message>
+    <message>
+        <location filename="../mzs_tools.py" line="296"/>
+        <source>Clean polygon topology</source>
+        <translation>Pulizia topologica dei poligoni</translation>
+    </message>
+    <message>
+        <location filename="../mzs_tools.py" line="296"/>
+        <source>Remove overlaps, small polygons and small gaps in the Stab, Instab and Geotec layers</source>
+        <translation>Rimuove sovrapposizioni, poligoni piccoli e piccoli vuoti nei layer Stab, Instab e Geotec</translation>
     </message>
 </context>
 <context>
@@ -4237,42 +4718,42 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>UpdateProjectAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="114"/>
+        <location filename="../processing/algorithms.py" line="147"/>
         <source>Update MzS Tools project</source>
         <translation>Aggiorna progetto MzS Tools</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="117"/>
+        <location filename="../processing/algorithms.py" line="150"/>
         <source>Update a MzS Tools project (progetto_MS.qgz) to the current plugin version. Use batch mode to update several projects.</source>
         <translation>Aggiorna un progetto MzS Tools (progetto_MS.qgz) alla versione corrente del plugin. Usa la modalità batch per aggiornare più progetti.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="127"/>
+        <location filename="../processing/algorithms.py" line="160"/>
         <source>MzS Tools project file (progetto_MS.qgz)</source>
         <translation>File del progetto MzS Tools (progetto_MS.qgz)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="136"/>
+        <location filename="../processing/algorithms.py" line="169"/>
         <source>Update status</source>
         <translation>Stato dell'aggiornamento</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="137"/>
+        <location filename="../processing/algorithms.py" line="170"/>
         <source>Project version before the update</source>
         <translation>Versione del progetto prima dell'aggiornamento</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="138"/>
+        <location filename="../processing/algorithms.py" line="171"/>
         <source>Project version after the update</source>
         <translation>Versione del progetto dopo l'aggiornamento</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="139"/>
+        <location filename="../processing/algorithms.py" line="172"/>
         <source>Backup folder</source>
         <translation>Cartella di backup</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="140"/>
+        <location filename="../processing/algorithms.py" line="173"/>
         <source>Project folder</source>
         <translation type="unfinished">Cartella progetto</translation>
     </message>
@@ -4280,57 +4761,57 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>UpdateProjectsInFolderAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="167"/>
+        <location filename="../processing/algorithms.py" line="200"/>
         <source>Update MzS Tools projects in folder</source>
         <translation>Aggiorna i progetti MzS Tools di una cartella</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="170"/>
+        <location filename="../processing/algorithms.py" line="203"/>
         <source>Recursively scan a folder for MzS Tools projects and update each of them to the current plugin version. Backup folders created by previous updates are ignored.</source>
         <translation>Cerca ricorsivamente i progetti MzS Tools in una cartella e aggiorna ciascuno di essi alla versione corrente del plugin. Le cartelle di backup create dagli aggiornamenti precedenti vengono ignorate.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="180"/>
+        <location filename="../processing/algorithms.py" line="213"/>
         <source>Root folder to scan for MzS Tools projects</source>
         <translation>Cartella principale in cui cercare i progetti MzS Tools</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="188"/>
+        <location filename="../processing/algorithms.py" line="221"/>
         <source>Updated projects</source>
         <translation>Progetti aggiornati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="189"/>
+        <location filename="../processing/algorithms.py" line="222"/>
         <source>Projects already up to date</source>
         <translation>Progetti già aggiornati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="190"/>
+        <location filename="../processing/algorithms.py" line="223"/>
         <source>Skipped projects</source>
         <translation>Progetti saltati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="191"/>
+        <location filename="../processing/algorithms.py" line="224"/>
         <source>Failed projects</source>
         <translation>Progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="192"/>
+        <location filename="../processing/algorithms.py" line="225"/>
         <source>Failed project files</source>
         <translation>File dei progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="205"/>
+        <location filename="../processing/algorithms.py" line="238"/>
         <source>No MzS Tools projects found.</source>
         <translation>Nessun progetto MzS Tools trovato.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="225"/>
+        <location filename="../processing/algorithms.py" line="258"/>
         <source>Updated: {0}, already up to date: {1}, skipped: {2}, failed: {3}</source>
         <translation>Aggiornati: {0}, già aggiornati: {1}, saltati: {2}, non riusciti: {3}</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="193"/>
+        <location filename="../processing/algorithms.py" line="226"/>
         <source>Scanned folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4338,17 +4819,17 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>_MzSProjectUpdateAlgorithmBase</name>
     <message>
-        <location filename="../processing/algorithms.py" line="89"/>
+        <location filename="../processing/algorithms.py" line="122"/>
         <source>Project management</source>
         <translation>Gestione progetti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="95"/>
+        <location filename="../processing/algorithms.py" line="128"/>
         <source>Create a backup copy of the project before updating</source>
         <translation>Crea una copia di backup del progetto prima dell'aggiornamento</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="102"/>
+        <location filename="../processing/algorithms.py" line="135"/>
         <source>Before updating, a backup folder named &lt;project&gt;_backup_v&lt;version&gt;_&lt;timestamp&gt; is created next to each project. Projects older than 2.0.0 are skipped and must be updated by opening them in QGIS. The project currently open in QGIS is skipped.</source>
         <translation>Prima dell'aggiornamento, accanto a ciascun progetto viene creata una cartella di backup denominata &lt;progetto&gt;_backup_v&lt;versione&gt;_&lt;data_ora&gt;. I progetti con versione precedente alla 2.0.0 vengono saltati e devono essere aggiornati aprendoli in QGIS. Il progetto attualmente aperto in QGIS viene saltato.</translation>
     </message>
@@ -4356,22 +4837,22 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>_StandardProjectExportAlgorithmBase</name>
     <message>
-        <location filename="../processing/algorithms.py" line="464"/>
+        <location filename="../processing/algorithms.py" line="497"/>
         <source>Standard project export</source>
         <translation>Esportazione in progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="470"/>
+        <location filename="../processing/algorithms.py" line="503"/>
         <source>Output folder for the exported standard projects</source>
         <translation>Cartella di output per i progetti standard esportati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="471"/>
+        <location filename="../processing/algorithms.py" line="504"/>
         <source>Survey data output format</source>
         <translation>Formato di output dei dati delle indagini</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="488"/>
+        <location filename="../processing/algorithms.py" line="521"/>
         <source>The project is exported in a folder named &lt;ISTAT code&gt;_&lt;Comune&gt;_S42_Shapefile inside the output folder (a timestamp is appended if the folder already exists), with the shapefiles, the CdI_Tabelle survey database and the attachments required by the SM Standards. Projects that must be updated to the current MzS Tools version are skipped. Exporting survey data to the Access database (CdI_Tabelle.mdb) requires Java and the MzS Tools Python dependencies. The export log is saved in the Allegati/log folder of each project.</source>
         <translation>Il progetto viene esportato in una cartella denominata &lt;codice ISTAT&gt;_&lt;Comune&gt;_S42_Shapefile all'interno della cartella di output (se la cartella esiste già viene aggiunta data e ora al nome), con gli shapefile, il database delle indagini CdI_Tabelle e gli allegati richiesti dagli Standard MS. I progetti che devono essere aggiornati alla versione corrente di MzS Tools vengono saltati. L'esportazione dei dati delle indagini nel database Access (CdI_Tabelle.mdb) richiede Java e le dipendenze Python di MzS Tools. Il log dell'esportazione viene salvato nella cartella Allegati/log di ciascun progetto.</translation>
     </message>
@@ -4379,42 +4860,42 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>_StandardProjectImportAlgorithmBase</name>
     <message>
-        <location filename="../processing/algorithms.py" line="246"/>
+        <location filename="../processing/algorithms.py" line="279"/>
         <source>Standard project import</source>
         <translation>Importazione da progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="252"/>
+        <location filename="../processing/algorithms.py" line="285"/>
         <source>Output folder for the new MzS Tools projects</source>
         <translation>Cartella di output per i nuovi progetti MzS Tools</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="253"/>
+        <location filename="../processing/algorithms.py" line="286"/>
         <source>Survey data source</source>
         <translation>Fonte dei dati delle indagini</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="253"/>
+        <location filename="../processing/algorithms.py" line="286"/>
         <source>Auto (SQLite, then Access, then CSV)</source>
         <translation>Automatica (SQLite, poi Access, poi CSV)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="266"/>
+        <location filename="../processing/algorithms.py" line="299"/>
         <source>Access database password</source>
         <translation>Password del database Access</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="271"/>
+        <location filename="../processing/algorithms.py" line="304"/>
         <source>Study author</source>
         <translation>Autore dello studio</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="274"/>
+        <location filename="../processing/algorithms.py" line="307"/>
         <source>Author email</source>
         <translation>Email dell'autore</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="287"/>
+        <location filename="../processing/algorithms.py" line="320"/>
         <source>The new project is named &lt;ISTAT code&gt;_&lt;Comune&gt;: if a folder with that name already exists in the output folder, the standard project is skipped. All the shapefiles and survey sites found are imported. Importing survey data from the Access database (CdI_Tabelle.mdb) requires Java and the MzS Tools Python dependencies. If the data import fails, the created project is kept and the import log is saved in its Allegati/log folder.</source>
         <translation>Il nuovo progetto viene denominato &lt;codice ISTAT&gt;_&lt;Comune&gt;: se nella cartella di output esiste già una cartella con questo nome, il progetto standard viene saltato. Vengono importati tutti gli shapefile e i siti di indagine trovati. L'importazione dei dati delle indagini dal database Access (CdI_Tabelle.mdb) richiede Java e le dipendenze Python di MzS Tools. Se l'importazione dei dati non riesce, il progetto creato viene mantenuto e il log dell'importazione viene salvato nella sua cartella Allegati/log.</translation>
     </message>

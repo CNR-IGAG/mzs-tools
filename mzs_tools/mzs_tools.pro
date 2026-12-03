@@ -1,5 +1,7 @@
 SOURCES = mzs_tools.py \
           core/mzs_project_manager.py \
+          core/polygon_cleaner.py \
+          gui/dlg_clean_polygons.py \
           gui/dlg_create_project.py \
           gui/dlg_export_data.py \
           gui/dlg_fix_layers.py \
@@ -23,6 +25,7 @@ SOURCES = mzs_tools.py \
           tasks/access_db_connection.py \
           tasks/attachments_task_manager.py \
           tasks/attachments_task.py \
+          tasks/clean_polygons_task.py \
           tasks/common_functions.py \
           tasks/export_project_files_task.py \
           tasks/export_siti_lineari_task.py \
@@ -42,7 +45,8 @@ SOURCES = mzs_tools.py \
           processing/standard_project_import.py \
           processing/standard_project_export.py
 
-FORMS = gui/dlg_create_project.ui \
+FORMS = gui/dlg_clean_polygons.ui \
+        gui/dlg_create_project.ui \
         gui/dlg_export_data.ui \
         gui/dlg_fix_layers.ui \
         gui/dlg_import_data.ui \

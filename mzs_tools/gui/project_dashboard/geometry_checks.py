@@ -33,7 +33,7 @@ from qgis.core import (
 )
 from qgis.PyQt.QtCore import QCoreApplication
 
-from ...core.constants import NO_OVERLAPS_LAYER_GROUPS
+from ...core.constants import NO_OVERLAPS_LAYER_GROUPS, NO_SELF_OVERLAPS_TABLES
 from ...plugin_utils.logging import MzSToolsLogger
 from .stats_model import CheckDef, CheckItem, CheckResult
 
@@ -52,7 +52,6 @@ GEOMETRY_TABLES = (
     "epuntuali",
     "geoidr",
 )
-OVERLAP_TABLES = ("stab_l1", "instab_l1", "stab_l23", "instab_l23", "geotec")
 OVERLAP_TOLERANCE_M2 = 0.01
 COVERAGE_TOLERANCE_M2 = 1.0
 
@@ -259,7 +258,7 @@ class GeometryChecksTask(QgsTask):
 
     def _check_overlap_self(self) -> tuple[list[CheckItem], bool]:
         items = []
-        for table in OVERLAP_TABLES:
+        for table in NO_SELF_OVERLAPS_TABLES:
             features = self._geoms(table)
             if features is None:
                 continue

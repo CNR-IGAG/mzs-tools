@@ -725,6 +725,9 @@ NO_OVERLAPS_LAYER_GROUPS = [
     ["instab_l23", "stab_l23"],
 ]
 
+# polygon tables whose features must not overlap each other (Std 4.2 p.94, p.100, p.110)
+NO_SELF_OVERLAPS_TABLES = ("stab_l1", "instab_l1", "stab_l23", "instab_l23", "geotec")
+
 STANDARD_SHAPEFILES_INT_FIELDS = {
     "elineari": ["ID_el", "Tipo_el"],
     "epuntuali": ["ID_ep", "Tipo_ep"],

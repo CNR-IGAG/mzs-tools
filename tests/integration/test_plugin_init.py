@@ -21,6 +21,7 @@ import importlib
 from unittest.mock import Mock
 
 from qgis.core import QgsSettings
+from qgis.PyQt.QtCore import QCoreApplication
 
 
 def test_plugin_init(qgis_iface, monkeypatch):
@@ -67,15 +68,23 @@ def test_plugin_init_with_locale_it(plugin, qgis_iface, monkeypatch):
     )
 
     plugin_instance = plugin(qgis_iface)
-
-    assert plugin_instance is not None
-    # quick test of translations
-    assert plugin_instance.tr("MzSTools") == "MzSTools"  # plugin name should not be translated
-    assert plugin_instance.tr("New project") == "Nuovo progetto"
+    # the translator is installed application-wide: remove it, or later tests would depend on when the garbage
+    # collector deletes this plugin instance
+    try:
+        assert plugin_instance is not None
+        assert plugin_instance.translator is not None
+        # quick test of translations
+        assert plugin_instance.tr("MzSTools") == "MzSTools"  # plugin name should not be translated
+        assert plugin_instance.tr("New project") == "Nuovo progetto"
+    finally:
+        if plugin_instance.translator is not None:
+            QCoreApplication.removeTranslator(plugin_instance.translator)
 
 
 def test_plugin_initGui_and_unload(plugin, qgis_iface, monkeypatch):
     """Test that the plugin's initGui and unload methods can be called without errors."""
+    # no locale translator: the action texts are the untranslated source strings, whatever the user locale
+    monkeypatch.setattr("mzs_tools.mzs_tools.install_translator", lambda: None)
     plugin_instance = plugin(qgis_iface)
 
     # monkeypatch qgis_iface missing methods used in initGui
@@ -90,7 +99,7 @@ def test_plugin_initGui_and_unload(plugin, qgis_iface, monkeypatch):
 
     assert len(plugin_instance.actions) > 0
     action_texts = [action.text() for action in plugin_instance.actions]
-    assert plugin_instance.tr("New project") in action_texts
+    assert "New project" in action_texts
 
     # Call unload
     plugin_instance.unload()

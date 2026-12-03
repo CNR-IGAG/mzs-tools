@@ -3,10 +3,11 @@
 ## [2.0.9-beta4] - 2026-12-02
 
 - Updated "Carta di microzonazione sismica (FA)" layout group (#49) and "Carta delle indagini" layout group
-- Added new processing provider with initial project management algorithms (also in batch mode and `qgis_process`):
+- Added new processing provider with initial project management and data processing algorithms:
   - "Update MzS Tools project" and "Update MzS Tools projects in folder" algorithms to update projects >= 2.0.0 without opening them
   - "Create MzS Tools project from standard project" and "Create MzS Tools projects from standard projects in folder" to create new projects and import all the data of standard projects without opening them
   - "Export MzS Tools project to standard project" and "Export MzS Tools projects in folder to standard projects" to export projects to the standard SM structure without opening them
+  - "Clean polygon topology" to remove overlaps and duplicates, absorb small polygons, fill small gaps and optionally apply a topology-preserving simplification within a single polygon layer or between different layers; also available as a plugin tool (Layers menu) to remove overlaps and duplicates within the Stab, Instab or Geotec layers and between the Stab and Instab layers with a preview of the changes, automatic database backup and restore of the cleaned tables from a backup
 - Added experimental "Survey data dashboard" panel to browse and edit point/line sites, surveys, parameters, curves and HVSR data in a single tree synced with the map selection, with:
   - graphical survey logs (lithology column with the CGT colours, water table, numeric depth profiles, laboratory grain size), exportable as PNG or SVG
   - consistency checks on lithology strata and attachments, shown on surveys and (on demand) on sites

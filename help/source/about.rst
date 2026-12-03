@@ -55,8 +55,8 @@ Changelog
 
 v2.0.9-beta4
     - Aggiornati i gruppi di layout "Carta di microzonazione sismica (FA)" (#49) e "Carta delle indagini"
-    - Aggiunto un nuovo provider di processing con i primi algoritmi per la gestione dei progetti (utilizzabili anche in
-      modalità batch e con ``qgis_process``):
+    - Aggiunto un nuovo provider di processing con i primi algoritmi per la gestione dei progetti e l'elaborazione dei
+      dati (utilizzabili anche in modalità batch e con ``qgis_process``):
 
       - "Aggiorna progetto MzS Tools" e "Aggiorna i progetti MzS Tools di una cartella", per aggiornare i progetti
         >= 2.0.0 senza aprirli
@@ -64,6 +64,12 @@ v2.0.9-beta4
         cartella", per creare nuovi progetti e importare tutti i dati dei progetti standard senza aprirli
       - "Esporta progetto MzS Tools in progetto standard" e "Esporta i progetti MzS Tools di una cartella in progetti
         standard", per esportare i progetti nella struttura standard MS senza aprirli
+      - "Pulizia topologica dei poligoni", per rimuovere sovrapposizioni e duplicati, assorbire i poligoni piccoli,
+        riempire i piccoli vuoti e applicare facoltativamente una semplificazione che preserva la topologia all'interno
+        di un singolo layer poligonale o tra layer diversi; disponibile anche come strumento del plugin (menu dei
+        layer) per rimuovere sovrapposizioni e duplicati all'interno dei layer Stab, Instab o Geotec e tra i layer Stab
+        e Instab, con anteprima delle modifiche, backup automatico del database e ripristino delle tabelle ripulite da
+        un backup
 
     - Aggiunto il pannello sperimentale "Cruscotto dati delle indagini" per consultare e modificare siti puntuali e
       lineari, indagini, parametri, curve e dati HVSR in un unico albero sincronizzato con la selezione sulla mappa, con:

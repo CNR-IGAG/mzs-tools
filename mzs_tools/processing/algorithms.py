@@ -20,18 +20,40 @@
 from pathlib import Path
 
 from qgis.core import (
+    Qgis,
+    QgsCoordinateTransform,
+    QgsFeature,
+    QgsField,
+    QgsFields,
+    QgsGeometry,
+    QgsProcessing,
     QgsProcessingAlgorithm,
+    QgsProcessingException,
     QgsProcessingOutputFolder,
     QgsProcessingOutputNumber,
     QgsProcessingOutputString,
     QgsProcessingParameterBoolean,
+    QgsProcessingParameterCrs,
     QgsProcessingParameterEnum,
+    QgsProcessingParameterFeatureSink,
+    QgsProcessingParameterFeatureSource,
     QgsProcessingParameterFile,
     QgsProcessingParameterFolderDestination,
+    QgsProcessingParameterNumber,
     QgsProcessingParameterString,
 )
 from qgis.PyQt.QtCore import QCoreApplication
 
+from ..core.polygon_cleaner import (
+    CleanerCanceled,
+    CleanerError,
+    CleanerParams,
+    build_edits,
+    change_areas,
+    clean_polygons,
+    format_summary,
+)
+from ..plugin_utils.qt_compat import QVariantCompat
 from .project_update import (
     UPDATE_STATUS_SKIPPED,
     UPDATE_STATUS_UP_TO_DATE,
@@ -54,6 +76,17 @@ from .standard_project_import import (
     import_standard_project,
     load_comuni_names,
 )
+
+# QGIS 3 / QGIS 4 compatibility (scoped enums first)
+try:
+    SRC_POLYGON = Qgis.ProcessingSourceType.VectorPolygon
+except AttributeError:
+    SRC_POLYGON = QgsProcessing.TypeVectorPolygon
+
+try:
+    NUM_DOUBLE = Qgis.ProcessingNumberParameterType.Double
+except AttributeError:
+    NUM_DOUBLE = QgsProcessingParameterNumber.Double
 
 
 class _MzSToolsAlgorithmBase(QgsProcessingAlgorithm):
@@ -629,3 +662,268 @@ class ExportProjectsInFolderToStandardAlgorithm(_StandardProjectExportAlgorithmB
             "FAILED_PROJECTS": "\n".join(failed),
             "OUTPUT_FOLDER": str(output_folder),
         }
+
+
+class CleanPolygonsAlgorithm(_MzSToolsAlgorithmBase):
+    def flags(self):
+        # geometry-only work: unlike the other algorithms it is thread-safe, so FlagNoThreading is dropped
+        return QgsProcessingAlgorithm.flags(self)
+
+    def name(self):
+        return "clean_polygons"
+
+    def displayName(self):
+        return self.tr("Clean polygon topology")
+
+    def group(self):
+        return self.tr("Geometry")
+
+    def groupId(self):
+        return "geometry"
+
+    def shortHelpString(self):
+        return self.tr(
+            "Repair the geometries of a polygon layer and remove duplicates and overlaps within the layer. "
+            "Optionally a second layer (e.g. Instab with Stab) is cleaned together with the first one: "
+            "overlaps between the two layers are removed too, the layer chosen as prevailing wins "
+            "and the result is split back into the two layers. "
+            "Within a layer (and between layers with no priority) the overlap rule decides which polygon wins: "
+            "the smaller or the larger one. Small polygons are absorbed "
+            "by the neighbour with the longest shared border and small gaps between polygons are filled. "
+            "The input layers are not modified. A threshold of 0 disables the corresponding step; "
+            "areas and tolerances are in the units of the working CRS. "
+            "The optional simplification preserves the topology between polygons and requires "
+            "QGIS 3.36 or later with GEOS 3.12 or later."
+        )
+
+    def initAlgorithm(self, config=None):
+        self.addParameter(QgsProcessingParameterFeatureSource("INPUT", self.tr("Polygon layer"), [SRC_POLYGON]))
+        self.addParameter(
+            QgsProcessingParameterFeatureSource(
+                "INPUT_2",
+                self.tr("Second polygon layer, cleaned together with the first one (e.g. Instab with Stab)"),
+                [SRC_POLYGON],
+                optional=True,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterEnum(
+                "PRIORITY",
+                self.tr("Prevailing layer (ignored without a second layer)"),
+                options=[self.tr("First layer prevails"), self.tr("Second layer prevails")],
+                defaultValue=0,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterEnum(
+                "OVERLAP_RULE",
+                self.tr("Overlap rule"),
+                options=[self.tr("Smaller polygon prevails"), self.tr("Larger polygon prevails")],
+                defaultValue=0,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterCrs(
+                "WORK_CRS",
+                self.tr("Working CRS, projected (empty = CRS of the first layer)"),
+                optional=True,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterNumber(
+                "MIN_AREA",
+                self.tr("Minimum polygon area (CRS units², 0 = disabled)"),
+                type=NUM_DOUBLE,
+                defaultValue=10.0,
+                minValue=0.0,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterBoolean(
+                "DELETE_ISOLATED", self.tr("Delete small polygons without neighbours"), defaultValue=False
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterNumber(
+                "MAX_GAP_AREA",
+                self.tr("Maximum area of the gaps to fill (CRS units², 0 = disabled)"),
+                type=NUM_DOUBLE,
+                defaultValue=10.0,
+                minValue=0.0,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterNumber(
+                "SIMPLIFY_TOLERANCE",
+                self.tr("Topology-preserving simplification tolerance (CRS units, 0 = disabled)"),
+                type=NUM_DOUBLE,
+                defaultValue=0.0,
+                minValue=0.0,
+            )
+        )
+        self.addParameter(QgsProcessingParameterFeatureSink("OUTPUT", self.tr("Cleaned layer"), type=SRC_POLYGON))
+        self.addParameter(
+            QgsProcessingParameterFeatureSink(
+                "OUTPUT_2",
+                self.tr("Cleaned second layer"),
+                type=SRC_POLYGON,
+                optional=True,
+                createByDefault=True,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterFeatureSink(
+                "OUTPUT_MERGED",
+                self.tr("Cleaned merge (LAYER_SRC field)"),
+                type=SRC_POLYGON,
+                optional=True,
+                createByDefault=False,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterFeatureSink(
+                "OUTPUT_CHANGES",
+                self.tr("Changed areas"),
+                type=SRC_POLYGON,
+                optional=True,
+                createByDefault=False,
+            )
+        )
+
+    def _sink(self, parameters, name, context, fields, crs, required=False):
+        sink, dest_id = self.parameterAsSink(parameters, name, context, fields, Qgis.WkbType.MultiPolygon, crs)
+        if sink is None and (required or parameters.get(name) not in (None, "")):
+            raise QgsProcessingException(self.invalidSinkError(parameters, name))
+        return sink, dest_id
+
+    def _read(self, source, crs, context, feedback):
+        """Return the (fid, geometry in the working CRS) list and the {fid: attributes} map of a source."""
+        transform = None
+        if source.sourceCrs() != crs:
+            transform = QgsCoordinateTransform(source.sourceCrs(), crs, context.transformContext())
+        geoms = []
+        attrs = {}
+        for feature in source.getFeatures():
+            if feedback.isCanceled():
+                break
+            geom = QgsGeometry(feature.geometry())
+            if transform is not None and not geom.isNull():
+                geom.transform(transform)
+            geoms.append((feature.id(), geom))
+            attrs[feature.id()] = feature.attributes()
+        return geoms, attrs
+
+    def processAlgorithm(self, parameters, context, feedback):
+        sources = []
+        for name in ("INPUT", "INPUT_2"):
+            if name == "INPUT_2" and parameters.get(name) in (None, ""):
+                break
+            source = self.parameterAsSource(parameters, name, context)
+            if source is None:
+                raise QgsProcessingException(self.invalidSourceError(parameters, name))
+            sources.append(source)
+        two_layers = len(sources) == 2
+        if two_layers and parameters.get("OUTPUT_2") in (None, ""):
+            raise QgsProcessingException(
+                self.tr("The output for the second layer is required when a second layer is given.")
+            )
+
+        # engine keys: the source names, made unique
+        keys = [sources[0].sourceName() or "1"]
+        if two_layers:
+            key_2 = sources[1].sourceName() or "2"
+            keys.append(f"{key_2} (2)" if key_2 == keys[0] else key_2)
+
+        if parameters.get("WORK_CRS") in (None, ""):
+            crs = sources[0].sourceCrs()
+        else:
+            crs = self.parameterAsCrs(parameters, "WORK_CRS", context)
+        if not crs.isValid() or crs.isGeographic():
+            raise QgsProcessingException(self.tr("A projected CRS is required to compute areas: set the working CRS."))
+
+        priority_layer = None
+        if two_layers:
+            priority_layer = keys[self.parameterAsEnum(parameters, "PRIORITY", context)]
+        params = CleanerParams(
+            priority_layer=priority_layer,
+            smaller_prevails=self.parameterAsEnum(parameters, "OVERLAP_RULE", context) == 0,
+            min_area=self.parameterAsDouble(parameters, "MIN_AREA", context),
+            delete_isolated=self.parameterAsBoolean(parameters, "DELETE_ISOLATED", context),
+            max_gap_area=self.parameterAsDouble(parameters, "MAX_GAP_AREA", context),
+            simplify_tolerance=self.parameterAsDouble(parameters, "SIMPLIFY_TOLERANCE", context),
+        )
+
+        read = [self._read(source, crs, context, feedback) for source in sources]
+        if feedback.isCanceled():
+            return {}
+
+        try:
+            result = clean_polygons(
+                {key: geoms for key, (geoms, _attrs) in zip(keys, read, strict=True)}, params, feedback
+            )
+        except CleanerError as e:
+            raise QgsProcessingException(str(e)) from e
+        except CleanerCanceled:
+            return {}
+
+        sink_names = ["OUTPUT", "OUTPUT_2"]
+        sinks = []
+        outputs = {}
+        for source, name in zip(sources, sink_names, strict=False):
+            sink, dest_id = self._sink(parameters, name, context, source.fields(), crs, True)
+            sinks.append(sink)
+            outputs[name] = dest_id
+
+        fields_merged = QgsFields(sources[0].fields())
+        for source in sources[1:]:
+            for field in source.fields():
+                if fields_merged.indexFromName(field.name()) == -1:
+                    fields_merged.append(QgsField(field))
+        fields_merged.append(QgsField("LAYER_SRC", QVariantCompat.String))
+        sink_merged, id_merged = self._sink(parameters, "OUTPUT_MERGED", context, fields_merged, crs)
+
+        fields_changes = QgsFields()
+        fields_changes.append(QgsField("layer", QVariantCompat.String))
+        fields_changes.append(QgsField("fid", QVariantCompat.Int))
+        fields_changes.append(QgsField("change", QVariantCompat.String))
+        fields_changes.append(QgsField("area", QVariantCompat.Double))
+        sink_changes, id_changes = self._sink(parameters, "OUTPUT_CHANGES", context, fields_changes, crs)
+
+        for key, source, (geoms, attrs), sink in zip(keys, sources, read, sinks, strict=True):
+            for fid, _geom in geoms:
+                geom = result.geometries.get((key, fid))
+                if geom is None:
+                    continue
+                feature = QgsFeature(source.fields())
+                feature.setAttributes(attrs[fid])
+                feature.setGeometry(geom)
+                sink.addFeature(feature)
+                if sink_merged is not None:
+                    merged = QgsFeature(fields_merged)
+                    for field, value in zip(source.fields(), attrs[fid], strict=True):
+                        merged.setAttribute(field.name(), value)
+                    merged.setAttribute("LAYER_SRC", key)
+                    merged.setGeometry(geom)
+                    sink_merged.addFeature(merged)
+
+        feedback.pushInfo(format_summary(result.stats))
+        for key, (geoms, _attrs) in zip(keys, read, strict=True):
+            originals = {fid: geom for fid, geom in geoms}
+            updates, deletes = build_edits(originals, result, key)
+            feedback.pushInfo(
+                self.tr("{0}: {1} features modified, {2} deleted").format(key, len(updates), len(deletes))
+            )
+            if sink_changes is not None:
+                for fid, change, geom in change_areas(originals, updates, deletes):
+                    feature = QgsFeature(fields_changes)
+                    feature.setAttributes([key, fid, change, geom.area()])
+                    feature.setGeometry(geom)
+                    sink_changes.addFeature(feature)
+        for key, fid in result.stats.skipped:
+            feedback.pushWarning(self.tr("Skipped {0} feature {1}: empty or non-polygonal geometry").format(key, fid))
+
+        if sink_merged is not None:
+            outputs["OUTPUT_MERGED"] = id_merged
+        if sink_changes is not None:
+            outputs["OUTPUT_CHANGES"] = id_changes
+        return outputs

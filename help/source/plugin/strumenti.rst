@@ -97,6 +97,9 @@ Strumenti di gestione dei layer
   consente di ripristinare automaticamente i gruppi di layer richiesti senza influire sui dati esistenti.
 - **Carica i layout di stampa di default di MzS Tools**: aggiunge al progetto QGIS corrente i layout di stampa di
   default forniti dal plugin, conservando i layout esistenti.
+- **Pulizia topologica dei poligoni**: rimuove sovrapposizioni e duplicati, poligoni piccoli e piccoli vuoti nei layer
+  delle zone stabili e instabili e delle unità geologico-tecniche, con anteprima delle modifiche e backup automatico
+  del database. Vedi: :ref:`pulizia-topologica`
 - **Carica servizi WMS/WFS**: apre una finestra di dialogo per l'aggiunta di una serie di servizi WMS o WFS utili al
   progetto corrente.
 

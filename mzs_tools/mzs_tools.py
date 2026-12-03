@@ -41,6 +41,7 @@ from qgis.PyQt.QtWidgets import (
 from .__about__ import DIR_PLUGIN_ROOT, __title__, __version__
 from .core.constants import PROJECT_MIGRATION_STEPS
 from .core.mzs_project_manager import MzSProjectManager
+from .gui.dlg_clean_polygons import DlgCleanPolygons
 from .gui.dlg_create_project import DlgCreateProject
 from .gui.dlg_export_data import DlgExportData
 from .gui.dlg_fix_layers import DlgFixLayers
@@ -79,6 +80,7 @@ class MzSTools:
         self.dlg_import_data = None
         self.dlg_export_data = None
         self.dlg_fix_layers = None
+        self.dlg_clean_polygons = None
         self.dlg_load_ogc_services = None
         self.dlg_merge_projects = None
         self.merge_task_manager = None
@@ -291,6 +293,17 @@ class MzSTools:
         )
         menu_layers.addAction(load_default_print_layouts_action)  # type: ignore[arg-type]
 
+        clean_polygons_action = self.add_action(
+            QgsApplication.getThemeIcon("mIconTopologicalEditing.svg"),
+            enabled_flag=enabled_flag,
+            text=self.tr("Clean polygon topology"),
+            status_tip=self.tr("Remove overlaps, small polygons and small gaps in the Stab, Instab and Geotec layers"),
+            callback=self.on_clean_polygons_action,
+            parent=self.iface.mainWindow(),
+            add_to_toolbar=False,
+        )
+        menu_layers.addAction(clean_polygons_action)  # type: ignore[arg-type]
+
         menu_layers.addSeparator()
 
         load_ogc_services_action = self.add_action(
@@ -397,6 +410,11 @@ class MzSTools:
         self.check_project()
 
     def unload(self):
+        if self.dlg_clean_polygons is not None:
+            # cancels a running cleanup task
+            self.dlg_clean_polygons.close()
+            self.dlg_clean_polygons = None
+
         if self.provider:
             QgsApplication.processingRegistry().removeProvider(self.provider)
 
@@ -556,6 +574,14 @@ class MzSTools:
         if self.dlg_fix_layers is None:
             self.dlg_fix_layers = DlgFixLayers(self.iface.mainWindow())
         self.dlg_fix_layers.exec()
+
+    @require_mzs_project
+    def on_clean_polygons_action(self):
+        if self.dlg_clean_polygons is None:
+            self.dlg_clean_polygons = DlgCleanPolygons(self.iface.mainWindow())
+        self.dlg_clean_polygons.show()
+        self.dlg_clean_polygons.raise_()
+        self.dlg_clean_polygons.activateWindow()
 
     @require_mzs_project
     def on_check_project_action(self):

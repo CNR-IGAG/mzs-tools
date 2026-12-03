@@ -6,10 +6,10 @@ Algoritmi di Processing
 A partire dalla versione **2.0.9**, MzS Tools aggiunge a QGIS un *provider* di Processing, che rende disponibili gli
 strumenti del plugin come algoritmi del framework Processing di QGIS.
 
-In questa prima versione il provider contiene un gruppo iniziale di algoritmi pensati soprattutto per la **gestione di
-più progetti**: aggiornamento, creazione da progetti standard ed esportazione nella struttura standard di molti progetti
-in un'unica operazione, **senza doverli aprire in QGIS**. Altri strumenti di elaborazione verranno aggiunti al
-provider nelle prossime versioni del plugin.
+Il provider contiene un gruppo iniziale di algoritmi pensati soprattutto per la **gestione di più progetti**:
+aggiornamento, creazione da progetti standard ed esportazione nella struttura standard di molti progetti in un'unica
+operazione, **senza doverli aprire in QGIS**, e un algoritmo per la **pulizia topologica** di layer poligonali. Altri
+strumenti di elaborazione verranno aggiunti al provider nelle prossime versioni del plugin.
 
 Gli algoritmi si trovano nel pannello **Strumenti di Processing** (menu **Processing → Strumenti**), nel gruppo
 **MzS Tools**:
@@ -27,12 +27,14 @@ Gli algoritmi si trovano nel pannello **Strumenti di Processing** (menu **Proces
    * - Esportazione in progetto standard
      - *Esporta progetto MzS Tools in progetto standard*, *Esporta i progetti MzS Tools di una cartella in progetti
        standard*
+   * - Geometrie
+     - *Pulizia topologica dei poligoni*
 
 .. image:: ../img/processing_provider.png
     :align: center
     :width: 400
 
-Ogni gruppo comprende due algoritmi:
+I gruppi di gestione, importazione ed esportazione dei progetti comprendono due algoritmi:
 
 - un algoritmo che elabora **un singolo progetto**: può essere eseguito anche in **modalità batch** (pulsante
   *Esegui come processo batch...* della finestra dell'algoritmo), indicando un progetto per ogni riga;
@@ -105,13 +107,37 @@ progetti standard* esportano i progetti nella struttura prevista dagli Standard 
 
 .. tip:: E\' consigliabile effettuare il :ref:`controllo-allegati` dei progetti prima di eseguire l'esportazione.
 
+.. _processing-pulizia-topologica:
+
+Pulizia topologica di layer poligonali
+""""""""""""""""""""""""""""""""""""""
+
+L'algoritmo *Pulizia topologica dei poligoni* (gruppo *Geometrie*) esegue la stessa elaborazione dello strumento di
+:ref:`pulizia-topologica`, ma su **qualsiasi layer poligonale** (ad esempio shapefile di un progetto standard) e
+**senza modificare i layer di input**: il risultato viene salvato in nuovi layer.
+
+- Il **Layer poligonale** è obbligatorio: vengono rimosse le sovrapposizioni tra i suoi poligoni.
+- Il **Secondo layer poligonale** è facoltativo: se indicato (ad esempio Instab insieme a Stab), i due layer vengono
+  elaborati insieme, vengono rimosse anche le sovrapposizioni tra i due layer e prevale il layer scelto in *Layer
+  prevalente*. In questo caso è obbligatorio anche l'output *Secondo layer ripulito*.
+- La **Regola per le sovrapposizioni** stabilisce se nelle sovrapposizioni tra i poligoni di uno stesso layer prevale il
+  poligono più piccolo o quello più grande.
+- Le soglie (area minima dei poligoni, area massima dei vuoti, tolleranza di semplificazione) sono espresse nelle unità
+  del **SR di lavoro**, che deve essere proiettato: se non indicato viene usato il SR del primo layer. Un valore pari a
+  0 disattiva il passaggio corrispondente.
+
+Oltre ai layer ripuliti, che mantengono gli attributi originali, l'algoritmo può creare facoltativamente un layer con
+l'unione dei due layer ripuliti (con il campo ``LAYER_SRC`` che indica il layer di origine) e il layer delle **Aree
+modificate** (aree aggiunte e rimosse da ogni poligono e poligoni eliminati). Il registro dell'algoritmo riporta un
+riepilogo dell'elaborazione e il numero di elementi modificati ed eliminati per ogni layer.
+
 Modelli e qgis_process
 """"""""""""""""""""""
 
 Come tutti gli algoritmi di Processing, gli algoritmi di MzS Tools possono essere utilizzati nel **Modellatore grafico**
 di QGIS, per concatenare più operazioni (ad esempio l'aggiornamento e la successiva esportazione dei progetti di una
-cartella): tutti gli algoritmi restituiscono in output la cartella elaborata o creata, che può essere utilizzata come
-input dell'algoritmo successivo.
+cartella): gli algoritmi di gestione, importazione ed esportazione dei progetti restituiscono in output la cartella
+elaborata o creata, che può essere utilizzata come input dell'algoritmo successivo.
 
 Gli algoritmi possono essere eseguiti anche da riga di comando, senza avviare l'interfaccia di QGIS, tramite
 ``qgis_process``. Ad esempio, per aggiornare tutti i progetti di una cartella:
