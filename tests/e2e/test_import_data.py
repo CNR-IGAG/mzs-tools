@@ -213,6 +213,7 @@ def test_import_siti_puntuali_task_from_mdb_cancelled_by_user(
     standard_project_path,
     monkeypatch,
     qtbot,
+    wait_tasks_done,
 ):
     """cancel_tasks() stops the import and pushes a Warning to the message bar.
 
@@ -239,12 +240,10 @@ def test_import_siti_puntuali_task_from_mdb_cancelled_by_user(
     dialog.input_dir_widget.lineEdit().setText(str(standard_project_path))
     dialog.radio_button_sqlite.setChecked(True)
 
-    with qtbot.waitSignal(qgis_app.taskManager().allTasksFinished, timeout=15000):
-        dialog.accept()
-        # Cancel immediately after accept() - import_data_task_manager is already set
-        dialog.import_data_task_manager.cancel_tasks()
-        while qgis_app.taskManager().countActiveTasks() > 0:
-            qtbot.wait(500)
+    dialog.accept()
+    # cancel immediately after accept(): import_data_task_manager is already set
+    dialog.import_data_task_manager.cancel_tasks()
+    wait_tasks_done(lambda: dialog.import_data_task_manager.finished)
 
     assert dialog.import_data_task_manager is not None
     # cancel_tasks() always pushes a Warning regardless of task state
@@ -261,6 +260,7 @@ def test_import_siti_puntuali_task_from_mdb_failure(
     standard_project_path,
     monkeypatch,
     qtbot,
+    wait_tasks_done,
 ):
     """When ImportSitiPuntualiTask.run returns False the manager records task_failed=True.
 
@@ -290,11 +290,8 @@ def test_import_siti_puntuali_task_from_mdb_failure(
     dialog.input_dir_widget.lineEdit().setText(str(standard_project_path))
     dialog.radio_button_sqlite.setChecked(True)
 
-    with qtbot.waitSignal(qgis_app.taskManager().allTasksFinished, timeout=15000):
-        dialog.accept()
-        qtbot.wait(500)
-        while qgis_app.taskManager().countActiveTasks() > 0:
-            qtbot.wait(500)
+    dialog.accept()
+    wait_tasks_done(lambda: dialog.import_data_task_manager.finished)
 
     assert dialog.import_data_task_manager is not None
     assert dialog.import_data_task_manager.task_failed is True

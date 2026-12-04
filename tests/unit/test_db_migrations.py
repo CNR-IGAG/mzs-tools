@@ -72,9 +72,12 @@ def schema_snapshot(db: DatabaseManager) -> list[tuple]:
 
 
 def data_snapshot(db: DatabaseManager) -> dict[str, int]:
+    # virtual tables are skipped: SpatiaLite's KNN2 needs a module that SpatiaLite < 5.1 (QGIS 3.34) does not have
     tables = [
         name
-        for (name,) in db.execute_query("SELECT name FROM sqlite_master WHERE type = 'table'")
+        for (name,) in db.execute_query(
+            "SELECT name FROM sqlite_master WHERE type = 'table' AND sql NOT LIKE 'CREATE VIRTUAL TABLE%'"
+        )
         if not name.startswith("sqlite_") and name != "spatialite_history"  # SpatiaLite's own operations log
     ]
     return {name: db.get_row_count(name) for name in tables}
