@@ -53,7 +53,7 @@ Per maggiori informazioni sulla CC BY 4.0, visita: `<https://creativecommons.org
 Changelog
 =========
 
-v2.0.9-beta4
+v2.0.9-beta5
     - Aggiornati i gruppi di layout "Carta di microzonazione sismica (FA)" (#49) e "Carta delle indagini"
     - Aggiunto un nuovo provider di processing con i primi algoritmi per la gestione dei progetti e l'elaborazione dei
       dati (utilizzabili anche in modalità batch e con ``qgis_process``):
@@ -89,13 +89,7 @@ v2.0.9-beta4
 
     - Aggiunto lo strumento sperimentale "Unisci progetti MzS Tools" per creare un progetto multi-comunale a partire da
       progetti esistenti
-    - Corretti i layer nascosti salvati nei progetti dagli aggiornamenti dei gruppi di layout (dalla versione 2.0.1) e
-      aggiunto un passaggio di migrazione del progetto che rimuove i layer nascosti lasciati nei progetti aggiornati con
-      le versioni precedenti
-    - Corrette le legende vuote nei layout di stampa: le legende dei layout di stampa predefiniti ora seguono i layer
-      visualizzati nella mappa (#50)
-    - Corretta la rimozione errata, come duplicati, dei layer dei layout di stampa all'apertura di un progetto mentre
-      era aperto un altro progetto MzS Tools (dalla versione 2.0.8)
+    - Numerose correzioni e miglioramenti in tutte le funzioni del plugin
 
 v2.0.8
     - Sistemato un problema con l'eliminazione di un'indagine quando sono presenti dati estesi HVSR correlati

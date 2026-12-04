@@ -16,3 +16,5 @@ You can also download and install manually a release file from the Releases sect
 - Credits: [CREDITS.md](CREDITS.md)
 - License: [LICENSE](LICENSE)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
+
+![MzS Tools plugin in QGIS](help/source/img/qgis_window.webp)
