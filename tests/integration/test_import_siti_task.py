@@ -186,6 +186,39 @@ def test_csv_with_bom_decimal_comma_and_missing_optional_column_is_imported(qgis
     assert _query(project_db, "SELECT COUNT(*) FROM sito_puntuale WHERE quota_slm IS NULL") == [(3,)]
 
 
+def test_original_note_comes_first_followed_by_the_import_note(qgis_app, tmp_path, project_db, make_task):
+    shapefile, csv_files = _puntuali_dataset(tmp_path)
+    task = make_task(ImportSitiPuntualiTask, shapefile, csv_files)
+
+    assert task.run() is True
+
+    note = _query(project_db, "SELECT note_sito FROM sito_puntuale WHERE pkuid = 1")[0][0]
+    assert note.startswith("nota 1\n[MzS Tools] Dati del sito, indagini e parametri correlati importati da csv")
+
+
+@pytest.mark.parametrize(
+    ("original", "expected_prefix", "with_import_note"),
+    [
+        ("short note", "short note\n", True),
+        # the import note would exceed the CdI_Tabelle note size (255): the original note is kept whole, alone
+        ("N" * 200, "N" * 200, False),
+        ("", "[MzS Tools]", True),
+        (None, "[MzS Tools]", True),
+    ],
+)
+def test_import_note_is_added_only_if_it_fits(
+    qgis_app, tmp_path, make_task, original, expected_prefix, with_import_note
+):
+    shapefile, csv_files = _puntuali_dataset(tmp_path)
+    task = make_task(ImportSitiPuntualiTask, shapefile, csv_files)
+
+    note = task._site_note(original)
+
+    assert note.startswith(expected_prefix)
+    assert ("[MzS Tools]" in note) is with_import_note
+    assert len(note) <= 255
+
+
 def test_failing_child_is_skipped_keeping_its_site(qgis_app, tmp_path, project_db, make_task):
     """An indagine violating a constraint is skipped with its descendants; its site and siblings are imported."""
     shapefile, csv_files = _puntuali_dataset(tmp_path, failing_site=2)

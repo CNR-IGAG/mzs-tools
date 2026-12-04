@@ -60,8 +60,8 @@ class _InsertSpec:
     text_sizes: tuple[tuple[str, int], ...] = ()
 
 
-_NOTE_SIZE = 255
-_SITE_TEXT_SIZES = (("desc_modcoord", 30), ("note_sito", _NOTE_SIZE))
+NOTE_SIZE = 255
+_SITE_TEXT_SIZES = (("desc_modcoord", 30), ("note_sito", NOTE_SIZE))
 
 
 _SITI_PUNTUALI = _InsertSpec(
@@ -83,7 +83,7 @@ _SITI_PUNTUALI = _InsertSpec(
     ),
     id_index=1,
     date_columns=("data_sito",),
-    text_sizes=(("indirizzo", _NOTE_SIZE), *_SITE_TEXT_SIZES),
+    text_sizes=(("indirizzo", NOTE_SIZE), *_SITE_TEXT_SIZES),
 )
 _INDAGINI_PUNTUALI = _InsertSpec(
     "Indagini_Puntuali",
@@ -107,7 +107,7 @@ _INDAGINI_PUNTUALI = _InsertSpec(
     ),
     id_index=4,
     date_columns=("data_ind",),
-    text_sizes=(("note_ind", _NOTE_SIZE),),
+    text_sizes=(("note_ind", NOTE_SIZE),),
 )
 _PARAMETRI_PUNTUALI = _InsertSpec(
     "Parametri_Puntuali",
@@ -129,7 +129,7 @@ _PARAMETRI_PUNTUALI = _InsertSpec(
     ),
     id_index=3,
     date_columns=("data_par",),
-    text_sizes=(("note_par", _NOTE_SIZE),),
+    text_sizes=(("note_par", NOTE_SIZE),),
 )
 _CURVE = _InsertSpec("Curve", ("pkey_parpu", "pkey_curve", "cond_curve", "varx", "vary"), id_index=1)
 _SITI_LINEARI = _InsertSpec(
@@ -171,7 +171,7 @@ _INDAGINI_LINEARI = _InsertSpec(
     ),
     id_index=4,
     date_columns=("data_ind",),
-    text_sizes=(("note_indln", _NOTE_SIZE),),
+    text_sizes=(("note_indln", NOTE_SIZE),),
 )
 _PARAMETRI_LINEARI = _InsertSpec(
     "Parametri_Lineari",
@@ -192,7 +192,7 @@ _PARAMETRI_LINEARI = _InsertSpec(
     ),
     id_index=3,
     date_columns=("data_par",),
-    text_sizes=(("note_par", _NOTE_SIZE),),
+    text_sizes=(("note_par", NOTE_SIZE),),
 )
 _METADATI = _InsertSpec(
     "Metadati",

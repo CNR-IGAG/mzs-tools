@@ -44,7 +44,7 @@ from qgis.utils import spatialite_connect
 from ..__about__ import DEBUG_MODE
 from ..core.mzs_project_manager import MzSProjectManager
 from ..plugin_utils.misc import retry_on_lock
-from .access_db_connection import AccessDbConnection
+from .access_db_connection import NOTE_SIZE, AccessDbConnection
 
 ATTACHMENTS_REL_PATH = "./Allegati/Documenti/"
 
@@ -469,11 +469,20 @@ class SurveyImportTask(QgsTask):
                 row[column] = None
         row["geom"] = wkt
         row[spec.pkey] = self._adapt_pkey(spec, row[spec.pkey])
-        row["note_sito"] = (
-            f"[MzS Tools] Dati del sito, indagini e parametri correlati importati da {self.data_source} "
-            f"in data {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n{row['note_sito']}"
-        )
+        row["note_sito"] = self._site_note(row["note_sito"])
         return row
+
+    def _site_note(self, original_note: str | None) -> str:
+        """The original note, followed by the import note only if the result fits the CdI_Tabelle note column
+        (longer notes would be truncated on export, losing the end of the original note)."""
+        import_note = (
+            f"[MzS Tools] Dati del sito, indagini e parametri correlati importati da {self.data_source} "
+            f"in data {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
+        )
+        if not original_note:
+            return import_note
+        note = f"{original_note}\n{import_note}"
+        return note if len(note) <= NOTE_SIZE else original_note
 
     # -------------------------------------------------------------- children
 
