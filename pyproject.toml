@@ -118,6 +118,14 @@ markers = [
     "visual: Tests that require visual inspection of GUIs or visual output (e.g., map rendering) and are not suitable for headless CI environments",
 ]
 
+[tool.pyright]
+include = ["mzs_tools"]
+exclude = ["**/__pycache__", "mzs_tools/i18n", "mzs_tools/data"]
+pythonVersion = "3.10"
+typeCheckingMode = "basic"
+venvPath = "."
+venv = ".venv"
+
 [tool.coverage.run]
 source = ["mzs_tools"]
 branch = true

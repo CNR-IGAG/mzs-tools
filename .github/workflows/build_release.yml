@@ -84,8 +84,7 @@ jobs:
           uv venv --system-site-packages -p 3.10
           uv pip install -U pip
           uv pip install -U --force-reinstall setuptools wheel
-          uv pip install -U transifex-python pyseeyou
-          uv pip install -U qgis-plugin-ci
+          uv export --only-group ci --no-hashes --no-emit-project --frozen | uv pip install -r -
 
       # - name: Download translations
       #   uses: actions/download-artifact@v8
@@ -108,10 +107,13 @@ jobs:
           cp --remove-destination LICENSE mzs_tools/
           cp --remove-destination CHANGELOG.md mzs_tools/
           cp --remove-destination CREDITS.md mzs_tools/
-          git add .
           source .venv/bin/activate
+          # LICENSE/CHANGELOG.md/CREDITS.md are git-ignored inside mzs_tools, so they are added to the zip as assets
           qgis-plugin-ci package latest \
             --allow-uncommitted-changes \
+            --asset-path mzs_tools/LICENSE \
+            --asset-path mzs_tools/CHANGELOG.md \
+            --asset-path mzs_tools/CREDITS.md \
             --plugin-repo-url $(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url')
           mkdir temp
           unzip mzs_tools.*.zip -d temp
@@ -168,8 +170,7 @@ jobs:
           uv venv --system-site-packages -p 3.10
           uv pip install -U pip
           uv pip install -U --force-reinstall setuptools wheel
-          uv pip install -U transifex-python pyseeyou
-          uv pip install -U qgis-plugin-ci
+          uv export --only-group ci --no-hashes --no-emit-project --frozen | uv pip install -r -
 
       # - name: Download translations
       #   uses: actions/download-artifact@v8
@@ -206,7 +207,8 @@ jobs:
           sed -i 's/DEBUG_MODE: bool = True/DEBUG_MODE: bool = False/g' mzs_tools/__about__.py
           mv mzs_tools MzSTools
           sed -i 's/plugin_path = "mzs_tools"/plugin_path = "MzSTools"/g' pyproject.toml
-          git add .
+          # the renamed directory must be tracked to be included in the archive (git archive)
+          git add MzSTools
           source .venv/bin/activate
           qgis-plugin-ci release ${GITHUB_REF/refs\/tags\//} \
             --allow-uncommitted-changes \

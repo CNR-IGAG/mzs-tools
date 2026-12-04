@@ -49,30 +49,27 @@ create-venv-manual PYTHON_VERSION QGIS_PYTHON_LIB_PATH:
 # create symbolic links for development
 dev-link QGIS_PLUGIN_PATH="~/.local/share/QGIS/QGIS3/profiles/default/python/plugins" QGIS4_PLUGIN_PATH="~/.local/share/QGIS/QGIS4/profiles/default/python/plugins":
     #!/bin/bash
-    # Ensure the target directory exists
-    mkdir -p {{ QGIS_PLUGIN_PATH }}
-    mkdir -p {{ QGIS4_PLUGIN_PATH }}
-    rm -rf {{ QGIS_PLUGIN_PATH }}/{{ PLUGIN_SLUG }}
-    rm -rf {{ QGIS4_PLUGIN_PATH }}/{{ PLUGIN_SLUG }}
+    set -euo pipefail
+    # resolve the checkout from the justfile location (works for git worktrees too)
+    REPO=$(pwd -P)
 
-    # Create a relative path symlink
-    PLUGIN_SOURCE=$(pwd)/{{ PLUGIN_SLUG }}
-    cd {{ QGIS_PLUGIN_PATH }}
-    ln -sf $(python3 -c "import os; print(os.path.relpath('$PLUGIN_SOURCE', os.getcwd()))")
+    # link_plugin <plugins dir>: (re)create a relative symlink to the plugin source in a QGIS profile plugins dir
+    link_plugin() {
+        local dir="${1/#\~/$HOME}"
+        mkdir -p "$dir"
+        dir=$(cd "$dir" && pwd -P)
+        rm -rf "$dir/{{ PLUGIN_SLUG }}"
+        ln -s "$(python3 -c 'import os, sys; print(os.path.relpath(sys.argv[1], sys.argv[2]))' "$REPO/{{ PLUGIN_SLUG }}" "$dir")" "$dir/{{ PLUGIN_SLUG }}"
+        echo "Plugin symlink created at $dir/{{ PLUGIN_SLUG }}"
+    }
 
-    cd {{ QGIS4_PLUGIN_PATH }}
-    ln -sf $(python3 -c "import os; print(os.path.relpath('$PLUGIN_SOURCE', os.getcwd()))")
+    link_plugin "{{ QGIS_PLUGIN_PATH }}"
+    link_plugin "{{ QGIS4_PLUGIN_PATH }}"
 
-    cd -
-
-    # Create symlinks for supporting files
-    ln -sf $(pwd)/LICENSE $(pwd)/{{ PLUGIN_SLUG }}/LICENSE
-    ln -sf $(pwd)/CREDITS.md $(pwd)/{{ PLUGIN_SLUG }}/CREDITS.md
-    ln -sf $(pwd)/CHANGELOG.md $(pwd)/{{ PLUGIN_SLUG }}/CHANGELOG.md
-
-    # Show success message
-    echo "Plugin symlink created at {{ QGIS_PLUGIN_PATH }}/{{ PLUGIN_SLUG }}"
-    echo "Plugin symlink created at {{ QGIS4_PLUGIN_PATH }}/{{ PLUGIN_SLUG }}"
+    # Create symlinks for supporting files (relative to the plugin directory, so they resolve in any checkout)
+    ln -sfn ../LICENSE "$REPO/{{ PLUGIN_SLUG }}/LICENSE"
+    ln -sfn ../CREDITS.md "$REPO/{{ PLUGIN_SLUG }}/CREDITS.md"
+    ln -sfn ../CHANGELOG.md "$REPO/{{ PLUGIN_SLUG }}/CHANGELOG.md"
 
 @bootstrap-dev: create-venv dev-link
     pre-commit install
@@ -126,6 +123,10 @@ docs-build-pdf:
     pushd help/_build/latex
     latexmk -pdf -dvi- -ps- -interaction=nonstopmode -halt-on-error MzSTools.tex
     popd
+
+# Type check the plugin code with pyright (basic mode, config in pyproject.toml); pyright is not a project dependency
+typecheck *PYRIGHT_ARGS:
+    uv run --with pyright pyright {{ PYRIGHT_ARGS }}
 
 # Sync the testing dependency group from uv.lock
 test-sync:
@@ -216,12 +217,16 @@ test-data-imported:
 
 @package VERSION:
     #!/bin/bash
+    set -euo pipefail
     uv sync --group ci
     cp --remove-destination LICENSE {{ PLUGIN_SLUG }}/
     cp --remove-destination CHANGELOG.md {{ PLUGIN_SLUG }}/
     cp --remove-destination CREDITS.md {{ PLUGIN_SLUG }}/
-    git add .
-    uv run qgis-plugin-ci package -c {{ VERSION }}
+    # LICENSE/CHANGELOG.md/CREDITS.md are git-ignored inside the plugin directory, so they are added to the zip as assets
+    uv run qgis-plugin-ci package -c {{ VERSION }} \
+        --asset-path {{ PLUGIN_SLUG }}/LICENSE \
+        --asset-path {{ PLUGIN_SLUG }}/CHANGELOG.md \
+        --asset-path {{ PLUGIN_SLUG }}/CREDITS.md
 
     # change the directory name in the zip file to MzSTools for compatibility with older versions of the plugin
     mkdir temp
@@ -235,30 +240,43 @@ test-data-imported:
     mv "$(find . -name '{{ PLUGIN_SLUG }}.*.zip')" "$(find . -name '{{ PLUGIN_SLUG }}.*.zip' | sed 's/{{ PLUGIN_SLUG }}/MzSTools/')"
 
     just dev-link
-    git add .
 
 @release-test VERSION:
     #!/bin/bash
+    set -euo pipefail
     uv sync --group ci
     cp --remove-destination LICENSE {{ PLUGIN_SLUG }}/
     cp --remove-destination CHANGELOG.md {{ PLUGIN_SLUG }}/
     cp --remove-destination CREDITS.md {{ PLUGIN_SLUG }}/
+
+    ABOUT_BACKUP=$(mktemp)
+    cp {{ PLUGIN_SLUG }}/__about__.py "$ABOUT_BACKUP"
+
+    # revert the temporary changes (also when the release fails halfway)
+    revert() {
+        if [ -d MzSTools ]; then
+            mv MzSTools {{ PLUGIN_SLUG }}
+        fi
+        sed -i 's/plugin_path = "MzSTools"/plugin_path = "{{ PLUGIN_SLUG }}"/g' pyproject.toml
+        cp "$ABOUT_BACKUP" {{ PLUGIN_SLUG }}/__about__.py
+        rm -f "$ABOUT_BACKUP"
+        git reset -q -- MzSTools
+        just dev-link
+    }
+    trap revert EXIT
+
     # enforce DEBUG_MODE to False
     sed -i 's/DEBUG_MODE: bool = True/DEBUG_MODE: bool = False/g' {{ PLUGIN_SLUG }}/__about__.py
     # change main plugin directory name to MzSTools for compatibility with older versions of the plugin
     mv {{ PLUGIN_SLUG }} MzSTools
     # change plugin_path in pyproject.toml
     sed -i 's/plugin_path = "{{ PLUGIN_SLUG }}"/plugin_path = "MzSTools"/g' pyproject.toml
-    git add .
+    # the renamed directory must be tracked to be included in the archive (git archive), including the copied
+    # LICENSE/CHANGELOG.md/CREDITS.md (ignored only under the mzs_tools path); stage only that directory
+    git add MzSTools
 
     # run qgis-plugin-ci release without github token and osgeo auth
     uv run qgis-plugin-ci release -c {{ VERSION }}
-
-    # revert changes
-    mv MzSTools {{ PLUGIN_SLUG }}
-    sed -i 's/plugin_path = "MzSTools"/plugin_path = "{{ PLUGIN_SLUG }}"/g' pyproject.toml
-    just dev-link
-    git add .
 
 pull-docker-qgis VERSION="ltr":
     docker pull qgis/qgis:{{ VERSION }}
