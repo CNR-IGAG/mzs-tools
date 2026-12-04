@@ -52,8 +52,10 @@ jobs:
           echo "QGIS package version: $version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Cache OSGeo4W packages
-        uses: actions/cache@v6
+      # restored and saved in separate steps: the packages are saved after the installation, even if the tests fail
+      - name: Restore OSGeo4W packages
+        id: osgeo4w-cache
+        uses: actions/cache/restore@v6
         with:
           path: C:\OSGeo4W\packages
           key: osgeo4w-${{ matrix.qgis-package }}-${{ steps.osgeo4w.outputs.version }}
@@ -67,6 +69,13 @@ jobs:
           "%RUNNER_TEMP%\osgeo4w-setup.exe" --quiet-mode --advanced --autoaccept --site "%OSGEO4W_SITE%" --root C:\OSGeo4W ^
             --local-package-dir C:\OSGeo4W\packages --packages ${{ matrix.qgis-package }},python3-pip
           if not exist "C:\OSGeo4W\bin\python-${{ matrix.qgis-package }}.bat" exit /b 1
+
+      - name: Save OSGeo4W packages
+        if: steps.osgeo4w-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: C:\OSGeo4W\packages
+          key: osgeo4w-${{ matrix.qgis-package }}-${{ steps.osgeo4w.outputs.version }}
 
       - name: Install uv
         uses: astral-sh/setup-uv@v10.4.0
