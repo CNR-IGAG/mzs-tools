@@ -21,7 +21,7 @@ WHERE i.tipo_ind = 'HVSR';
 
 DELETE FROM views_geometry_columns WHERE view_name = 'vw_hvsr_punti_misura';
 
-INSERT INTO views_geometry_columns (
+INSERT OR REPLACE INTO views_geometry_columns (
     view_name,
     view_geometry,
     view_rowid,

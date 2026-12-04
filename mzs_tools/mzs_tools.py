@@ -961,8 +961,9 @@ class MzSTools:
         self.log("Starting project update process.", log_level=1)
         self.iface.messageBar().clearWidgets()
 
-        backup_path = self.prj_manager.backup_project()
+        backup_path = None
         try:
+            backup_path = self.prj_manager.backup_project()
             self.prj_manager.update_db()
             self.prj_manager.update_project()
             # execute check_project() again to update the detected plugin version and re-enable the plugin actions
@@ -971,8 +972,11 @@ class MzSTools:
             err_msg = self.tr("An error occurred during project update.")
             self.log(f"{err_msg} {e}", log_level=2)
             self.log(traceback.format_exc(), log_level=2)
-            backup_msg = self.tr("You can can find a backup of the project in: ") + "\n\n" + str(backup_path)
-            QMessageBox.critical(None, self.tr("MzS Tools error"), f"{err_msg}\n\n{str(e)}\n\n{backup_msg}")
+            details = f"{err_msg}\n\n{str(e)}"
+            if backup_path is not None:
+                backup_msg = self.tr("You can can find a backup of the project in: ") + "\n\n" + str(backup_path)
+                details = f"{details}\n\n{backup_msg}"
+            QMessageBox.critical(None, self.tr("MzS Tools error"), details)
             return
 
     # timer slots: the target methods are looked up when the timers fire (they can be replaced, e.g. in tests)
@@ -1026,27 +1030,6 @@ class MzSTools:
             QMessageBox.StandardButton.No,
         )
         return reply == QMessageBox.StandardButton.Yes
-
-    def _install_python_dependencies(self):
-        """Install or force reinstall of Python dependencies using the dependency manager."""
-        try:
-            if self.dependency_manager.check_python_dependencies():
-                reply = QMessageBox.question(
-                    None,
-                    self.tr("Dependencies Available"),
-                    self.tr(
-                        "Python dependencies are already installed and available.\n\n"
-                        "Do you want to reinstall them anyway?"
-                    ),
-                )
-                if reply == QMessageBox.StandardButton.Yes:
-                    self.dependency_manager.install_python_dependencies()
-            else:
-                # Let the dependency manager handle the user interaction
-                self.dependency_manager.install_python_dependencies(interactive=True)
-
-        except Exception as e:
-            self.log(f"Error in dependency manager: {str(e)}", log_level=2)
 
     def tr(self, message):
         return QCoreApplication.translate("MzSTools", message)

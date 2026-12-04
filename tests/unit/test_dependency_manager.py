@@ -481,3 +481,23 @@ class TestInstallDependencies:
                 dm.install_dependencies(["package1"])
 
         assert dm.site_packages.exists()
+
+
+class TestAddToPath:
+    """Test _add_to_path method."""
+
+    def test_dependencies_folder_does_not_shadow_bundled_packages(self, tmp_path, monkeypatch):
+        """The folder (which also holds transitive dependencies like packaging) is searched last."""
+        import sys
+
+        from mzs_tools.plugin_utils.dependency_manager import DependencyManager
+
+        monkeypatch.setattr(sys, "path", ["/qgis/python", "/qgis/site-packages"])
+        with patch("mzs_tools.plugin_utils.dependency_manager.iface", MagicMock()):
+            dm = DependencyManager()
+            dm.site_packages = tmp_path / "dependencies"
+            dm._ensure_path_setup()
+
+        assert sys.path[:2] == ["/qgis/python", "/qgis/site-packages"]
+        assert sys.path.count(str(dm.site_packages)) == 1
+        assert sys.path[-1] == str(dm.site_packages)

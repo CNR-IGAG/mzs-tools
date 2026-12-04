@@ -17,6 +17,7 @@
 # along with MzS Tools.  If not, see <https://www.gnu.org/licenses/>.
 # -----------------------------------------------------------------------------
 
+import threading
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -25,6 +26,7 @@ from qgis.gui import QgsMessageBar
 from qgis.PyQt.QtWidgets import QWidget
 
 from mzs_tools.__about__ import __title__
+from mzs_tools.plugin_utils import logging as mzs_logging
 from mzs_tools.plugin_utils.logging import MzSToolsLogger
 
 
@@ -116,3 +118,28 @@ def test_parent_widget_message_bar(qtbot, gui_timeout):
     assert widget.findChild(type(message_bar)) is not None
 
     qtbot.wait(gui_timeout)
+
+
+def test_error_log_from_the_main_thread_opens_the_message_log(monkeypatch):
+    """Critical messages open the message log (and are pushed on request) from the main thread"""
+    fake_iface = MagicMock()
+    monkeypatch.setattr(mzs_logging, "iface", fake_iface)
+
+    MzSToolsLogger.log(message="main error", log_level=2, push=True)
+
+    fake_iface.openMessageLog.assert_called_once()
+    fake_iface.messageBar.return_value.pushMessage.assert_called_once()
+
+
+def test_error_log_from_a_worker_thread_does_not_touch_the_gui(monkeypatch):
+    """Worker threads (QgsTask.run) must only write to the message log: no iface calls"""
+    fake_iface = MagicMock()
+    monkeypatch.setattr(mzs_logging, "iface", fake_iface)
+    monkeypatch.setattr(QgsMessageLog, "logMessage", MagicMock())
+
+    thread = threading.Thread(target=lambda: MzSToolsLogger.log(message="worker error", log_level=2, push=True))
+    thread.start()
+    thread.join()
+
+    QgsMessageLog.logMessage.assert_called_once_with(message="worker error", tag=__title__, notifyUser=True, level=2)
+    assert fake_iface.mock_calls == []

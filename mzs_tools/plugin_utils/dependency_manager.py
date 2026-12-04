@@ -171,7 +171,9 @@ class DependencyManager:
         """Add site-packages to Python path."""
         site_packages_str = str(self.site_packages)
         if site_packages_str not in sys.path:
-            sys.path.insert(0, site_packages_str)
+            # append, never insert at the head: pip --target also installs the transitive dependencies
+            # (e.g. packaging) here, and they must not shadow the packages bundled with QGIS
+            sys.path.append(site_packages_str)
             site.addsitedir(site_packages_str)
 
     def check_dependencies(self, packages: list[str]) -> dict[str, bool]:

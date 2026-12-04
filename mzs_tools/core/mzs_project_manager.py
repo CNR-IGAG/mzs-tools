@@ -44,11 +44,10 @@ from qgis.core import (
     QgsRelation,
     QgsRelationContext,
     QgsSnappingConfig,
-    QgsTolerance,
     QgsVectorLayer,
 )
 from qgis.gui import QgisInterface
-from qgis.PyQt.QtCore import QCoreApplication, QTimer
+from qgis.PyQt.QtCore import QCoreApplication, Qt, QTimer
 from qgis.PyQt.QtGui import QImage
 from qgis.PyQt.QtWidgets import QProgressBar
 from qgis.PyQt.QtXml import QDomDocument
@@ -364,7 +363,7 @@ class MzSProjectManager:
         self.current_project.removeMapLayer(layer_id)
         iface.messageBar().pushWarning(
             "MzS Tools",
-            self.tr(f"Required MzS Tools layers cannot be duplicated: layer '{layer_name}' has been removed"),
+            self.tr("Required MzS Tools layers cannot be duplicated: layer '{0}' has been removed").format(layer_name),
         )
 
     def connect_editing_signals(self):
@@ -426,13 +425,8 @@ class MzSProjectManager:
 
             # Pylance complains because the QGIS Python type stubs do not expose the nested enum QgsSnappingConfig.SnappingMode.*.
             # Runtime works, but static analysis cannot find SnappingMode, so it flags it.
-            # In QGIS < 3.26 the enum values are exported directly as class attributes
-            # (QgsSnappingConfig.AdvancedConfiguration, AllLayers, ActiveLayer) instead of under a SnappingMode namespace.
             snapping_config.setEnabled(True)
-            try:
-                snapping_config.setMode(QgsSnappingConfig.SnappingMode.AdvancedConfiguration)  # type: ignore[attr-defined]
-            except AttributeError:
-                snapping_config.setMode(QgsSnappingConfig.AdvancedConfiguration)  # type: ignore[attr-defined]
+            snapping_config.setMode(QgsSnappingConfig.SnappingMode.AdvancedConfiguration)  # type: ignore[attr-defined]
             snapping_config.setIntersectionSnapping(True)
             snapping_config.setTolerance(20)
 
@@ -447,11 +441,7 @@ class MzSProjectManager:
             layer_settings.setEnabled(True)
             layer_settings.setTypeFlag(Qgis.SnappingType.Vertex)
             layer_settings.setTolerance(20)
-            try:
-                layer_settings.setUnits(Qgis.MapToolUnit.Project)
-            except AttributeError:
-                # QGIS < 3.32
-                layer_settings.setUnits(QgsTolerance.ProjectUnits)  # type: ignore
+            layer_settings.setUnits(Qgis.MapToolUnit.Project)
 
             for ly in editing_group_layers:
                 snapping_config.setIndividualLayerSettings(ly, layer_settings)
@@ -1448,7 +1438,7 @@ class MzSProjectManager:
             msg = self.tr("Project upgrades completed! Project upgraded to version")
             applied_steps = get_applicable_migration_steps(old_version)
             if applied_steps:
-                changelog_lines = ["Changes applied:"]
+                changelog_lines = [self.tr("Changes applied:")]
                 if is_version_older(old_version, "2.0.0"):
                     changelog_lines.append(self.tr("  Project version < 2.0.0 was completely cleared and rebuilt!"))
                 for step in applied_steps:
@@ -1773,17 +1763,11 @@ class MzSProjectManager:
                 self.log(f"Resizing map image from {original_width}x{original_height} to {new_width}x{new_height}")
 
                 # Resize the image
-                # PyQt5:
-                #   aspectRatioMode=Qt.KeepAspectRatio,
-                #   transformMode=Qt.SmoothTransformation,
-                # PyQt6:
-                #   aspectRatioMode=Qt.AspectRatioMode.KeepAspectRatio,
-                #   transformMode=Qt.TransformationMode.SmoothTransformation,
                 scaled_image = image.scaled(
                     new_width,
                     new_height,
-                    aspectRatioMode=1,  # type: ignore
-                    transformMode=1,  # type: ignore
+                    aspectRatioMode=Qt.AspectRatioMode.KeepAspectRatio,
+                    transformMode=Qt.TransformationMode.SmoothTransformation,
                 )
 
                 # Create backup of original
@@ -1828,7 +1812,7 @@ class MzSProjectManager:
                 self.db_manager.connect()
                 return True
             except Exception as e:
-                err_msg = self.tr(f"Error connecting to db! {self.db_path}")
+                err_msg = self.tr("Error connecting to db! {0}").format(self.db_path)
                 self.log(f"{err_msg}: {e}", log_level=2, push=True, duration=0)
                 self.cleanup_db_connection()
                 return False
@@ -1886,35 +1870,59 @@ class MzSProjectManager:
             self.log(f"Failed to insert comune data: {e}", log_level=2, push=True, duration=0)
             raise
 
+    def _get_db_schema_version(self) -> str | None:
+        """Return the version the database schema is at.
+
+        This is the project version, unless a previous update already migrated the database but did not complete
+        (``versione.txt`` is written at the end of the project update): in that case the version recorded
+        in the ``mzs_tools_version`` table is newer, and the migration scripts must not be run again.
+        """
+        version = self.project_version
+        if version is None:
+            return None
+        if self.db.table_exists("mzs_tools_version"):
+            db_version = self.db.execute_query(
+                "SELECT db_version FROM mzs_tools_version WHERE id = 1", fetch_mode="value"
+            )
+            try:
+                if db_version and is_version_older(version, db_version):
+                    return db_version
+            except InvalidVersion:
+                self.log(f"Invalid database version in mzs_tools_version: {db_version!r}", log_level=1)
+        return version
+
     def update_db(self):
-        """Update database schema to current version."""
-        if self.project_version is None:
+        """Update database schema to current version.
+
+        The whole update (migration scripts, history and version records) is all-or-nothing: if any step fails
+        the database is restored to its state before the update, and the update can be started again.
+        """
+        db_version = self._get_db_schema_version()
+        if self.project_version is None or db_version is None:
             self.log("Project version is not set, cannot update database", log_level=2)
             return
 
-        sql_scripts = []
+        sql_scripts = [
+            script for version, script in DB_MIGRATION_SCRIPTS.items() if is_version_older(db_version, version)
+        ]
+        scripts_dir = DIR_PLUGIN_ROOT / "data" / "sql_scripts"
 
-        for version, script in DB_MIGRATION_SCRIPTS.items():
-            if is_version_older(self.project_version, version):
-                sql_scripts.append(script)
+        with self.db.undo_on_error():
+            for upgrade_script in sql_scripts:
+                self.log(f"Executing: {upgrade_script}", log_level=1)
+                self.db.execute_script_file(scripts_dir / upgrade_script)
 
-        for upgrade_script in sql_scripts:
-            self.log(f"Executing: {upgrade_script}", log_level=1)
-            # self._exec_db_upgrade_script(upgrade_script)
-            script_path = DIR_PLUGIN_ROOT / "data" / "sql_scripts" / upgrade_script
-            self.db.execute_script_file(script_path)
+            for upgrade_script in sql_scripts:
+                # doing this in a separate loop because the mzs_tools_update_history table was created only in v2.0.0
+                self.update_history_table("db", self.project_version, __version__, f"executed script {upgrade_script}")
 
-        for upgrade_script in sql_scripts:
-            # doing this in a separate loop because the mzs_tools_update_history table was created only in v2.0.0
-            self.update_history_table("db", self.project_version, __version__, f"executed script {upgrade_script}")
+            # migration scripts may recreate the template triggers: restore the multi-municipality ones
+            if self.is_multi_comune:
+                self.log(f"Executing: {MULTI_COMUNE_TRIGGERS_SCRIPT}", log_level=1)
+                self.db.execute_script_file(scripts_dir / MULTI_COMUNE_TRIGGERS_SCRIPT)
 
-        # migration scripts may recreate the template triggers: restore the multi-municipality ones
-        if self.is_multi_comune:
-            self.log(f"Executing: {MULTI_COMUNE_TRIGGERS_SCRIPT}", log_level=1)
-            self.db.execute_script_file(DIR_PLUGIN_ROOT / "data" / "sql_scripts" / MULTI_COMUNE_TRIGGERS_SCRIPT)
-
-        # update mzs_tools_version table
-        self.update_db_version_info()
+            # update mzs_tools_version table
+            self.update_db_version_info()
 
         msg = self.tr("Database upgrades completed! Database upgraded to version")
         self.log(f"{msg} {__base_version__}", push=not self.is_detached, duration=0)
@@ -2029,6 +2037,17 @@ class MzSProjectManager:
 
     # backup methods -------------------------------------------------------------------------------------------------
 
+    @staticmethod
+    def _unique_backup_path(out_dir: Path, stem: str, suffix: str = "") -> Path:
+        """Return ``out_dir/stem+suffix``, adding a numeric suffix to the stem if the path already exists
+        (backups taken in quick succession, or the one being restored, must never be overwritten)."""
+        path = out_dir / f"{stem}{suffix}"
+        n = 1
+        while path.exists():
+            path = out_dir / f"{stem}_{n}{suffix}"
+            n += 1
+        return path
+
     def backup_database(self, out_dir=None):
         if self.project_path is None:
             self.log("Project path is not set, cannot backup database", log_level=2)
@@ -2041,13 +2060,11 @@ class MzSProjectManager:
         if not out_dir:
             out_dir = self.project_path / "db"
 
-        stem = f"indagini_backup_v{self.project_version}_{datetime.now().strftime('%Y_%m_%d_%H_%M_%S')}"
-        db_backup_path = out_dir / f"{stem}.sqlite"
-        # never overwrite an existing backup (e.g. the one being restored, created in the same second)
-        n = 1
-        while db_backup_path.exists():
-            db_backup_path = out_dir / f"{stem}_{n}.sqlite"
-            n += 1
+        db_backup_path = self._unique_backup_path(
+            out_dir,
+            f"indagini_backup_v{self.project_version}_{datetime.now().strftime('%Y_%m_%d_%H_%M_%S')}",
+            ".sqlite",
+        )
 
         self.log(f"Backing up database in {db_backup_path}...")
         shutil.copy(self.db_path, db_backup_path)
@@ -2063,10 +2080,10 @@ class MzSProjectManager:
             out_dir = self.project_path.parent
 
         project_folder_name = self.project_path.name
-        backup_dir_name = (
-            f"{project_folder_name}_backup_v{self.project_version}_{datetime.now().strftime('%Y_%m_%d_%H_%M')}"
+        backup_path = self._unique_backup_path(
+            out_dir,
+            f"{project_folder_name}_backup_v{self.project_version}_{datetime.now().strftime('%Y_%m_%d_%H_%M')}",
         )
-        backup_path = out_dir / backup_dir_name
 
         self.log(f"Backing up project in {backup_path}...")
         shutil.copytree(self.project_path, backup_path)
@@ -2078,8 +2095,11 @@ class MzSProjectManager:
             self.log("Project path is not set, cannot backup QGIS project", log_level=2)
             return None
 
-        project_file_name = f"{self.current_project.baseName()}_backup_v{self.project_version}_{datetime.now().strftime('%Y_%m_%d-%H_%M')}.qgz"
-        project_backup_path = self.project_path / project_file_name
+        project_backup_path = self._unique_backup_path(
+            self.project_path,
+            f"{self.current_project.baseName()}_backup_v{self.project_version}_{datetime.now().strftime('%Y_%m_%d-%H_%M')}",
+            ".qgz",
+        )
 
         self.log(f"Backing up QGIS project to {project_backup_path}...")
         shutil.copy(self.current_project.absoluteFilePath(), project_backup_path)
@@ -2087,12 +2107,6 @@ class MzSProjectManager:
         return project_backup_path
 
     # static methods -------------------------------------------------------------------------------------------------
-
-    @staticmethod
-    def extract_project_template(dir_out):
-        project_template_path = DIR_PLUGIN_ROOT / "data" / "progetto_MS.zip"
-        with zipfile.ZipFile(str(project_template_path), "r") as zip_ref:
-            zip_ref.extractall(dir_out)
 
     @staticmethod
     def extract_database_template(dir_out):

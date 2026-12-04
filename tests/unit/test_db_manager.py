@@ -25,7 +25,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from mzs_tools.core.db_manager import DatabaseError, DatabaseManager
+from mzs_tools.core.db_manager import DatabaseError, DatabaseManager, split_sql_statements
 
 
 @pytest.fixture
@@ -296,7 +296,7 @@ class TestDatabaseManagerScripts:
         assert db_manager.table_exists("test2")
 
     def test_execute_script_with_error(self, db_manager):
-        """Test execute_script with error rolls back."""
+        """Test execute_script with error raises DatabaseError."""
         script = """
             CREATE TABLE test (id INTEGER PRIMARY KEY);
             INSERT INTO test VALUES (1);
@@ -304,6 +304,26 @@ class TestDatabaseManagerScripts:
         """
         with pytest.raises(DatabaseError, match="Script execution failed"):
             db_manager.execute_script(script)
+
+    def test_execute_script_skips_existing_columns(self, db_manager):
+        """ALTER TABLE ADD COLUMN of an existing column is skipped (it has no IF NOT EXISTS), others are executed."""
+        db_manager.execute_script("CREATE TABLE test (id INTEGER);")
+        script = """
+            ALTER TABLE test ADD COLUMN extra TEXT;;
+            ALTER TABLE test ADD COLUMN "EXTRA" TEXT;;
+            -- no COLUMN keyword
+            ALTER TABLE test ADD other INTEGER;;
+            ALTER TABLE test ADD other INTEGER;;
+        """
+        db_manager.execute_script(script)
+        db_manager.execute_script(script)
+
+        columns = [row[1] for row in db_manager.execute_query("PRAGMA table_info(test)")]
+        assert columns == ["id", "extra", "other"]
+
+    def test_execute_script_failure_in_missing_table_alter_is_reported(self, db_manager):
+        with pytest.raises(DatabaseError):
+            db_manager.execute_script("ALTER TABLE missing ADD COLUMN extra TEXT;")
 
     def test_execute_script_file(self, db_manager, tmp_path):
         """Test execute_script_file reads and executes SQL file."""
@@ -317,6 +337,88 @@ class TestDatabaseManagerScripts:
         """Test execute_script_file with nonexistent file raises error."""
         with pytest.raises(DatabaseError, match="Script file execution failed"):
             db_manager.execute_script_file(tmp_path / "nonexistent.sql")
+
+
+class TestSplitSqlStatements:
+    """Tests for the SQL script splitter."""
+
+    def test_split_handles_triggers_strings_comments_and_double_semicolons(self):
+        script = """
+            -- leading comment; with a semicolon
+            CREATE TABLE t (a TEXT);;
+            INSERT INTO t VALUES ('a;b');
+            /* block; comment */
+            CREATE TRIGGER trg AFTER INSERT ON t
+            BEGIN
+                UPDATE t SET a = 'x';
+                DELETE FROM t WHERE a = 'y';
+            END;;
+            SELECT 1
+            -- trailing comment
+        """
+        statements = split_sql_statements(script)
+
+        assert len(statements) == 4
+        assert statements[1].endswith("INSERT INTO t VALUES ('a;b');")
+        # the trigger body is kept in one statement
+        assert "UPDATE t SET a = 'x';" in statements[2]
+        assert "DELETE FROM t" in statements[2]
+        assert statements[2].endswith("END;")
+        assert statements[3].startswith("SELECT 1")
+
+    def test_split_drops_empty_statements(self):
+        assert split_sql_statements(";;\n  ;\n-- only a comment\n") == []
+
+
+class TestDatabaseManagerUndoOnError:
+    """Tests for undo_on_error."""
+
+    def test_changes_are_kept_on_success(self, db_with_test_table):
+        with db_with_test_table.undo_on_error():
+            db_with_test_table.execute_script("INSERT INTO test_table (name) VALUES ('kept'); CREATE TABLE extra (x);")
+
+        assert db_with_test_table.get_row_count("test_table") == 1
+        assert db_with_test_table.table_exists("extra")
+
+    def test_ddl_and_data_changes_are_undone_on_error(self, db_with_test_table):
+        db_with_test_table.execute_update("INSERT INTO test_table (name) VALUES ('before')")
+
+        with pytest.raises(DatabaseError), db_with_test_table.undo_on_error():
+            # executed in autocommit mode: already committed when the last statement fails
+            db_with_test_table.execute_script(
+                """
+                CREATE TABLE half_done (x);
+                INSERT INTO half_done VALUES (1);
+                UPDATE test_table SET name = 'after';
+                DROP TABLE test_table;
+                INSERT INTO missing_table VALUES (1);
+                """
+            )
+
+        assert not db_with_test_table.table_exists("half_done")
+        assert db_with_test_table.execute_query("SELECT name FROM test_table") == [("before",)]
+        assert not db_with_test_table.connection.in_transaction
+        # the connection is still usable
+        db_with_test_table.execute_update("INSERT INTO test_table (name) VALUES ('later')")
+        assert db_with_test_table.get_row_count("test_table") == 2
+
+    def test_undo_also_covers_exceptions_raised_by_the_caller(self, db_with_test_table):
+        with pytest.raises(ValueError, match="boom"), db_with_test_table.undo_on_error():
+            db_with_test_table.execute_update("INSERT INTO test_table (name) VALUES ('x')")
+            raise ValueError("boom")
+
+        assert db_with_test_table.get_row_count("test_table") == 0
+
+    def test_undo_restores_the_content_seen_by_other_connections(self, db_with_test_table, temp_db_path):
+        other = sqlite3.connect(temp_db_path)
+        try:
+            with pytest.raises(ValueError), db_with_test_table.undo_on_error():
+                db_with_test_table.execute_update("INSERT INTO test_table (name) VALUES ('x')")
+                raise ValueError
+
+            assert other.execute("SELECT COUNT(*) FROM test_table").fetchone() == (0,)
+        finally:
+            other.close()
 
 
 class TestDatabaseManagerTransactions:

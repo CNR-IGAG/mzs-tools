@@ -177,45 +177,6 @@ def save_map_image(image_path, zoom_to_layer, canvas, width=1280, height=1024):
         MzSToolsLogger.log(f"Failed to save map image to {image_path}", log_level=1)
 
 
-def save_map_image_from_canvas(image_path, zoom_to_layer, canvas, width=1280, height=1024):
-    """Creates and saves a PNG image using the map canvas directly.
-    This is an alternative approach that preserves the current canvas styling.
-
-    :param image_path: destination file path for the image
-    :type image_path: str
-    :param zoom_to_layer: vector layer for the map extent
-    :type zoom_to_layer: QgsVectorLayer
-    :param canvas: map canvas
-    :type canvas: QgsMapCanvas
-    :param width: image width in pixels (default: 1280)
-    :type width: int
-    :param height: image height in pixels (default: 1024)
-    :type height: int
-    """
-    # Store current canvas state
-    original_extent = canvas.extent()
-    original_size = canvas.size()
-
-    try:
-        # Set the canvas to the desired extent and size
-        extent = zoom_to_layer.extent()
-        canvas.setExtent(extent)
-        canvas.resize(width, height)
-        canvas.refresh()
-
-        # Capture the canvas as an image
-        pixmap = canvas.grab()
-        pixmap.save(image_path, "PNG")
-
-        MzSToolsLogger.log(f"Map image saved to {image_path} ({width}x{height} pixels)")
-
-    finally:
-        # Restore original canvas state
-        canvas.setExtent(original_extent)
-        canvas.resize(original_size)
-        canvas.refresh()
-
-
 def save_map_image_direct(image_path, layers, extent, crs, width=1280, height=1024):
     """Creates and saves a PNG image directly from specified layers and extent.
     This approach doesn't rely on the canvas and is more reliable for programmatic use.

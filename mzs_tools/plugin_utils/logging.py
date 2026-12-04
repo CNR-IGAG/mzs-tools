@@ -26,6 +26,7 @@ from typing import cast
 
 from qgis.core import Qgis, QgsMessageLog, QgsMessageOutput
 from qgis.gui import QgisInterface, QgsMessageBar
+from qgis.PyQt.QtCore import QCoreApplication, QThread
 from qgis.PyQt.QtWidgets import QPushButton, QWidget
 from qgis.utils import iface as _iface
 
@@ -44,6 +45,12 @@ QGIS_LEVELS = {
     logging.ERROR: 2,
     logging.CRITICAL: 2,
 }
+
+
+def _is_main_thread() -> bool:
+    """Check if the current thread is the thread of the QCoreApplication (the GUI thread)."""
+    app = QCoreApplication.instance()
+    return app is None or QThread.currentThread() == app.thread()
 
 
 class MzSToolsLogger(logging.Handler):
@@ -147,6 +154,11 @@ class MzSToolsLogger(logging.Handler):
 
         # send it to QGIS messages panel
         QgsMessageLog.logMessage(message=message, tag=application, notifyUser=push, level=log_level)
+
+        # GUI objects must only be touched from the main thread: log calls from worker threads
+        # (e.g. QgsTask.run()) are limited to the message log
+        if not _is_main_thread():
+            return
 
         # if level is 2 (critical), open the message log
         if iface is not None and log_level == 2:

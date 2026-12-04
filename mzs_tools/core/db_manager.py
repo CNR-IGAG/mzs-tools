@@ -24,6 +24,8 @@ connection management, and common database operations.
 """
 
 import re
+import sqlite3
+import tempfile
 import traceback
 from contextlib import contextmanager
 from pathlib import Path
@@ -36,6 +38,33 @@ class DatabaseError(Exception):
     """Custom exception for database operations."""
 
     pass
+
+
+_SQL_COMMENTS_RE = re.compile(r"--[^\n]*|/\*.*?\*/", re.DOTALL)
+_ADD_COLUMN_RE = re.compile(r"^(?:\s|--[^\n]*\n)*ALTER\s+TABLE\s+(\S+)\s+ADD\s+(?:COLUMN\s+)?(\S+)", re.IGNORECASE)
+
+
+def split_sql_statements(script: str) -> list[str]:
+    """Split a SQL script into single statements.
+
+    Statements end at a semicolon outside of string literals, comments and ``CREATE TRIGGER`` bodies
+    (``sqlite3.complete_statement`` rules). Empty statements (``;;``) and comment-only chunks are dropped.
+    """
+    statements = []
+
+    def add(statement: str):
+        if _SQL_COMMENTS_RE.sub("", statement).strip(" \t\r\n;"):
+            statements.append(statement.strip())
+
+    start = 0
+    end = script.find(";")
+    while end != -1:
+        if sqlite3.complete_statement(script[start : end + 1]):
+            add(script[start : end + 1])
+            start = end + 1
+        end = script.find(";", end + 1)
+    add(script[start:])
+    return statements
 
 
 class DatabaseManager:
@@ -106,6 +135,8 @@ class DatabaseManager:
         except Exception as e:
             self.log(f"Error connecting to database: {e}", log_level=2, push=True, duration=0)
             self.log(traceback.format_exc(), log_level=2)
+            if self.connection:
+                self.connection.close()
             self.connection = None
             raise DatabaseError(f"Failed to connect to database: {e}") from e
 
@@ -178,6 +209,47 @@ class DatabaseManager:
             raise
         finally:
             cursor.close()
+
+    @contextmanager
+    def undo_on_error(self):
+        """Context manager making a block of changes all-or-nothing.
+
+        A snapshot of the database is taken before the block. If the block raises, the database content is
+        restored from the snapshot and the exception is re-raised.
+
+        This is meant for changes that cannot be wrapped in a single SQL transaction, like the migration scripts:
+        SpatiaLite administration functions (e.g. ``UpgradeGeometryTriggers``) manage their own transactions, and
+        fail and roll back everything when called inside one. The snapshot is restored with the SQLite online
+        backup API, so the other open connections to the database file (e.g. the QGIS layers) stay valid.
+
+        Example:
+            with db_manager.undo_on_error():
+                db_manager.execute_script_file(script_path)
+                db_manager.execute_update("INSERT INTO table VALUES (?)", (value,))
+        """
+        if not self.connection:
+            raise DatabaseError("No active database connection. Call connect() first.")
+
+        self.connection.commit()
+        # snapshot next to the database: the system temp folder may be a small tmpfs
+        with tempfile.TemporaryDirectory(prefix=".mzs_tools_undo_", dir=self.db_path.parent) as tmp_dir:
+            snapshot = sqlite3.connect(Path(tmp_dir) / self.db_path.name)
+            try:
+                self.connection.backup(snapshot)
+                try:
+                    yield
+                except BaseException:
+                    self.connection.rollback()
+                    try:
+                        snapshot.backup(self.connection)
+                    except Exception as restore_error:
+                        self.log(f"Cannot restore the database to its previous state: {restore_error}", log_level=2)
+                    else:
+                        self.log("Changes failed: the database has been restored to its previous state", log_level=1)
+                    # the original error, not the restore one
+                    raise
+            finally:
+                snapshot.close()
 
     @overload
     def execute_query(
@@ -296,6 +368,14 @@ class DatabaseManager:
     def execute_script(self, script: str) -> None:
         """Execute a SQL script containing multiple statements.
 
+        Any pending transaction is committed and the statements are executed one by one in autocommit mode
+        (as ``sqlite3.executescript`` does): the script is NOT atomic, because SpatiaLite administration functions
+        manage their own transactions and cannot be called inside one. Use ``undo_on_error()`` to make the changes
+        all-or-nothing.
+
+        ``ALTER TABLE ... ADD [COLUMN]`` statements are skipped when the column already exists
+        (SQLite has no ``IF NOT EXISTS`` for them), so that migration scripts can be run again.
+
         Args:
             script: SQL script string with multiple statements
 
@@ -312,17 +392,35 @@ class DatabaseManager:
         if not self.connection:
             raise DatabaseError("No active database connection")
 
-        cursor = self.connection.cursor()
+        statement = ""
+        isolation_level = self.connection.isolation_level
         try:
-            cursor.executescript(script)
             self.connection.commit()
+            self.connection.isolation_level = None  # autocommit: no implicit BEGIN before the DML statements
+            with self.cursor() as cursor:
+                for statement in split_sql_statements(script):
+                    if self._is_existing_column_addition(cursor, statement):
+                        continue
+                    cursor.execute(statement)
+                    cursor.fetchall()  # make sure SELECT statements (e.g. SpatiaLite functions) run to completion
         except Exception as e:
-            self.connection.rollback()
             self.log("Script execution failed", log_level=2)
             self.log(f"Error: {e}", log_level=2)
+            if statement:
+                self.log(f"Failed statement: {statement}", log_level=2)
             raise DatabaseError(f"Script execution failed: {e}") from e
         finally:
-            cursor.close()
+            self.connection.isolation_level = isolation_level
+
+    @staticmethod
+    def _is_existing_column_addition(cursor, statement: str) -> bool:
+        """Check if the statement is an ``ALTER TABLE ... ADD COLUMN`` of an already existing column."""
+        match = _ADD_COLUMN_RE.match(statement)
+        if not match:
+            return False
+        table, column = (name.strip("\"'`[]") for name in match.groups())
+        cursor.execute(f'PRAGMA table_info("{table}")')
+        return any(row[1].lower() == column.lower() for row in cursor.fetchall())
 
     def execute_script_file(self, script_path: Path) -> None:
         """Execute a SQL script from a file.

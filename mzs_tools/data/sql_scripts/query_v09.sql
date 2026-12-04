@@ -1,4 +1,4 @@
-CREATE TABLE metadati (    
+CREATE TABLE IF NOT EXISTS metadati (    
 	"id_metadato"    TEXT PRIMARY KEY,
     "liv_gerarchico"    TEXT,
     "resp_metadato_nome"    TEXT,
@@ -46,7 +46,7 @@ ADD fr DOUBLE;;
 ALTER TABLE hvsr 
 ADD ar DOUBLE;;
 
-CREATE VIEW "vw_hvsr_fr" AS SELECT h.ROWID AS rowid, h.pkuid,
+CREATE VIEW IF NOT EXISTS "vw_hvsr_fr" AS SELECT h.ROWID AS rowid, h.pkuid,
 h.id_indpu, h.qualita,
 h.tipo, h.f0, h.a0,
 h.f1, h.a1, h.f2,
@@ -58,16 +58,19 @@ JOIN hvsr AS h ON h.id_indpu = i.id_indpu
 JOIN sito_puntuale AS s ON i.id_spu = s.id_spu 
 where i.tipo_ind = 'HVSR';;
 
-INSERT INTO geometry_columns
+INSERT OR REPLACE INTO geometry_columns
 	(f_table_name,f_geometry_column,geometry_type,coord_dimension,srid,spatial_index_enabled)
 	VALUES ('vw_hvsr_fr','geom', 1, 2, 32633, 0);;
 
-INSERT INTO views_geometry_columns
+INSERT OR REPLACE INTO views_geometry_columns
     (view_name, view_geometry, view_rowid, f_table_name, f_geometry_column, read_only)
 	VALUES ('vw_hvsr_fr', 'geom', 'rowid', 'sito_puntuale', 'geom', 1);;
 
+DROP TABLE IF EXISTS parametri_puntuali_temp;;
 CREATE TABLE parametri_puntuali_temp AS SELECT * FROM parametri_puntuali;;
+DROP TABLE IF EXISTS indagini_puntuali_temp;;
 CREATE TABLE indagini_puntuali_temp AS SELECT * FROM indagini_puntuali;;
+DROP TABLE IF EXISTS parametri_lineari_temp;;
 CREATE TABLE parametri_lineari_temp AS SELECT * FROM parametri_lineari;;
 
 DROP TABLE parametri_puntuali;;
@@ -97,11 +100,15 @@ CREATE TABLE parametri_puntuali (
     CONSTRAINT fk_par_pu FOREIGN KEY ("id_indpu") REFERENCES indagini_puntuali("id_indpu")
 );;
 
+DROP TRIGGER IF EXISTS del_data_p_point;;
+
 CREATE TRIGGER del_data_p_point after delete ON parametri_puntuali  
 WHEN ((select count() from parametri_puntuali where "id_parpu" = OLD."id_parpu") = 0)
 BEGIN 
 DELETE FROM curve WHERE "id_parpu" = OLD."id_parpu" ;
 END;;
+
+DROP TRIGGER IF EXISTS ins_data_p_point;;
 
 CREATE TRIGGER ins_data_p_point 
 AFTER INSERT ON parametri_puntuali 
@@ -112,6 +119,8 @@ SET "id_parpu" = "id_indpu" || "tipo_parpu" || "pkuid";
 UPDATE parametri_puntuali 
 SET "spessore" = "prof_bot" - "prof_top"; 
 END;;
+
+DROP TRIGGER IF EXISTS upd_data_p_point;;
 
 CREATE TRIGGER upd_data_p_point 
 AFTER UPDATE ON parametri_puntuali 
@@ -148,11 +157,15 @@ CREATE TABLE indagini_puntuali (
     CONSTRAINT fk_ind_pu FOREIGN KEY ("id_spu") REFERENCES sito_puntuale("id_spu")
 );;
 
+DROP TRIGGER IF EXISTS del_data_i_point;;
+
 CREATE TRIGGER del_data_i_point after delete ON indagini_puntuali  
 WHEN ((select count() from indagini_puntuali where "id_indpu" = OLD."id_indpu") = 0)
 BEGIN 
 DELETE FROM parametri_puntuali WHERE "id_indpu" = OLD."id_indpu" ;
 END;;
+
+DROP TRIGGER IF EXISTS ins_data_i_point;;
 
 CREATE TRIGGER ins_data_i_point 
 AFTER INSERT ON indagini_puntuali 
@@ -163,6 +176,8 @@ SET "id_indpu" = "id_spu" || "tipo_ind" || "pkuid";
 UPDATE indagini_puntuali 
 SET "spessore" = "prof_bot" - "prof_top"; 
 END;;
+
+DROP TRIGGER IF EXISTS upd_data_i_point;;
 
 CREATE TRIGGER upd_data_i_point 
 AFTER UPDATE ON indagini_puntuali 
@@ -197,6 +212,8 @@ CREATE TABLE parametri_lineari (
     CONSTRAINT fk_par_ln FOREIGN KEY ("id_indln") REFERENCES indagini_lineari("id_indln")
 );;
 
+DROP TRIGGER IF EXISTS ins_data_p_line;;
+
 CREATE TRIGGER ins_data_p_line 
 AFTER INSERT ON parametri_lineari 
 FOR EACH ROW 
@@ -206,6 +223,8 @@ SET "id_parln" = "id_indln" || "tipo_parln" || "pkuid";
 UPDATE parametri_lineari 
 SET "spessore" = "prof_bot" - "prof_top";
 END;;
+
+DROP TRIGGER IF EXISTS upd_data_p_line;;
 
 CREATE TRIGGER upd_data_p_line 
 AFTER UPDATE ON parametri_lineari 

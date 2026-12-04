@@ -1,23 +1,23 @@
 -- SELECT load_extension('mod_spatialite');
 
 -- DPT ind - param
-INSERT INTO tbl_tipo_ind_p VALUES(58,'GS','DPT','Penetrometrica dinamica con maglio cinese');;
-INSERT INTO tbl_tipo_par_p VALUES(57, 'DPT','Numero di colpi prova pen. din. cinese','n.');;
-INSERT INTO tbl_ind_param_p VALUES(147,'DPT',58,'DPT',57);;
+INSERT OR IGNORE INTO tbl_tipo_ind_p VALUES(58,'GS','DPT','Penetrometrica dinamica con maglio cinese');;
+INSERT OR IGNORE INTO tbl_tipo_par_p VALUES(57, 'DPT','Numero di colpi prova pen. din. cinese','n.');;
+INSERT OR IGNORE INTO tbl_ind_param_p VALUES(147,'DPT',58,'DPT',57);;
 
 -- new instab codes
-INSERT INTO tbl_cod_instab (cod, descrizione) VALUES(3054,'Zona di attenzione per lateral spreading');;
-INSERT INTO tbl_cod_instab (cod, descrizione) VALUES(3055,'(Liv.3) Zona di suscettibilita'' per lateral spreading');;
-INSERT INTO tbl_cod_instab (cod, descrizione) VALUES(3056,'(Liv.3) Zona di rispetto per lateral spreading');;
-INSERT INTO tbl_cod_instab (cod, descrizione) VALUES(3069,'Zona di Fratturazione Attiva (ZFA)');;
-INSERT INTO tbl_cod_instab (cod, descrizione) VALUES(3081,'(Liv.3) Zona di suscettibilita'' per cavita'' sotterranee - sinkhole');;
-INSERT INTO tbl_cod_instab (cod, descrizione) VALUES(3082,'(Liv.3) Zona di rispetto per cavita'' sotterranee - sinkhole');;
-INSERT INTO tbl_cod_instab (cod, descrizione) VALUES(3090,'Zona di attenzione per densificazione indotta dall''azione sismica');;
-INSERT INTO tbl_cod_instab (cod, descrizione) VALUES(3091,'(Liv.3) Zona di suscettibilita'' per densificazione indotta dall''azione sismica');;
-INSERT INTO tbl_cod_instab (cod, descrizione) VALUES(3092,'(Liv.3) Zona di rispetto per densificazione indotta dall''azione sismica');;
+INSERT INTO tbl_cod_instab (cod, descrizione) SELECT 3054, 'Zona di attenzione per lateral spreading' WHERE NOT EXISTS (SELECT 1 FROM tbl_cod_instab WHERE cod = 3054);;
+INSERT INTO tbl_cod_instab (cod, descrizione) SELECT 3055, '(Liv.3) Zona di suscettibilita'' per lateral spreading' WHERE NOT EXISTS (SELECT 1 FROM tbl_cod_instab WHERE cod = 3055);;
+INSERT INTO tbl_cod_instab (cod, descrizione) SELECT 3056, '(Liv.3) Zona di rispetto per lateral spreading' WHERE NOT EXISTS (SELECT 1 FROM tbl_cod_instab WHERE cod = 3056);;
+INSERT INTO tbl_cod_instab (cod, descrizione) SELECT 3069, 'Zona di Fratturazione Attiva (ZFA)' WHERE NOT EXISTS (SELECT 1 FROM tbl_cod_instab WHERE cod = 3069);;
+INSERT INTO tbl_cod_instab (cod, descrizione) SELECT 3081, '(Liv.3) Zona di suscettibilita'' per cavita'' sotterranee - sinkhole' WHERE NOT EXISTS (SELECT 1 FROM tbl_cod_instab WHERE cod = 3081);;
+INSERT INTO tbl_cod_instab (cod, descrizione) SELECT 3082, '(Liv.3) Zona di rispetto per cavita'' sotterranee - sinkhole' WHERE NOT EXISTS (SELECT 1 FROM tbl_cod_instab WHERE cod = 3082);;
+INSERT INTO tbl_cod_instab (cod, descrizione) SELECT 3090, 'Zona di attenzione per densificazione indotta dall''azione sismica' WHERE NOT EXISTS (SELECT 1 FROM tbl_cod_instab WHERE cod = 3090);;
+INSERT INTO tbl_cod_instab (cod, descrizione) SELECT 3091, '(Liv.3) Zona di suscettibilita'' per densificazione indotta dall''azione sismica' WHERE NOT EXISTS (SELECT 1 FROM tbl_cod_instab WHERE cod = 3091);;
+INSERT INTO tbl_cod_instab (cod, descrizione) SELECT 3092, '(Liv.3) Zona di rispetto per densificazione indotta dall''azione sismica' WHERE NOT EXISTS (SELECT 1 FROM tbl_cod_instab WHERE cod = 3092);;
 
 -- unified instab, stab, isosub level 2-3 tables
-CREATE TABLE "instab_l23"(
+CREATE TABLE IF NOT EXISTS "instab_l23"(
 	"pkuid" integer primary key autoincrement,
 	"ID_i" integer,
 	"Tipo_i" integer,
@@ -58,11 +58,16 @@ CREATE TABLE "instab_l23"(
 
 SELECT AddGeometryColumn('instab_l23', 'geom', 32633, 'MULTIPOLYGON', 'XY');;
 
-INSERT INTO instab_l23 (ID_i, Tipo_i, FRT, FRR, IL, DISL, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, AMB, geom) 
-SELECT ID_i, Tipo_i, FRT, FRR, IL, DISL, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, AMB, geom FROM instab_l2;;
+-- copy the data only into the newly created (empty) table
+INSERT INTO instab_l23 (ID_i, Tipo_i, FRT, FRR, IL, DISL, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, AMB, geom)
+SELECT ID_i, Tipo_i, FRT, FRR, IL, DISL, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, AMB, geom FROM (
+SELECT ID_i, Tipo_i, FRT, FRR, IL, DISL, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, AMB, geom FROM instab_l2
+UNION ALL
+SELECT ID_i, Tipo_i, FRT, FRR, IL, DISL, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, AMB, geom FROM instab_l3
+)
+WHERE NOT EXISTS (SELECT 1 FROM instab_l23);;
 
-INSERT INTO instab_l23 (ID_i, Tipo_i, FRT, FRR, IL, DISL, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, AMB, geom) 
-SELECT ID_i, Tipo_i, FRT, FRR, IL, DISL, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, AMB, geom FROM instab_l3;;
+DROP TRIGGER IF EXISTS ins_data_instab_l23;;
 
 CREATE TRIGGER ins_data_instab_l23
 AFTER INSERT ON instab_l23 
@@ -72,6 +77,8 @@ UPDATE instab_l23
 SET ID_i = pkuid + 50000;
 END;;
 
+DROP TRIGGER IF EXISTS upd_data_instab_l23;;
+
 CREATE TRIGGER upd_data_instab_l23 
 AFTER UPDATE ON instab_l23 
 FOR EACH ROW 
@@ -80,7 +87,7 @@ UPDATE instab_l23
 SET ID_i = pkuid + 50000; 
 END;;
 
-CREATE TABLE "stab_l23" (
+CREATE TABLE IF NOT EXISTS "stab_l23" (
 	"pkuid" integer primary key autoincrement,
 	"ID_z" integer,
 	"Tipo_z" integer,
@@ -110,11 +117,16 @@ CREATE TABLE "stab_l23" (
 
 SELECT AddGeometryColumn('stab_l23', 'geom', 32633, 'MULTIPOLYGON', 'XY');;
 
-INSERT INTO stab_l23 (ID_z, Tipo_z, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, geom) 
-SELECT ID_z, Tipo_z, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, geom FROM stab_l2;;
+-- copy the data only into the newly created (empty) table
+INSERT INTO stab_l23 (ID_z, Tipo_z, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, geom)
+SELECT ID_z, Tipo_z, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, geom FROM (
+SELECT ID_z, Tipo_z, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, geom FROM stab_l2
+UNION ALL
+SELECT ID_z, Tipo_z, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, geom FROM stab_l3
+)
+WHERE NOT EXISTS (SELECT 1 FROM stab_l23);;
 
-INSERT INTO stab_l23 (ID_z, Tipo_z, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, geom) 
-SELECT ID_z, Tipo_z, FA, FV, Ft, FH0105, FH0510, FH0515, FPGA, FA0105, FA0408, FA0711, SPETTRI, LIVELLO, CAT, geom FROM stab_l3;;
+DROP TRIGGER IF EXISTS ins_data_stab_l23;;
 
 CREATE TRIGGER ins_data_stab_l23
 AFTER INSERT ON stab_l23 
@@ -124,6 +136,8 @@ UPDATE stab_l23
 SET ID_z = pkuid + 50000;
 END;;
 
+DROP TRIGGER IF EXISTS upd_data_stab_l23;;
+
 CREATE TRIGGER upd_data_stab_l23 
 AFTER UPDATE ON stab_l23 
 FOR EACH ROW 
@@ -132,7 +146,7 @@ UPDATE stab_l23
 SET ID_z = pkuid + 50000; 
 END;;
 
-CREATE TABLE "isosub_l23"(
+CREATE TABLE IF NOT EXISTS "isosub_l23"(
 	"pkuid" integer primary key autoincrement,
 	"ID_isosub" integer,
 	"Quota" DOUBLE
@@ -140,8 +154,16 @@ CREATE TABLE "isosub_l23"(
 
 SELECT AddGeometryColumn('isosub_l23', 'geom', 32633, 'MULTILINESTRING', 'XY');;
 
-INSERT INTO isosub_l23 (ID_isosub, Quota, geom) SELECT ID_isosub, Quota, geom FROM isosub_l2;;
-INSERT INTO isosub_l23 (ID_isosub, Quota, geom) SELECT ID_isosub, Quota, geom FROM isosub_l3;;
+-- copy the data only into the newly created (empty) table
+INSERT INTO isosub_l23 (ID_isosub, Quota, geom)
+SELECT ID_isosub, Quota, geom FROM (
+SELECT ID_isosub, Quota, geom FROM isosub_l2
+UNION ALL
+SELECT ID_isosub, Quota, geom FROM isosub_l3
+)
+WHERE NOT EXISTS (SELECT 1 FROM isosub_l23);;
+
+DROP TRIGGER IF EXISTS ins_data_isosub_l23;;
 
 CREATE TRIGGER ins_data_isosub_l23 
 AFTER INSERT ON isosub_l23 
@@ -150,6 +172,8 @@ BEGIN
 UPDATE isosub_l23 
 SET ID_isosub = pkuid + 50000; 
 END;;
+
+DROP TRIGGER IF EXISTS upd_data_isosub_l23;;
 
 CREATE TRIGGER upd_data_isosub_l23 
 AFTER UPDATE ON isosub_l23 
@@ -164,9 +188,9 @@ ALTER TABLE instab_l1 ADD COLUMN FS DOUBLE;;
 ALTER TABLE instab_l1 ADD COLUMN S DOUBLE;;
 
 -- new tipo_el codes
-INSERT INTO tbl_tipo_el VALUES(41,'5401','Faglia attiva e capace per creep asismico - Cinematismo non definito - certa');;
-INSERT INTO tbl_tipo_el VALUES(42,'5411','Faglia attiva e capace per creep asismico - Diretta - certa');;
-INSERT INTO tbl_tipo_el VALUES(43,'5431','Faglia attiva e capace per creep asismico - Trascorrente/obliqua - certa');;
+INSERT OR IGNORE INTO tbl_tipo_el VALUES(41,'5401','Faglia attiva e capace per creep asismico - Cinematismo non definito - certa');;
+INSERT OR IGNORE INTO tbl_tipo_el VALUES(42,'5411','Faglia attiva e capace per creep asismico - Diretta - certa');;
+INSERT OR IGNORE INTO tbl_tipo_el VALUES(43,'5431','Faglia attiva e capace per creep asismico - Trascorrente/obliqua - certa');;
 
 -- fix some tbl_tipo_par_p unita_mis and descrizione
 UPDATE tbl_tipo_par_p SET unita_mis = "n." WHERE cod IN ("PT","PTS","SPT","PTM","PTL");;

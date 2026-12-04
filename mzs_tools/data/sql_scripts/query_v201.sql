@@ -1,4 +1,6 @@
 -- view for HVSR data in MOPS map
+DROP VIEW IF EXISTS "vw_hvsr_punti_misura";
+
 CREATE VIEW "vw_hvsr_punti_misura" AS
 SELECT s.pkuid AS rowid,
     p.id_parpu,
@@ -10,7 +12,7 @@ FROM parametri_puntuali p
     LEFT JOIN sito_puntuale s ON i.id_spu = s.id_spu
 WHERE i.tipo_ind = 'HVSR';
 
-INSERT INTO views_geometry_columns (
+INSERT OR REPLACE INTO views_geometry_columns (
         view_name,
         view_geometry,
         view_rowid,

@@ -59,11 +59,11 @@ JOIN hvsr AS h ON h.id_indpu = i.id_indpu
 JOIN sito_puntuale AS s ON i.id_spu = s.id_spu
 WHERE i.tipo_ind = 'HVSR';
 
-INSERT INTO views_geometry_columns (view_name, view_geometry, view_rowid, f_table_name, f_geometry_column, read_only)
+INSERT OR REPLACE INTO views_geometry_columns (view_name, view_geometry, view_rowid, f_table_name, f_geometry_column, read_only)
 VALUES ('vw_sito_ind', 'geom', 'rowid', 'sito_puntuale', 'geom', 1);
 
-INSERT INTO views_geometry_columns (view_name, view_geometry, view_rowid, f_table_name, f_geometry_column, read_only)
+INSERT OR REPLACE INTO views_geometry_columns (view_name, view_geometry, view_rowid, f_table_name, f_geometry_column, read_only)
 VALUES ('vw_id_ind_sln', 'geom', 'rowid', 'sito_lineare', 'geom', 1);
 
-INSERT INTO views_geometry_columns (view_name, view_geometry, view_rowid, f_table_name, f_geometry_column, read_only)
+INSERT OR REPLACE INTO views_geometry_columns (view_name, view_geometry, view_rowid, f_table_name, f_geometry_column, read_only)
 VALUES ('vw_hvsr', 'geom', 'rowid', 'sito_puntuale', 'geom', 1);

@@ -25,9 +25,11 @@ from unittest.mock import Mock
 import pytest
 from pytest_qgis import MockMessageBar
 from qgis.core import QgsProject, QgsVectorLayer
+from qgis.PyQt.QtWidgets import QMessageBox
 
 from mzs_tools.__about__ import __base_version__, __version__
 from mzs_tools.core.constants import DB_MIGRATION_SCRIPTS
+from mzs_tools.core.db_manager import DatabaseError, DatabaseManager
 
 
 def setup_test_environment(plugin_instance: Any, qgis_iface: Any, project_path: Path, monkeypatch: Any) -> tuple:
@@ -312,6 +314,58 @@ def test_update_project_from_2_0_5(plugin, qgis_iface, prj_manager, base_project
     # Verify update history and SQL scripts
     sql_scripts_applied = verify_update_history(prj_manager, project_version, check_history_table_before=False)
     verify_sql_scripts_applied(sql_scripts_applied, project_version)
+
+
+def test_failed_db_update_leaves_project_unchanged_and_update_can_be_repeated(
+    plugin, qgis_iface, prj_manager, base_project_path_2_0_5, monkeypatch
+):
+    """A migration script failing after other scripts were applied restores the db; the update can be repeated."""
+    plugin_instance = plugin(qgis_iface)
+    project_file = base_project_path_2_0_5 / "progetto_MS.qgz"
+    version_file = base_project_path_2_0_5 / "progetto" / "versione.txt"
+    project = QgsProject.instance()
+    monkeypatch.setattr(plugin_instance, "show_project_update_dialog", lambda: None, raising=False)
+    disable_rendering(project, qgis_iface)
+    project.read(str(project_file))
+    plugin_instance.check_project()
+    assert prj_manager.project_version == "2.0.5"
+
+    def snapshot():
+        return prj_manager.db.execute_query("SELECT type, name, sql FROM sqlite_master ORDER BY type, name")
+
+    schema_before = snapshot()
+    version_file_before = version_file.read_text()
+
+    # the last script fails after the previous ones have been executed
+    original_execute_script_file = DatabaseManager.execute_script_file
+
+    def failing_execute_script_file(self, script_path):
+        original_execute_script_file(self, script_path)
+        if script_path.name == DB_MIGRATION_SCRIPTS["2.0.8"]:
+            raise DatabaseError("simulated failure")
+
+    monkeypatch.setattr(DatabaseManager, "execute_script_file", failing_execute_script_file)
+    critical = Mock()
+    monkeypatch.setattr(QMessageBox, "critical", critical)
+    patch_message_bar(monkeypatch)
+
+    plugin_instance.update_current_project()
+
+    critical.assert_called_once()
+    assert snapshot() == schema_before
+    assert version_file.read_text() == version_file_before
+    assert prj_manager.project_version == "2.0.5"
+    assert prj_manager.project_updateable is True
+
+    # repeating the update (without the failure) succeeds
+    monkeypatch.setattr(DatabaseManager, "execute_script_file", original_execute_script_file)
+    perform_update(plugin_instance, project, project_file, qgis_iface, monkeypatch, reload_project=False)
+
+    assert prj_manager.project_updateable is False
+    assert prj_manager.project_version == __base_version__
+    assert version_file.read_text() == __base_version__
+    sql_scripts_applied = verify_update_history(prj_manager, "2.0.5", check_history_table_before=False)
+    verify_sql_scripts_applied(sql_scripts_applied, "2.0.5")
 
 
 def test_update_project_removes_hidden_db_layers(
