@@ -169,7 +169,7 @@ def export_project_to_standard(
                 raise QgsProcessingException(tr("Cannot create the export folder") + f": {e}") from e
             logger.info(f"Exported project path: {export_path}")
 
-            # lineari before puntuali, as in the GUI (where lineari is a subtask of puntuali)
+            # lineari before puntuali, as in the GUI export
             task_factories = (
                 lambda: ExportSitiLineariTask(export_path, indagini_format, prj_manager=manager),
                 lambda: ExportSitiPuntualiTask(export_path, indagini_format, prj_manager=manager),

@@ -113,8 +113,7 @@ def test_task_manager_init(tmp_path):
     assert mgr.import_sln is False
     assert mgr.selected_shapefiles == ["Strati", "MS"]
     assert mgr.debug_mode is True
-    assert mgr._tasks == []
-    assert mgr._first_task is None
+    assert mgr._sequence is None
     assert mgr.task_failed is False
     assert mgr.progress_bar is None
     assert mgr.log_file_path is None
@@ -122,25 +121,19 @@ def test_task_manager_init(tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# _on_any_task_terminated
+# _on_task_ended
 # ---------------------------------------------------------------------------
 
 
-def test_any_task_terminated_sets_failed_flag(manager_with_mock_iface):
-    """_on_any_task_terminated sets task_failed to True."""
+def test_failed_task_sets_failed_flag(manager_with_mock_iface):
+    """A failed task sets task_failed; a successful task after it does not reset it."""
     mgr = manager_with_mock_iface
+    mgr._on_task_ended(MagicMock(spec=QgsTask), True)
     assert mgr.task_failed is False
 
-    mgr._on_any_task_terminated()
+    mgr._on_task_ended(MagicMock(spec=QgsTask), False)
+    mgr._on_task_ended(MagicMock(spec=QgsTask), True)
 
-    assert mgr.task_failed is True
-
-
-def test_any_task_terminated_idempotent(manager_with_mock_iface):
-    """Calling _on_any_task_terminated multiple times doesn't raise."""
-    mgr = manager_with_mock_iface
-    mgr._on_any_task_terminated()
-    mgr._on_any_task_terminated()
     assert mgr.task_failed is True
 
 
@@ -229,14 +222,14 @@ def test_on_tasks_progress_no_bar_does_not_raise(manager_with_mock_iface):
 
 
 def test_cancel_tasks_cancels_only_own_tasks(manager_with_mock_iface, mock_message_bar):
-    """cancel_tasks cancels the first (parent) import task, never all the QGIS tasks, and shows a Warning."""
+    """cancel_tasks cancels the import task sequence, never all the QGIS tasks, and shows a Warning."""
     mgr = manager_with_mock_iface
-    mgr._first_task = MagicMock()
+    mgr._sequence = MagicMock()
 
     with patch.object(QgsApplication.taskManager(), "cancelAll") as mock_cancel_all:
         mgr.cancel_tasks()
         mock_cancel_all.assert_not_called()
-    mgr._first_task.cancel.assert_called_once()
+    mgr._sequence.cancel.assert_called_once()
 
     mock_message_bar.clearWidgets.assert_called_once()
     call_kwargs = mock_message_bar.pushMessage.call_args
@@ -267,31 +260,6 @@ def test_disconnect_signals_safe_to_call_multiple_times(manager_with_mock_iface)
     mgr = manager_with_mock_iface
     # No tasks, no connections — should be a no-op
     mgr._disconnect_signals()
-    mgr._disconnect_signals()
-
-
-def test_disconnect_signals_removes_per_task_connections(manager_with_mock_iface):
-    """_disconnect_signals removes taskTerminated signals from all tasks and first_task."""
-    mgr = manager_with_mock_iface
-
-    class DummyTask(QgsTask):
-        def __init__(self):
-            super().__init__("dummy")
-
-        def run(self):
-            return True
-
-    task = DummyTask()
-    first = DummyTask()
-    task.taskTerminated.connect(mgr._on_any_task_terminated)
-    first.taskCompleted.connect(mgr._on_tasks_completed)
-    first.taskTerminated.connect(mgr._on_tasks_completed)
-
-    mgr._tasks = [task, first]
-    mgr._first_task = first
-
-    mgr._disconnect_signals()
-    # Second call must also be safe (all signals already gone)
     mgr._disconnect_signals()
 
 

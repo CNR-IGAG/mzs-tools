@@ -46,6 +46,7 @@ from .standard_project import (
     create_standard_export_folder,
     postprocess_exported_shapefile,
 )
+from .task_sequence import TaskSequence
 
 
 class ExportDataTaskManager:
@@ -97,9 +98,8 @@ class ExportDataTaskManager:
             handler = MzSToolsLogger()
             self.file_logger.addHandler(handler)
 
-        self._tasks: list[QgsTask] = []
         self._task_failed: bool = False
-        self._completed_count: int = 0
+        self._sequence: TaskSequence | None = None
         # set when the export ends (all tasks done or cancelled)
         self.finished: bool = False
 
@@ -153,6 +153,7 @@ class ExportDataTaskManager:
         # Global progress signal — used only for the visual progress bar
         QgsApplication.taskManager().progressChanged.connect(self._on_tasks_progress)
 
+        tasks: list[QgsTask] = []
         for table_name, (shapefile_name, role) in STANDARD_SHAPEFILE_EXPORTS.items():
             layer_id = self.prj_manager.find_layer_by_table_name_role(table_name, role)
             if layer_id:
@@ -167,31 +168,18 @@ class ExportDataTaskManager:
                 )
                 task.exportComplete.connect(partial(postprocess_exported_shapefile, table_name, path))
                 task.errorOccurred.connect(self._on_shapefile_export_error)
-                task.taskCompleted.connect(self._on_single_task_done)
-                task.taskTerminated.connect(self._on_single_task_terminated)
-                self._tasks.append(task)
-                self.file_logger.info(f"Starting task to export {table_name} to {shapefile_name}")
-                QgsApplication.taskManager().addTask(task)
+                tasks.append(task)
+                self.file_logger.info(f"Task to export {table_name} to {shapefile_name} created")
 
-        # export indagini puntuali data in mdb or sqlite
-        export_siti_puntuali_task = ExportSitiPuntualiTask(exported_project_path, self.indagini_output_format)
+        # indagini data in mdb or sqlite (lineari before puntuali, as in the processing algorithm), and
+        # project files (attachments, plots, etc.)
+        tasks.append(ExportSitiLineariTask(exported_project_path, self.indagini_output_format))
+        tasks.append(ExportSitiPuntualiTask(exported_project_path, self.indagini_output_format))
+        tasks.append(ExportProjectFilesTask(exported_project_path))
 
-        # export siti lineari as subtask of puntuali to avoid concurrent db writes
-        export_siti_lineari_task = ExportSitiLineariTask(exported_project_path, self.indagini_output_format)
-        export_siti_puntuali_task.addSubTask(
-            export_siti_lineari_task, [], QgsTask.SubTaskDependency.ParentDependsOnSubTask
-        )
-        export_siti_puntuali_task.taskCompleted.connect(self._on_single_task_done)
-        export_siti_puntuali_task.taskTerminated.connect(self._on_single_task_terminated)
-        self._tasks.append(export_siti_puntuali_task)
-        QgsApplication.taskManager().addTask(export_siti_puntuali_task)
-
-        # export project files (attachments, plots, etc.)
-        export_project_files_task = ExportProjectFilesTask(exported_project_path)
-        export_project_files_task.taskCompleted.connect(self._on_single_task_done)
-        export_project_files_task.taskTerminated.connect(self._on_single_task_terminated)
-        self._tasks.append(export_project_files_task)
-        QgsApplication.taskManager().addTask(export_project_files_task)
+        # one task at a time: a failed task does not stop the following ones
+        self._sequence = TaskSequence(tasks, self._on_task_ended, self._on_all_tasks_done)
+        self._sequence.start()
 
     # ------------------------------------------------------------------
     # Private helpers
@@ -220,20 +208,9 @@ class ExportDataTaskManager:
         with contextlib.suppress(Exception):
             self.progress_bar.setValue(int(progress))  # type: ignore[union-attr]
 
-    def _on_single_task_done(self):
-        """Called when one of our tracked tasks completes successfully."""
-        self._completed_count += 1
-        self._maybe_finalize()
-
-    def _on_single_task_terminated(self):
-        """Called when one of our tracked tasks fails or is cancelled."""
-        self._task_failed = True
-        self._completed_count += 1
-        self._maybe_finalize()
-
-    def _maybe_finalize(self):
-        if self._completed_count >= len(self._tasks):
-            self._on_all_tasks_done()
+    def _on_task_ended(self, task: QgsTask, ok: bool):
+        if not ok:
+            self._task_failed = True
 
     def _on_all_tasks_done(self):
         self.finished = True
@@ -262,10 +239,8 @@ class ExportDataTaskManager:
         self.finished = True
         self.file_logger.warning(f"{'#' * 15} Data export cancelled. Terminating all tasks")
         self._disconnect_signals()
-        # cancelling a parent task also cancels its subtasks
-        for task in self._tasks:
-            with contextlib.suppress(RuntimeError):  # already deleted by the task manager
-                task.cancel()
+        if self._sequence is not None:
+            self._sequence.cancel()
 
         self.iface.messageBar().clearWidgets()  # type: ignore[attr-defined]
         self.iface.messageBar().pushMessage(  # type: ignore[attr-defined]
@@ -274,14 +249,9 @@ class ExportDataTaskManager:
         self._cleanup_logger()
 
     def _disconnect_signals(self):
-        """Safely disconnect from all tracked signals."""
+        """Safely disconnect from the global progress signal."""
         with contextlib.suppress(RuntimeError, TypeError):
             QgsApplication.taskManager().progressChanged.disconnect(self._on_tasks_progress)
-        for task in self._tasks:
-            with contextlib.suppress(RuntimeError, TypeError):
-                task.taskCompleted.disconnect(self._on_single_task_done)
-            with contextlib.suppress(RuntimeError, TypeError):
-                task.taskTerminated.disconnect(self._on_single_task_terminated)
 
     def _cleanup_logger(self):
         """Remove and close the per-run file handler."""

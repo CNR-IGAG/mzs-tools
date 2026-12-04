@@ -99,9 +99,8 @@ def test_task_manager_init(tmp_path):
     assert mgr.standard_version_string == "S42"
     assert mgr.cdi_tabelle_model_file == "CdI_Tabelle_4.2.mdb"
     assert mgr.debug_mode is True
-    assert mgr._tasks == []
+    assert mgr._sequence is None
     assert mgr._task_failed is False
-    assert mgr._completed_count == 0
     assert mgr.progress_bar is None
     assert mgr.log_file_path is None
     assert mgr.file_handler is None
@@ -112,55 +111,32 @@ def test_task_manager_init(tmp_path):
 # ---------------------------------------------------------------------------
 
 
-def test_maybe_finalize_not_triggered_until_all_done(manager_with_mock_iface, mock_message_bar):
-    """_maybe_finalize should NOT fire completion when only some tasks are done."""
-    mgr = manager_with_mock_iface
-    # Simulate 2 tracked tasks
-    mgr._tasks = [MagicMock(spec=QgsTask), MagicMock(spec=QgsTask)]
-
-    mgr._on_single_task_done()  # only one of two
-
-    assert mgr._completed_count == 1
-    # pushMessage must NOT have been called yet
-    mock_message_bar.pushMessage.assert_not_called()
-
-
 def test_all_tasks_done_success(manager_with_mock_iface, mock_message_bar):
     """When all tasks complete without failure, Success level message is shown."""
     mgr = manager_with_mock_iface
-    mgr._tasks = [MagicMock(spec=QgsTask), MagicMock(spec=QgsTask)]
 
-    mgr._on_single_task_done()
-    mgr._on_single_task_done()
+    mgr._on_task_ended(MagicMock(spec=QgsTask), True)
+    mgr._on_task_ended(MagicMock(spec=QgsTask), True)
+    mgr._on_all_tasks_done()
 
     mock_message_bar.clearWidgets.assert_called_once()
     call_kwargs = mock_message_bar.pushMessage.call_args
     assert call_kwargs.kwargs["level"] == Qgis.MessageLevel.Success
     assert mgr._task_failed is False
+    assert mgr.finished is True
 
 
 def test_all_tasks_done_with_failure(manager_with_mock_iface, mock_message_bar):
-    """When one task is terminated, Warning level message is shown."""
+    """A failed task, even if followed by a successful one, gives a Warning level message."""
     mgr = manager_with_mock_iface
-    mgr._tasks = [MagicMock(spec=QgsTask), MagicMock(spec=QgsTask)]
 
-    mgr._on_single_task_terminated()  # one failure
-    mgr._on_single_task_done()  # second task completes
+    mgr._on_task_ended(MagicMock(spec=QgsTask), False)
+    mgr._on_task_ended(MagicMock(spec=QgsTask), True)
+    mgr._on_all_tasks_done()
 
     assert mgr._task_failed is True
     call_kwargs = mock_message_bar.pushMessage.call_args
     assert call_kwargs.kwargs["level"] == Qgis.MessageLevel.Warning
-
-
-def test_single_task_terminated_sets_failed_flag(manager_with_mock_iface):
-    """_on_single_task_terminated sets _task_failed and increments counter."""
-    mgr = manager_with_mock_iface
-    mgr._tasks = [MagicMock(spec=QgsTask)]
-
-    mgr._on_single_task_terminated()
-
-    assert mgr._task_failed is True
-    assert mgr._completed_count == 1
 
 
 # ---------------------------------------------------------------------------
@@ -191,16 +167,14 @@ def test_on_tasks_progress_no_bar_does_not_raise(manager_with_mock_iface):
 
 
 def test_cancel_tasks_cancels_only_own_tasks(manager_with_mock_iface, mock_message_bar):
-    """cancel_tasks cancels the tracked export tasks, never all the QGIS tasks, and shows a Warning."""
+    """cancel_tasks cancels the export task sequence, never all the QGIS tasks, and shows a Warning."""
     mgr = manager_with_mock_iface
-    tasks = [MagicMock(), MagicMock()]
-    mgr._tasks = list(tasks)
+    mgr._sequence = MagicMock()
 
     with patch.object(QgsApplication.taskManager(), "cancelAll") as mock_cancel_all:
         mgr.cancel_tasks()
         mock_cancel_all.assert_not_called()
-    for task in tasks:
-        task.cancel.assert_called_once()
+    mgr._sequence.cancel.assert_called_once()
 
     mock_message_bar.clearWidgets.assert_called_once()
     call_kwargs = mock_message_bar.pushMessage.call_args
@@ -232,29 +206,6 @@ def test_disconnect_signals_safe_to_call_multiple_times(manager_with_mock_iface)
     # No tasks, no connections — should be a no-op
     mgr._disconnect_signals()
     mgr._disconnect_signals()  # second call must not raise
-
-
-def test_disconnect_signals_removes_per_task_connections(manager_with_mock_iface):
-    """_disconnect_signals removes taskCompleted/taskTerminated connections."""
-    mgr = manager_with_mock_iface
-
-    # Use a real minimal QgsTask subclass to verify signal disconnection
-    class DummyTask(QgsTask):
-        def __init__(self):
-            super().__init__("dummy")
-
-        def run(self):
-            return True
-
-    task = DummyTask()
-    task.taskCompleted.connect(mgr._on_single_task_done)
-    task.taskTerminated.connect(mgr._on_single_task_terminated)
-    mgr._tasks = [task]
-
-    mgr._disconnect_signals()
-
-    # Calling again should not raise even though signals are already disconnected
-    mgr._disconnect_signals()
 
 
 # ---------------------------------------------------------------------------

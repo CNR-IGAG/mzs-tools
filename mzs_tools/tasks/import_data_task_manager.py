@@ -35,6 +35,7 @@ from ..plugin_utils.qt_compat import get_alignment_flag
 from .import_shapefile_task import ImportShapefileTask
 from .import_siti_lineari_task import ImportSitiLineariTask
 from .import_siti_puntuali_task import ImportSitiPuntualiTask
+from .task_sequence import TaskSequence
 
 
 class ImportDataTaskManager:
@@ -113,8 +114,7 @@ class ImportDataTaskManager:
         self.progress_bar: QProgressBar | None = None
         self.log_file_path: Path | None = None
         self.file_handler: logging.FileHandler | None = None
-        self._tasks: list[QgsTask] = []
-        self._first_task: QgsTask | None = None
+        self._sequence: TaskSequence | None = None
 
     # ------------------------------------------------------------------
     # Public API
@@ -206,28 +206,9 @@ class ImportDataTaskManager:
         # Connect progress to the global signal (fires for all tasks, used for the bar only)
         QgsApplication.taskManager().progressChanged.connect(self._on_tasks_progress)
 
-        # Submit tasks: single task goes directly; multiple tasks are chained
-        # sequentially so that each one runs only after the previous completes.
-        if len(tasks) == 1:
-            first_task = tasks[0]
-        else:
-            first_task = previous_task = tasks[0]
-            for task in tasks[1:]:
-                previous_task.addSubTask(task, [], QgsTask.SubTaskDependency.ParentDependsOnSubTask)
-                previous_task = task
-
-        # Use per-task signals to avoid false positives from unrelated QGIS tasks.
-        # taskTerminated fires only for OUR tasks that actually fail or are cancelled.
-        self._tasks = tasks
-        for task in tasks:
-            task.taskTerminated.connect(self._on_any_task_terminated)
-
-        # first_task runs last in the chain; its completion signals the end of the whole import.
-        self._first_task = first_task
-        first_task.taskCompleted.connect(self._on_tasks_completed)
-        first_task.taskTerminated.connect(self._on_tasks_completed)
-
-        QgsApplication.taskManager().addTask(first_task)
+        # one task at a time, in the list order: a failed task does not stop the following ones
+        self._sequence = TaskSequence(tasks, self._on_task_ended, self._on_tasks_completed)
+        self._sequence.start()
 
     # ------------------------------------------------------------------
     # Private helpers
@@ -237,9 +218,9 @@ class ImportDataTaskManager:
         with contextlib.suppress(Exception):
             self.progress_bar.setValue(int(progress))  # type: ignore[union-attr]
 
-    def _on_any_task_terminated(self):
-        """Called when *any* of our tasks is terminated (failed or cancelled)."""
-        self.task_failed = True
+    def _on_task_ended(self, task: QgsTask, ok: bool):
+        if not ok:
+            self.task_failed = True
 
     def _on_tasks_completed(self):
         self.finished = True
@@ -269,10 +250,8 @@ class ImportDataTaskManager:
         self.finished = True
         self.file_logger.warning(f"{'#' * 15} Data import cancelled. Terminating all tasks")
         self._disconnect_signals()
-        # cancelling the first (parent) task also cancels its chained subtasks
-        if self._first_task is not None:
-            with contextlib.suppress(RuntimeError):  # already deleted by the task manager
-                self._first_task.cancel()
+        if self._sequence is not None:
+            self._sequence.cancel()
 
         self.iface.messageBar().clearWidgets()  # type: ignore[attr-defined]
         self.iface.messageBar().pushMessage(  # type: ignore[attr-defined]
@@ -282,17 +261,9 @@ class ImportDataTaskManager:
         self._cleanup_logger()
 
     def _disconnect_signals(self):
-        """Safely disconnect from the global progress signal and all per-task signals."""
+        """Safely disconnect from the global progress signal."""
         with contextlib.suppress(RuntimeError, TypeError):
             QgsApplication.taskManager().progressChanged.disconnect(self._on_tasks_progress)
-        for task in self._tasks:
-            with contextlib.suppress(RuntimeError, TypeError):
-                task.taskTerminated.disconnect(self._on_any_task_terminated)
-        if self._first_task:
-            with contextlib.suppress(RuntimeError, TypeError):
-                self._first_task.taskCompleted.disconnect(self._on_tasks_completed)
-            with contextlib.suppress(RuntimeError, TypeError):
-                self._first_task.taskTerminated.disconnect(self._on_tasks_completed)
 
     def _cleanup_logger(self):
         """Remove and close the per-run file handler."""
