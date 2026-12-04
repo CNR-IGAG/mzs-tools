@@ -32,6 +32,7 @@ def conn():
     """AccessDbConnection with a mocked JDBC connection."""
     conn = AccessDbConnection.__new__(AccessDbConnection)
     conn.log = MagicMock()
+    conn.logger = MagicMock()
     conn.connection = MagicMock()
     conn.cursor = MagicMock()
     return conn
@@ -77,6 +78,32 @@ def test_failed_commit_is_rolled_back(conn):
         conn.insert_curve([_curva(1)])
 
     conn.connection.rollback.assert_called_once()
+
+
+def test_long_free_text_is_truncated_to_the_mdb_column_size(conn):
+    """A note longer than the MDB column must not discard the site (and, with it, all its surveys)."""
+    note = "[MzS Tools] import note\n" + "x" * 300
+    row = (1, "099999P1", "099", "999", "Via", 1.0, 2.0, "A", "B", "", "C", "", note)
+
+    errors = conn.insert_siti_puntuali([row])
+
+    assert errors == []
+    _sql, values = conn.cursor.execute.call_args.args
+    assert values[12] == note[:255]
+    message = conn.logger.warning.call_args.args[0]
+    assert "099999P1" in message and "note_sito" in message
+
+
+def test_codes_and_short_text_are_not_changed(conn):
+    """Only free-text columns are truncated: a too long ID must still fail, not be cut."""
+    row = (1, "099999P1" * 3, "099", "999", "Via", 1.0, 2.0, "A", "B", "", "C", "", "short note")
+
+    conn.insert_siti_puntuali([row])
+
+    _sql, values = conn.cursor.execute.call_args.args
+    assert values[1] == "099999P1" * 3
+    assert values[12] == "short note"
+    conn.logger.warning.assert_not_called()
 
 
 def test_find_latest_java_handles_absolute_patterns(tmp_path):

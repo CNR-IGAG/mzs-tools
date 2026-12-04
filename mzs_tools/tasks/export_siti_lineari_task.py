@@ -75,7 +75,7 @@ class ExportSitiLineariTask(QgsTask):
                 self.logger.debug("Setting up mdb connection...")
                 try:
                     # assigned only once open: close() fails on a connection that never opened
-                    connection = AccessDbConnection(self.mdb_path)
+                    connection = AccessDbConnection(self.mdb_path, logger=self.logger)
                     connection.open()
                     self.mdb_connection = connection
                 except Exception as e:

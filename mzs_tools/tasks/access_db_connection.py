@@ -18,6 +18,7 @@
 # -----------------------------------------------------------------------------
 
 import glob
+import logging
 import platform
 import re
 import subprocess
@@ -54,6 +55,13 @@ class _InsertSpec:
     id_index: int  # index of the column identifying a row in the error reports
     date_columns: tuple[str, ...] = ()
     float_columns: tuple[str, ...] = ()
+    # free-text columns and their size in the CdI_Tabelle template: longer values (the project database has no
+    # size limit) are truncated rather than discarding the row with all its related records
+    text_sizes: tuple[tuple[str, int], ...] = ()
+
+
+_NOTE_SIZE = 255
+_SITE_TEXT_SIZES = (("desc_modcoord", 30), ("note_sito", _NOTE_SIZE))
 
 
 _SITI_PUNTUALI = _InsertSpec(
@@ -75,6 +83,7 @@ _SITI_PUNTUALI = _InsertSpec(
     ),
     id_index=1,
     date_columns=("data_sito",),
+    text_sizes=(("indirizzo", _NOTE_SIZE), *_SITE_TEXT_SIZES),
 )
 _INDAGINI_PUNTUALI = _InsertSpec(
     "Indagini_Puntuali",
@@ -98,6 +107,7 @@ _INDAGINI_PUNTUALI = _InsertSpec(
     ),
     id_index=4,
     date_columns=("data_ind",),
+    text_sizes=(("note_ind", _NOTE_SIZE),),
 )
 _PARAMETRI_PUNTUALI = _InsertSpec(
     "Parametri_Puntuali",
@@ -119,6 +129,7 @@ _PARAMETRI_PUNTUALI = _InsertSpec(
     ),
     id_index=3,
     date_columns=("data_par",),
+    text_sizes=(("note_par", _NOTE_SIZE),),
 )
 _CURVE = _InsertSpec("Curve", ("pkey_parpu", "pkey_curve", "cond_curve", "varx", "vary"), id_index=1)
 _SITI_LINEARI = _InsertSpec(
@@ -141,6 +152,7 @@ _SITI_LINEARI = _InsertSpec(
     ),
     id_index=1,
     date_columns=("data_sito",),
+    text_sizes=_SITE_TEXT_SIZES,
 )
 _INDAGINI_LINEARI = _InsertSpec(
     "Indagini_Lineari",
@@ -159,6 +171,7 @@ _INDAGINI_LINEARI = _InsertSpec(
     ),
     id_index=4,
     date_columns=("data_ind",),
+    text_sizes=(("note_indln", _NOTE_SIZE),),
 )
 _PARAMETRI_LINEARI = _InsertSpec(
     "Parametri_Lineari",
@@ -179,6 +192,7 @@ _PARAMETRI_LINEARI = _InsertSpec(
     ),
     id_index=3,
     date_columns=("data_par",),
+    text_sizes=(("note_par", _NOTE_SIZE),),
 )
 _METADATI = _InsertSpec(
     "Metadati",
@@ -237,9 +251,11 @@ def find_latest_java(pattern: str) -> str | None:
 
 
 class AccessDbConnection:
-    def __init__(self, db_path: str, password: str | None = None):
+    def __init__(self, db_path: str, password: str | None = None, logger: logging.Logger | None = None):
+        """`logger` (e.g. the export log) receives the warnings about the data changed to fit the MDB tables."""
         global EXT_LIBS_LOADED, jaydebeapi, jpype
         self.log = MzSToolsLogger().log
+        self.logger = logger
         self.plg_settings = PlgOptionsManager()
 
         # Check if dependencies are available
@@ -621,10 +637,13 @@ class AccessDbConnection:
             **{spec.columns.index(column): self._validate_date for column in spec.date_columns},
             **{spec.columns.index(column): self._validate_float for column in spec.float_columns},
         }
+        text_sizes = {spec.columns.index(column): size for column, size in spec.text_sizes}
         insert_errors = []
         for row in data:
             try:
                 values = [transforms[i](row[i]) if i in transforms else row[i] for i in range(len(columns))]
+                for i, size in text_sizes.items():
+                    values[i] = self._fit_text(values[i], size, spec, spec.columns[i], row[spec.id_index])
                 self.cursor.execute(sql, values)
             except Exception as e:
                 self.log(f"Error inserting in {spec.table} {row[spec.id_index]}: {row} - {e}", log_level=2)
@@ -635,6 +654,17 @@ class AccessDbConnection:
             self.rollback()
             raise
         return insert_errors
+
+    def _fit_text(self, value, size: int, spec: _InsertSpec, column: str, row_id) -> str | None:
+        """Truncate a free-text value longer than its MDB column, with a warning."""
+        if not isinstance(value, str) or len(value) <= size:
+            return value
+        message = f"{spec.table} {row_id}: {column} truncated to {size} characters (was {len(value)})"
+        if self.logger:
+            self.logger.warning(message)
+        else:
+            self.log(message, log_level=1)
+        return value[:size]
 
     def insert_siti_puntuali(self, data):
         """Insert 'sito_puntuale' data into the database."""
