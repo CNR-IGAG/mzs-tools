@@ -116,6 +116,7 @@ class DlgMetadataEdit(QDialog, FORM_CLASS):
         self.comune_combo_box.currentIndexChanged.connect(self._on_comune_changed)
 
     def showEvent(self, e):
+        super().showEvent(e)
         if not self.prj_manager:
             self.show_error(self.tr("The tool must be used within an opened MS project!"))
             return

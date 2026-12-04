@@ -72,7 +72,7 @@ class DlgImportData(QDialog, FORM_CLASS):
         self.radio_button_sqlite.setEnabled(False)
         self.csv_dir_widget.setEnabled(False)
 
-        self.input_dir_widget.lineEdit().textChanged.connect(self.validate_input)
+        self.input_dir_widget.lineEdit().textChanged.connect(self.on_input_dir_changed)
 
         self.radio_button_mdb.toggled.connect(self.enable_csv_selection)
         self.radio_button_mdb.toggled.connect(self.validate_input)
@@ -83,6 +83,13 @@ class DlgImportData(QDialog, FORM_CLASS):
 
         self.csv_dir_widget.lineEdit().textChanged.connect(self.validate_input)
         self.csv_files_found = None
+        # state of the last probes: the project folder and the CSV folder are inspected only when their path
+        # changes, so that toggling the data source never overwrites the user's checkbox choices
+        self._input_valid = False
+        self._csv_probed_dir: str | None = None
+        self._csv_valid = False
+        # (path, mtime_ns) -> (connected, label message, password) of the already inspected MDB files
+        self._mdb_cache: dict[tuple[str, int], tuple[bool, str, str | None]] = {}
 
         self.group_box_content.setVisible(False)
         self.label_mdb_msg.setText("")
@@ -122,35 +129,48 @@ class DlgImportData(QDialog, FORM_CLASS):
         super().showEvent(e)
         self.input_dir_widget.lineEdit().setText("")
 
+    def on_input_dir_changed(self):
+        """Probe the selected project folder (the only place where the checkboxes are reset)."""
+        self._csv_probed_dir = None
+        self._input_valid = False
+        self._input_valid = bool(self.validate_input_dir())
+        self.validate_input()
+
     def validate_input(self):
-        if not self.validate_input_dir():
+        """Update the enabled state of the widgets; never changes the checked state of the checkboxes."""
+        if not self._input_valid:
             self.log("Input path is not valid", log_level=1)
             self.ok_button.setEnabled(False)
             return False
 
-        if (
-            not self.radio_button_mdb.isChecked()
-            and not self.radio_button_csv.isChecked()
-            and not self.radio_button_sqlite.isChecked()
-        ):
-            self.log("No data source selected", log_level=1)
-            self.chk_siti_puntuali.setEnabled(False)
-            self.chk_siti_puntuali.setChecked(False)
-            self.chk_siti_lineari.setEnabled(False)
-            self.chk_siti_lineari.setChecked(False)
-        else:
-            self.validate_input_dir()
+        siti_checkboxes = {"Ind_pu.shp": self.chk_siti_puntuali, "Ind_ln.shp": self.chk_siti_lineari}
 
-        if self.radio_button_csv.isChecked() and not self.validate_csv_dir():
-            self.log("CSV directory is not valid", log_level=1)
-            self.ok_button.setEnabled(False)
-            self.chk_siti_puntuali.setEnabled(False)
-            self.chk_siti_puntuali.setChecked(False)
-            self.chk_siti_lineari.setEnabled(False)
-            self.chk_siti_lineari.setChecked(False)
-            return False
+        if self.radio_button_csv.isChecked():
+            if not self._probe_csv_dir():
+                self.log("CSV directory is not valid", log_level=1)
+                self.ok_button.setEnabled(False)
+                for checkbox in siti_checkboxes.values():
+                    checkbox.setEnabled(False)
+                return False
+            self.chk_siti_puntuali.setEnabled("sito_puntuale" in self.csv_files_found["puntuali"])
+            self.chk_siti_lineari.setEnabled("sito_lineare" in self.csv_files_found["lineari"])
+        elif self.radio_button_mdb.isChecked() or self.radio_button_sqlite.isChecked():
+            for name, checkbox in siti_checkboxes.items():
+                checkbox.setEnabled(bool(self.standard_proj_paths[name]["path"]))
+        else:
+            self.log("No data source selected", log_level=1)
+            for checkbox in siti_checkboxes.values():
+                checkbox.setEnabled(False)
 
         self.ok_button.setEnabled(True)
+        return True
+
+    def _probe_csv_dir(self) -> bool:
+        csv_dir = self.csv_dir_widget.lineEdit().text()
+        if csv_dir != self._csv_probed_dir:
+            self._csv_probed_dir = csv_dir
+            self._csv_valid = self.validate_csv_dir()
+        return self._csv_valid
 
     def validate_input_dir(self):
         input_dir = self.input_dir_widget.lineEdit().text()
@@ -203,20 +223,10 @@ class DlgImportData(QDialog, FORM_CLASS):
         has_sito_puntuale = "sito_puntuale" in self.csv_files_found["puntuali"]
         has_sito_lineare = "sito_lineare" in self.csv_files_found["lineari"]
 
-        # Enable/disable checkboxes based on what was found
-        if has_sito_puntuale:
-            self.chk_siti_puntuali.setEnabled(True)
-            self.chk_siti_puntuali.setChecked(True)
-        else:
-            self.chk_siti_puntuali.setEnabled(False)
-            self.chk_siti_puntuali.setChecked(False)
-
-        if has_sito_lineare:
-            self.chk_siti_lineari.setEnabled(True)
-            self.chk_siti_lineari.setChecked(True)
-        else:
-            self.chk_siti_lineari.setEnabled(False)
-            self.chk_siti_lineari.setChecked(False)
+        # Pre-tick the checkboxes of the files found in the newly selected folder
+        # (the enabled state is handled by validate_input)
+        self.chk_siti_puntuali.setChecked(has_sito_puntuale)
+        self.chk_siti_lineari.setChecked(has_sito_lineare)
 
         # At least one of sito_puntuale or sito_lineare must be present
         has_required_files = has_sito_puntuale or has_sito_lineare
@@ -258,7 +268,7 @@ class DlgImportData(QDialog, FORM_CLASS):
             self.label_mdb_msg.setText(self.tr("[File not found]"))
             self.radio_button_mdb.setEnabled(False)
         else:
-            connected = self.check_mdb_connection(cdi_tabelle_mdb_path)
+            connected = self._probe_mdb(cdi_tabelle_mdb_path)
             self.radio_button_mdb.setEnabled(connected)
 
         cdi_tabelle_sqlite_path = self.standard_proj_paths["CdI_Tabelle.sqlite"]["path"]
@@ -268,6 +278,23 @@ class DlgImportData(QDialog, FORM_CLASS):
             self.radio_button_sqlite.setEnabled(True)
 
         return True
+
+    def _probe_mdb(self, mdb_path) -> bool:
+        """Check the MDB connection once per file version (path + mtime)."""
+        path = Path(mdb_path)
+        key = (str(path), path.stat().st_mtime_ns)
+        cached = self._mdb_cache.get(key)
+        if cached is not None:
+            connected, message, password = cached
+            self.label_mdb_msg.setText(message)
+            self.mdb_password = password
+            return connected
+
+        connected = self.check_mdb_connection(mdb_path)
+        # failures are not cached: the user may fix them (password prompt cancelled, Java path set in the settings)
+        if connected:
+            self._mdb_cache[key] = (connected, self.label_mdb_msg.text(), self.mdb_password)
+        return connected
 
     def check_mdb_connection(self, mdb_path, password=None):
         connected = False
@@ -280,7 +307,7 @@ class DlgImportData(QDialog, FORM_CLASS):
             self.label_mdb_msg.setText(f"[{e}]")
         except JVMError as e:
             self.log(f"{e}", log_level=2)
-            self.label_mdb_msg.setText(f"[{e} - check your Java JVM installation]")
+            self.label_mdb_msg.setText(self.tr("[{} - check your Java JVM installation]").format(e))
         except MdbAuthError as e:
             self.log(f"{e}", log_level=1)
             if password is None:
@@ -379,34 +406,6 @@ class DlgImportData(QDialog, FORM_CLASS):
         return QCoreApplication.translate(self.__class__.__name__, message)
 
 
-# class CustomDialog(QDialog):
-#     def __init__(self, parent=None):
-#         super().__init__()
-#         self.setWindowTitle("Select auth config")
-
-#         QBtn = QDialogButtonBox.Ok | QDialogButtonBox.Cancel
-#         self.buttonBox = QDialogButtonBox(QBtn)
-#         self.buttonBox.accepted.connect(self.accept)
-#         self.buttonBox.rejected.connect(self.reject)
-
-#         self.auth_config_selector = QgsAuthConfigSelect(self)
-#         self.auth_config_selector.selectedConfigIdChanged.connect(self.get_config_id)
-
-#         self.layout = QVBoxLayout()
-
-#         message = QLabel("Select the auth config containing the credentials")
-
-#         self.layout.addWidget(message)
-#         self.layout.addWidget(self.auth_config_selector)
-#         self.layout.addWidget(self.buttonBox)
-#         self.setLayout(self.layout)
-
-#         self.config_id = None
-
-#     def get_config_id(self):
-#         self.config_id = self.auth_config_selector.configId()
-
-
 class DlgMdbPassword(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -436,8 +435,9 @@ class DlgMdbPassword(QDialog):
         self.save_password = True
         self.password = None
 
-    def on_chkbox_save_state_changed(self, state):
-        self.save_password = state == Qt.CheckState.Checked
+    def on_chkbox_save_state_changed(self, _state):
+        # stateChanged emits an int: compare through the checkbox, not against the scoped enum (PyQt6)
+        self.save_password = self.chkbox_save.isChecked()
 
     def tr(self, message: str) -> str:
         return QCoreApplication.translate(self.__class__.__name__, message)

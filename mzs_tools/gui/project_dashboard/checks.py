@@ -597,10 +597,10 @@ class ProjectChecker:
     def _items(self, table: str, where: str, label_sql: str | None = None, extra_sql: str = "NULL") -> list[CheckItem]:
         return [CheckItem(label, tbl, pk) for label, tbl, pk, _ in self._select(table, where, label_sql, extra_sql)]
 
-    def _metadata_row(self) -> tuple | None:
+    def _metadata_rows(self) -> list[tuple]:
+        """Return the required fields (see META_REQUIRED_FIELDS) of every metadata record: one per municipality."""
         return self.db.execute_query(
-            f"SELECT {', '.join(META_REQUIRED_FIELDS)} FROM metadati LIMIT 1",  # nosec B608
-            fetch_mode="one",
+            f"SELECT {', '.join(META_REQUIRED_FIELDS)} FROM metadati ORDER BY rowid"  # nosec B608
         )
 
     # -------------------------------------------------------------- project
@@ -872,17 +872,24 @@ class ProjectChecker:
         return []
 
     def _check_meta_fields(self) -> list[CheckItem]:
-        row = self._metadata_row()
-        if row is None:
+        rows = self._metadata_rows()
+        if not rows:
             raise _NotRun(QCoreApplication.translate("ProjectChecks", "No metadata record"))
-        return [
-            CheckItem(name)
-            for name, value in zip(META_REQUIRED_FIELDS, row, strict=True)
-            if value is None or not str(value).strip()
-        ]
+        items = []
+        for row in rows:
+            # with several municipalities the empty fields are reported per record
+            prefix = f"{row[0]}: " if len(rows) > 1 else ""
+            items += [
+                CheckItem(f"{prefix}{name}")
+                for name, value in zip(META_REQUIRED_FIELDS, row, strict=True)
+                if value is None or not str(value).strip()
+            ]
+        return items
 
     def _check_meta_srs(self) -> list[CheckItem]:
-        srs = self.db.execute_query("SELECT srs_dati FROM metadati LIMIT 1", fetch_mode="one")
-        if srs is not None and str(srs[0] or "").strip() != "32633":
-            return [CheckItem(f"srs_dati = {srs[0]}")]
-        return []
+        rows = self.db.execute_query("SELECT id_metadato, srs_dati FROM metadati ORDER BY rowid")
+        return [
+            CheckItem(f"{id_metadato}: srs_dati = {srs}" if len(rows) > 1 else f"srs_dati = {srs}")
+            for id_metadato, srs in rows
+            if str(srs or "").strip() != "32633"
+        ]

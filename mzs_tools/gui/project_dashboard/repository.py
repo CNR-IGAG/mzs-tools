@@ -218,14 +218,19 @@ class ProjectStatsRepository:
         stats.metadata_required = len(META_REQUIRED_FIELDS)
         if not self.db.table_exists("metadati"):
             return
-        row = self.db.execute_query(
-            f"SELECT {', '.join(META_REQUIRED_FIELDS)} FROM metadati LIMIT 1",  # nosec B608
-            fetch_mode="one",
+        rows = self.db.execute_query(
+            f"SELECT {', '.join(META_REQUIRED_FIELDS)} FROM metadati ORDER BY rowid"  # nosec B608
         )
-        if row:
-            stats.metadata = {
+        if not rows:
+            return
+        # one record per municipality: the totals add up all of them, the displayed fields are those of the first
+        stats.metadata_required = len(META_REQUIRED_FIELDS) * len(rows)
+        for index, row in enumerate(rows):
+            filled = {
                 name: str(value).strip()
                 for name, value in zip(META_REQUIRED_FIELDS, row, strict=True)
                 if value is not None and str(value).strip()
             }
-            stats.metadata_filled = len(stats.metadata)
+            if index == 0:
+                stats.metadata = filled
+            stats.metadata_filled += len(filled)

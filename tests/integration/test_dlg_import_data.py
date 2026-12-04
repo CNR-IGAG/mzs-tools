@@ -17,6 +17,7 @@
 # along with MzS Tools.  If not, see <https://www.gnu.org/licenses/>.
 # -----------------------------------------------------------------------------
 
+import os
 from unittest.mock import Mock
 
 import pytest
@@ -90,6 +91,9 @@ def test_dlg_import_data_gui(monkeypatch, qtbot, gui_timeout, tmp_path):
 
     (tmp_path / "Indagini" / "Ind_pu.shp").touch()
     (tmp_path / "Indagini" / "Ind_ln.shp").touch()
+    # the folder is inspected when its path changes
+    dialog.input_dir_widget.lineEdit().clear()
+    dialog.input_dir_widget.lineEdit().setText(str(tmp_path))
     dialog.radio_button_mdb.toggle()
     assert dialog.chk_siti_puntuali.isEnabled() is True
     assert dialog.chk_siti_lineari.isEnabled() is True
@@ -150,3 +154,96 @@ def test_dlg_import_data_check_project_dir(standard_project_path, mdb_deps_avail
         # restore original mdb file
         mdb_file.rename(standard_project_path / "Indagini" / "CdI_Tabelle_no_pwd.mdb")
         (standard_project_path / "Indagini" / "CdI_Tabelle.mdb.bak").rename(mdb_file)
+
+
+@pytest.fixture
+def import_project_dir(tmp_path):
+    """Folder with the layers of a minimal standard project, a MDB and a SQLite database."""
+    (tmp_path / "GeoTec").mkdir()
+    (tmp_path / "GeoTec" / "Geotec.shp").touch()
+    (tmp_path / "GeoTec" / "Forme.shp").touch()
+    (tmp_path / "Indagini").mkdir()
+    (tmp_path / "Indagini" / "Ind_pu.shp").touch()
+    (tmp_path / "Indagini" / "CdI_Tabelle.mdb").touch()
+    (tmp_path / "Indagini" / "CdI_Tabelle.sqlite").touch()
+    return tmp_path
+
+
+def test_dlg_import_data_source_toggle_keeps_checkbox_choices(qtbot, monkeypatch, import_project_dir):
+    mdb_checks = []
+    monkeypatch.setattr(DlgImportData, "check_mdb_connection", lambda self, path: mdb_checks.append(path) or True)
+
+    dialog = DlgImportData()
+    qtbot.addWidget(dialog)
+    dialog.input_dir_widget.lineEdit().setText(str(import_project_dir))
+    assert dialog.chk_geotec.isChecked() and dialog.chk_forme.isChecked() and dialog.chk_siti_puntuali.isChecked()
+    assert len(mdb_checks) == 1
+
+    dialog.chk_geotec.setChecked(False)
+    dialog.chk_siti_puntuali.setChecked(False)
+
+    for radio in (
+        dialog.radio_button_mdb,
+        dialog.radio_button_sqlite,
+        dialog.radio_button_csv,
+        dialog.radio_button_mdb,
+    ):
+        radio.setChecked(True)
+
+    assert not dialog.chk_geotec.isChecked()
+    assert dialog.chk_forme.isChecked()
+    # the survey sites checkbox follows the source but keeps the user's choice
+    assert dialog.chk_siti_puntuali.isEnabled()
+    assert not dialog.chk_siti_puntuali.isChecked()
+    # the MDB was opened once for the selected folder, not once per validation
+    assert len(mdb_checks) == 1
+
+
+def test_dlg_import_data_mdb_checked_once_per_file_version(qtbot, monkeypatch, import_project_dir):
+    mdb_checks = []
+    monkeypatch.setattr(DlgImportData, "check_mdb_connection", lambda self, path: mdb_checks.append(path) or True)
+
+    dialog = DlgImportData()
+    qtbot.addWidget(dialog)
+    line_edit = dialog.input_dir_widget.lineEdit()
+    line_edit.setText(str(import_project_dir))
+    line_edit.setText("")
+    line_edit.setText(str(import_project_dir))
+    assert len(mdb_checks) == 1
+    assert dialog.radio_button_mdb.isEnabled()
+
+    # a modified file is inspected again
+    mdb_file = import_project_dir / "Indagini" / "CdI_Tabelle.mdb"
+    stat = mdb_file.stat()
+    os.utime(mdb_file, ns=(stat.st_atime_ns, stat.st_mtime_ns + 1_000_000_000))
+    line_edit.setText("")
+    line_edit.setText(str(import_project_dir))
+    assert len(mdb_checks) == 2
+
+
+def test_dlg_import_data_failed_mdb_check_is_retried(qtbot, monkeypatch, import_project_dir):
+    """A failed MDB check (e.g. password prompt cancelled) is not cached: re-selecting the folder retries it."""
+    results = [False, True]
+    monkeypatch.setattr(DlgImportData, "check_mdb_connection", lambda self, path: results.pop(0))
+
+    dialog = DlgImportData()
+    qtbot.addWidget(dialog)
+    line_edit = dialog.input_dir_widget.lineEdit()
+    line_edit.setText(str(import_project_dir))
+    assert not dialog.radio_button_mdb.isEnabled()
+
+    line_edit.setText("")
+    line_edit.setText(str(import_project_dir))
+    assert not results
+    assert dialog.radio_button_mdb.isEnabled()
+
+
+def test_mdb_password_dialog_save_checkbox_toggles(qtbot):
+    dialog = DlgMdbPassword()
+    qtbot.addWidget(dialog)
+    assert dialog.save_password is True
+
+    dialog.chkbox_save.setChecked(False)
+    assert dialog.save_password is False
+    dialog.chkbox_save.setChecked(True)
+    assert dialog.save_password is True

@@ -26,6 +26,7 @@ from functools import partial
 from pathlib import Path
 from typing import NamedTuple
 
+from packaging.version import InvalidVersion
 from qgis.core import Qgis, QgsApplication, QgsProject, QgsVectorLayer
 from qgis.gui import QgisInterface, QgsDockWidget, QgsMessageBar
 from qgis.PyQt import uic
@@ -44,6 +45,7 @@ from qgis.PyQt.QtWidgets import (
 )
 
 from ..__about__ import __base_version__, __uri_tracker__
+from ..core.constants import is_version_older
 from ..core.db_manager import DatabaseError
 from ..core.mzs_project_manager import MzSProjectManager
 from ..plugin_utils.logging import MzSToolsLogger
@@ -510,7 +512,11 @@ class DockProjectDashboard(QgsDockWidget, FORM_CLASS):
     def _on_layer_committed(self) -> None:
         if self._geometry_results is not None:
             self._geometry_outdated = True
-        self.reload_timer.start()
+        if self.isUserVisible():
+            # restarted by every commit: a burst of commits results in a single refresh
+            self.reload_timer.start()
+        else:
+            self._stale = True
 
     def _on_reload_timeout(self) -> None:
         if not self._active:
@@ -537,6 +543,10 @@ class DockProjectDashboard(QgsDockWidget, FORM_CLASS):
         """Collect the statistics, run the SQL checks and update every widget."""
         if not self._active:
             return
+        if self.reload_timer.isActive():
+            # the pending delayed refresh is made redundant by this one, but it also reconnects the layers
+            self.reload_timer.stop()
+            self._connect_layers()
         try:
             stats = self.repo.collect()
             sql_results = self.checker.run_sql_checks()
@@ -717,15 +727,25 @@ class DockProjectDashboard(QgsDockWidget, FORM_CLASS):
 
     def _status_rows(self, stats: ProjectStats) -> list[tuple[str, str]]:
         dash = "–"
-        up_to_date = stats.project_version == __base_version__
         return [
             (self.tr("Project version"), stats.project_version or dash),
             (self.tr("Plugin version"), stats.plugin_version or dash),
             (self.tr("Database version"), stats.db_version or dash),
             (self.tr("Last structure update"), stats.last_update or dash),
             (self.tr("Database last modified"), stats.db_modified or dash),
-            (self.tr("Project status"), self.tr("Up to date") if up_to_date else self.tr("Update available")),
+            (self.tr("Project status"), self._project_status_text(stats.project_version) or dash),
         ]
+
+    def _project_status_text(self, project_version: str | None) -> str:
+        """Status of the project structure; the dashboard is only active on projects that need no update."""
+        if not project_version:
+            return ""
+        if project_version == __base_version__:
+            return self.tr("Up to date")
+        with contextlib.suppress(InvalidVersion):
+            if is_version_older(__base_version__, project_version):
+                return self.tr("Saved with a newer plugin version")
+        return ""
 
     def _metadata_rows(self, stats: ProjectStats) -> list[tuple[str, str]]:
         """Main filled fields of the metadata record, in display order."""

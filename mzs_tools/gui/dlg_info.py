@@ -76,11 +76,8 @@ class DlgPluginInfo(QDialog, FORM_CLASS):
             .replace("[[Contacts]]", f"<b>{__email__}</b>")
         )
 
-        # https://doc.qt.io/qt-6/qt.html#TextFormat-enum
-        self.markdown_available = hasattr(Qt, "MarkdownText")  # "MarkdownText" in dir(Qt)
-        if self.markdown_available:
-            self.label_credits.setTextFormat(Qt.TextFormat.MarkdownText)
-            self.label_changelog.setTextFormat(Qt.TextFormat.MarkdownText)
+        self.label_credits.setTextFormat(Qt.TextFormat.MarkdownText)
+        self.label_changelog.setTextFormat(Qt.TextFormat.MarkdownText)
 
         self.load_and_set_text("LICENSE", self.label_license)
         self.load_and_set_text("CREDITS.md", self.label_credits)
@@ -99,21 +96,21 @@ class DlgPluginInfo(QDialog, FORM_CLASS):
             file_path = DIR_PLUGIN_ROOT / filename
             if not file_path.exists():
                 self.log(f"File not found: {file_path}", log_level=2)
-                label.setText(self.tr(f"File not found: {filename}"))
+                label.setText(self.tr("File not found: {}").format(filename))
                 return
 
             with open(file_path, encoding="utf-8") as f:
                 text = f.read()
-                if self.markdown_available and filename.endswith(".md"):
+                if filename.endswith(".md"):
                     text = self.replace_headings(text)
                 label.setText(text)
 
         except UnicodeDecodeError as e:
             self.log(f"Encoding error reading {filename}: {e}", log_level=1)
-            label.setText(self.tr(f"Error reading file: {filename}"))
+            label.setText(self.tr("Error reading file: {}").format(filename))
         except Exception as e:
             self.log(f"Error loading {filename}: {e}", log_level=1)
-            label.setText(self.tr(f"Error loading file: {filename}"))
+            label.setText(self.tr("Error loading file: {}").format(filename))
 
     def replace_headings(self, text: str) -> str:
         """Replace heading levels in markdown text to make them smaller for dialog display.
@@ -133,6 +130,7 @@ class DlgPluginInfo(QDialog, FORM_CLASS):
 
     def showEvent(self, e) -> None:
         """Handle show event to update version information."""
+        super().showEvent(e)
         try:
             plugin_metadata = self.get_plugin_metadata("MzSTools")
             version_installed = __version__

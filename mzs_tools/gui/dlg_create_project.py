@@ -65,6 +65,7 @@ class DlgCreateProject(QDialog, FORM_CLASS):
         self.output_dir_widget.lineEdit().textChanged.connect(self.validate_input)
 
     def showEvent(self, e):
+        super().showEvent(e)
         self.clear_fields()
         self.ok_button.setEnabled(False)
 

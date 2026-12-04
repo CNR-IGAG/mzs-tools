@@ -194,6 +194,34 @@ def test_meta_srs_check(prj_manager, checker):
     assert [item.label for item in result.items] == ["srs_dati = 4326"]
 
 
+def _add_second_municipality_metadata(prj_manager, **overrides) -> None:
+    """Copy the metadata record of the project as the record of a second municipality."""
+    columns = [row[1] for row in prj_manager.db.execute_query("PRAGMA table_info(metadati)") if row[1] != "pkuid"]
+    selected = ", ".join(f"'{overrides[c]}'" if c in overrides else (f'"{c}"') for c in columns)
+    prj_manager.db.execute_update(
+        f"INSERT INTO metadati ({', '.join(columns)}) SELECT {selected} FROM metadati LIMIT 1"  # nosec B608
+    )
+
+
+def test_metadata_checks_cover_every_municipality(prj_manager, checker):
+    first_id = prj_manager.db.execute_query("SELECT id_metadato FROM metadati", fetch_mode="value")
+    _add_second_municipality_metadata(prj_manager, id_metadato="057002M1", srs_dati="4326", keywords="")
+    results = _by_id(checker.run_sql_checks())
+
+    # the fields of the second record are checked, and reported with its id
+    labels = {item.label for item in results["META_FIELDS"].items}
+    assert "057002M1: keywords" in labels
+    assert {f"{first_id}: {name}" for name in META_FIELDS_MISSING} <= labels
+    assert "057002M1: srs_dati" not in labels
+
+    assert results["META_SRS"].status == "fail"
+    assert [item.label for item in results["META_SRS"].items] == ["057002M1: srs_dati = 4326"]
+
+    stats = ProjectStatsRepository(prj_manager).collect()
+    assert stats.metadata_required == 2 * len(META_REQUIRED_FIELDS)
+    assert stats.metadata_filled == 2 * len(META_REQUIRED_FIELDS) - 2 * len(META_FIELDS_MISSING) - 1
+
+
 def test_geometry_checks(prj_manager, checker):
     from mzs_tools.gui.project_dashboard.geometry_checks import create_geometry_checks_task
 

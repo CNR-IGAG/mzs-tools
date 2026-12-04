@@ -18,6 +18,7 @@
 # -----------------------------------------------------------------------------
 
 import pytest
+from qgis.PyQt.QtCore import Qt
 
 from mzs_tools.__about__ import __version__
 from mzs_tools.gui.dlg_info import DlgPluginInfo
@@ -29,7 +30,6 @@ def test_dlg_info_gui(qtbot, gui_timeout):
     dialog = DlgPluginInfo()
     qtbot.addWidget(dialog)
     assert dialog is not None
-    assert dialog.markdown_available is not None
     assert dialog.label_info is not None
     assert dialog.label_license is not None
     assert dialog.label_credits is not None
@@ -38,9 +38,8 @@ def test_dlg_info_gui(qtbot, gui_timeout):
     assert dialog.button_github is not None
     assert dialog.buttonBox is not None
 
-    if dialog.markdown_available:
-        assert dialog.label_credits.textFormat() == 3
-        assert dialog.label_changelog.textFormat() == 3
+    assert dialog.label_credits.textFormat() == Qt.TextFormat.MarkdownText
+    assert dialog.label_changelog.textFormat() == Qt.TextFormat.MarkdownText
 
     dialog.show()
 

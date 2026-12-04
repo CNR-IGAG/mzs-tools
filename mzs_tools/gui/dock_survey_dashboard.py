@@ -123,6 +123,9 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
         self._curves_dirty = False
         self._log_data: SurveyLogData | None = None
         self._layer_connections: list[tuple[QgsVectorLayer, str, object]] = []
+        # issues computed since the last data reload: searching only filters the sites, it never recomputes them
+        self._site_issues_cache: dict[tuple[str, str], dict] = {}
+        self._survey_issues_cache: dict[NodeRef, list] = {}
         self._tracked_layer_ids: set[str] = set()
         self._project_connected = False
         self._capture_tool: SiteCaptureTool | None = None
@@ -214,11 +217,17 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
         self.radio_puntuali.toggled.connect(self._on_kind_changed)
         self.search_edit.textChanged.connect(self._on_search_changed)
 
-        # delayed reload (external edits, search)
+        # delayed reload (external edits)
         self.reload_timer = QTimer(self)
         self.reload_timer.setSingleShot(True)
         self.reload_timer.setInterval(300)
         self.reload_timer.timeout.connect(self._on_reload_timeout)
+
+        # delayed filtering of the site list (search)
+        self.search_timer = QTimer(self)
+        self.search_timer.setSingleShot(True)
+        self.search_timer.setInterval(300)
+        self.search_timer.timeout.connect(self._on_search_timeout)
 
         self.dockWidgetContents.setEnabled(False)
         self._clear_detail()
@@ -253,6 +262,7 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
         """Stop reloading, empty the tree and disable the contents until a usable MzS project is opened."""
         self._active = False
         self.reload_timer.stop()
+        self.search_timer.stop()
         self._loading = True
         try:
             self.tree_model.removeRows(0, self.tree_model.rowCount())
@@ -272,6 +282,7 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
     def cleanup(self) -> None:
         """Disconnect from all signals; called when the plugin is unloaded."""
         self.reload_timer.stop()
+        self.search_timer.stop()
         self._end_capture()
         self._disconnect_layers()
         if self._project_connected:
@@ -435,11 +446,15 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
 
     def _set_site_issues(self, detail_item: QStandardItem, kind: str, site_id: str) -> None:
         """Flag a site whose surveys have issues, listing them in the tooltip."""
-        try:
-            site_issues = self.repo.site_issues(kind, site_id)  # type: ignore[arg-type]
-        except Exception as exc:  # noqa: BLE001 - a broken site must not prevent loading the tree
-            self.log(f"Cannot check site {site_id}: {exc}", log_level=1)
-            return
+        key = (kind, site_id)
+        site_issues = self._site_issues_cache.get(key)
+        if site_issues is None:
+            try:
+                site_issues = self.repo.site_issues(kind, site_id)  # type: ignore[arg-type]
+            except Exception as exc:  # noqa: BLE001 - a broken site must not prevent loading the tree
+                self.log(f"Cannot check site {site_id}: {exc}", log_level=1)
+                return
+            self._site_issues_cache[key] = site_issues
         if site_issues:
             detail_item.setIcon(self._icon("mIconWarning.svg"))
             detail_item.setToolTip(
@@ -451,11 +466,14 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
             )
 
     def _set_survey_issues(self, detail_item: QStandardItem, survey_ref: NodeRef) -> None:
-        try:
-            issues = self.repo.indagine_issues(survey_ref)
-        except Exception as exc:  # noqa: BLE001 - a broken survey must not prevent loading the tree
-            self.log(f"Cannot check survey {survey_ref}: {exc}", log_level=1)
-            return
+        issues = self._survey_issues_cache.get(survey_ref)
+        if issues is None:
+            try:
+                issues = self.repo.indagine_issues(survey_ref)
+            except Exception as exc:  # noqa: BLE001 - a broken survey must not prevent loading the tree
+                self.log(f"Cannot check survey {survey_ref}: {exc}", log_level=1)
+                return
+            self._survey_issues_cache[survey_ref] = issues
         if issues:
             detail_item.setIcon(self._icon("mIconWarning.svg"))
             detail_item.setToolTip("\n".join(format_issue(issue) for issue in issues))
@@ -581,12 +599,16 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
                 expanded.add(item.data(ROLE_REF).pkuid)
         return expanded
 
-    def _reload(self, select=_KEEP, refresh_editor: bool = False) -> None:
+    def _reload(self, select=_KEEP, refresh_editor: bool = False, refresh_data: bool = True) -> None:
         """Rebuild the tree, keeping (or setting) the selection.
 
-        With unsaved edits or a draft in the editor, the editor is left untouched unless refresh_editor is set."""
+        With unsaved edits or a draft in the editor, the editor is left untouched unless refresh_editor is set.
+        refresh_data=False reuses the issues computed by the previous reload (the data did not change)."""
         if not self._active:
             return
+        if refresh_data:
+            self._site_issues_cache.clear()
+            self._survey_issues_cache.clear()
         keep_editor = not refresh_editor and (
             self._draft_table is not None or (self.editor is not None and self.editor.is_dirty()) or self._curves_dirty
         )
@@ -621,7 +643,10 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
         self._reload(select=None, refresh_editor=True)
 
     def _on_search_changed(self, _text: str) -> None:
-        self.reload_timer.start()
+        self.search_timer.start()
+
+    def _on_search_timeout(self) -> None:
+        self._reload(refresh_data=False)
 
     # ------------------------------------------------------------------ detail panel
 

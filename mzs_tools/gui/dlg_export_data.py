@@ -141,7 +141,7 @@ class DlgExportData(QDialog, FORM_CLASS):
             self.radio_button_mdb.setToolTip(error_msg)
         except JVMError as e:
             self.log(f"{e}", log_level=1)
-            self.label_mdb_msg.setText(f"[{e} - check your Java JVM installation]")
+            self.label_mdb_msg.setText(self.tr("[{} - check your Java JVM installation]").format(e))
         except Exception as e:
             self.log(f"{e}", log_level=2)
             self.label_mdb_msg.setText(self.tr("[Connection failed]"))

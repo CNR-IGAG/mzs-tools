@@ -78,7 +78,7 @@ class DlgLoadOgcServices(QDialog, FORM_CLASS):
             regional_wms=regional_wms, webms_wms=webms_wms, webms_wfs=webms_wfs, geo_ispra=geo_ispra
         )
 
-        self.log(f"OGC services added to '{root_layer_group}' group", log_level=3, push=True)
+        self.log(self.tr("OGC services added to '{}' group").format(root_layer_group), log_level=3, push=True)
 
     def tr(self, message: str) -> str:
         return QCoreApplication.translate(self.__class__.__name__, message)
