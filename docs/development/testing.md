@@ -231,18 +231,31 @@ To run QGIS itself (not the tests) in a container, with the plugin mounted, see 
 
 ### Windows environment with Docker
 
-A Windows virtual machine can be run with a [Dockur](https://github.com/dockur/windows) container, for example to test the plugin on Windows:
+A Windows 11 virtual machine runs in a [Dockur](https://github.com/dockur/windows) container (`docker/dockur-win11.yml`, needs KVM), both to try the plugin in QGIS on Windows and to run the test suite there:
 
 ```bash
-# modify paths in the docker compose file for the VM storage and ISO images as needed
-cd docker
-docker compose -f dockur-win11.yml up -d
-# wait for the VM to boot (check logs with "docker compose -f dockur-win11.yml logs -f")
-# use an RDP client to connect to the Windows VM
+# first start: unattended installation of Windows, then docker/oem/install.bat installs QGIS (OSGeo4W packages
+# qgis-ltr and qgis in C:\OSGeo4W), a JRE and an OpenSSH server; about an hour, visible on http://127.0.0.1:8006
+# WIN_ISO is optional (without it Dockur downloads Windows) and only used by the installation
+WIN_ISO=/path/to/Win11_24H2_Italian_x64.iso just win-up
 
-# after use, stop the VM
-docker compose -f dockur-win11.yml down
+# run the tests: QGIS "qgis-ltr" (default), "qgis" (latest) or "all", extra arguments are passed to pytest
+just test-windows
+just test-windows qgis tests/unit
+
+# shell in the VM (cmd.exe), e.g. to read the provisioning log
+just win-ssh "type C:\OEM\install.log"
+
+# stop the VM (the disk is kept in docker/win11; delete it to reinstall)
+just win-down
 ```
+
+How it works:
+
+- `just win-up` creates an SSH key in `docker/.win11-ssh` and copies its public part to `docker/oem/authorized_keys`, which the provisioning installs for the VM user (`qgis`). The SSH server accepts only key authentication and is published on `127.0.0.1:2222`; the VM gets a new host key at each installation, so host key checking is disabled for it.
+- `just test-windows` waits until SSH is reachable, copies the working tree (tracked and untracked files, not the ignored ones) to `C:\mzs-tools` together with the testing dependencies exported from `uv.lock`, then runs `tests\run_windows_tests.bat`. It installs the dependencies with pip in the Python user site of `C:\mzs-tools-deps\<package>` (`PYTHONUSERBASE`; only when they change: the OSGeo4W environment scripts clear `PYTHONPATH`) and runs `python -m pytest` through the OSGeo4W launcher `python-qgis[-ltr].bat`, which sets up the QGIS environment, with the same environment variables as the Tester workflow.
+- The host home directory is shared with the VM (drive `Z:`, `\\host.lan\Data`); the provisioning links `Z:\GIT\mzs-tools\mzs_tools` in the QGIS 3 and QGIS 4 profiles, to try the plugin from an RDP session (user `qgis`, password `qgis`). Adapt the path to your checkout.
+- Tests using the Access database (Java) print `Windows fatal exception: access violation` with thread stacks: the JVM uses access violations internally and handles them, pytest's `faulthandler` reports them anyway. They are harmless when the tests pass.
 
 ### Temporary files and disk space
 

@@ -136,3 +136,8 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Windows VM (docker/dockur-win11.yml): disk, SSH key of `just win-up`
+docker/win11/
+docker/.win11-ssh/
+docker/oem/authorized_keys

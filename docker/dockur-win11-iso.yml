@@ -1,0 +1,6 @@
+# Install Windows from a local ISO instead of downloading it (used by `just win-up` when WIN_ISO is set).
+# Only the first start (installation) uses it.
+services:
+  windows:
+    volumes:
+      - ${WIN_ISO:?set WIN_ISO to the path of a Windows ISO}:/custom.iso:ro

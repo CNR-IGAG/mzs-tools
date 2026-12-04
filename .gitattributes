@@ -1,3 +1,5 @@
 # translation sources are not needed at runtime (compiled .qm files are kept); "**/" also matches the plugin directory when renamed to MzSTools for releases
 **/i18n/*.ts export-ignore
 **/mzs_tools.pro export-ignore
+# cmd.exe needs CRLF line endings (labels)
+*.bat text eol=crlf

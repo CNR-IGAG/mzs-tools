@@ -167,6 +167,74 @@ test-docker IMAGE="stable-resolute" *PYTEST_ARGS:
         exit 1
     fi
 
+WIN_COMPOSE := "docker compose -f docker/dockur-win11.yml"
+WIN_SSH_KEY := "docker/.win11-ssh/id_ed25519"
+WIN_SSH := "ssh -i " + WIN_SSH_KEY + " -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR qgis@127.0.0.1"
+
+# The first start installs Windows (from the ISO in WIN_ISO, if set, e.g. WIN_ISO=~/Win11_24H2_Italian_x64.iso just win-up),
+# QGIS, a JRE and an OpenSSH server (C:\OEM\install.bat), about an hour: follow it on http://127.0.0.1:8006
+# Start the Windows VM of docker/dockur-win11.yml
+win-up:
+    #!/bin/bash
+    set -euo pipefail
+    # SSH key of the VM, installed by docker/oem/install.bat
+    if [ ! -f "{{ WIN_SSH_KEY }}" ]; then
+        mkdir -p "$(dirname "{{ WIN_SSH_KEY }}")"
+        ssh-keygen -q -t ed25519 -N "" -C mzs-tools-win11 -f "{{ WIN_SSH_KEY }}"
+    fi
+    cp "{{ WIN_SSH_KEY }}.pub" docker/oem/authorized_keys
+    if [ -n "${WIN_ISO:-}" ]; then
+        {{ WIN_COMPOSE }} -f docker/dockur-win11-iso.yml up -d
+    else
+        {{ WIN_COMPOSE }} up -d
+    fi
+
+# Stop the Windows VM
+win-down:
+    {{ WIN_COMPOSE }} down
+
+# Open a shell (cmd.exe) in the Windows VM, or run a command: just win-ssh "type C:\OEM\install.log"
+win-ssh *COMMAND:
+    {{ WIN_SSH }} {{ if COMMAND == "" { "" } else { quote(COMMAND) } }}
+
+# The working tree is copied to the VM. Extra arguments are passed to pytest, e.g.: just test-windows qgis tests/unit
+# Run the test suite in the Windows VM (see win-up) with the OSGeo4W package "qgis-ltr", "qgis" (latest) or "all"
+test-windows QGIS="qgis-ltr" *PYTEST_ARGS:
+    #!/bin/bash
+    set -uo pipefail
+    SSH="{{ WIN_SSH }} -o BatchMode=yes -o ConnectTimeout=10"
+    # SSH is available when the VM has booted; on the first start, after Windows and QGIS have been installed
+    DEADLINE=$((SECONDS + ${WIN_WAIT_MINUTES:-120} * 60))
+    until $SSH "exit 0" 2>/dev/null; do
+        if [ $SECONDS -ge $DEADLINE ]; then
+            echo "Windows VM not reachable with SSH: is it running (just win-up)? Installation log: C:\\OEM\\install.log"
+            exit 1
+        fi
+        echo "waiting for the Windows VM..."
+        sleep 30
+    done
+
+    # working tree (tracked and untracked files, not the ignored ones) and the locked testing dependencies
+    TMP_DIR=$(mktemp -d)
+    trap 'rm -rf "$TMP_DIR"' EXIT
+    uv export --quiet --locked --only-group testing --no-hashes --no-emit-project --format requirements-txt \
+        -o "$TMP_DIR/requirements-windows.txt" || exit 1
+    git ls-files -z -co --exclude-standard > "$TMP_DIR/files"
+    tar -cf - --ignore-failed-read --null -T "$TMP_DIR/files" -C "$TMP_DIR" requirements-windows.txt 2>/dev/null \
+        | $SSH '(if exist C:\mzs-tools rmdir /s /q C:\mzs-tools) & mkdir C:\mzs-tools && tar -xf - -C C:/mzs-tools' \
+        || { echo "copy of the working tree to the Windows VM failed"; exit 1; }
+
+    if [ "{{ QGIS }}" = "all" ]; then PACKAGES="qgis-ltr qgis"; else PACKAGES="{{ QGIS }}"; fi
+    FAILED=""
+    for PACKAGE in $PACKAGES; do
+        echo ">>> Windows, OSGeo4W $PACKAGE"
+        $SSH "set QGIS_PACKAGE=$PACKAGE&& C:\mzs-tools\tests\run_windows_tests.bat {{ PYTEST_ARGS }}" || FAILED="$FAILED $PACKAGE"
+    done
+    if [ -n "$FAILED" ]; then
+        echo "test-windows FAILED for:$FAILED"
+        exit 1
+    fi
+
 # Run the GitHub "Tester" workflow locally with act, for one matrix entry (e.g. "stable-resolute", "3.44-noble") or "all"
 test-act QGIS_VERSION="stable-resolute":
     #!/bin/bash

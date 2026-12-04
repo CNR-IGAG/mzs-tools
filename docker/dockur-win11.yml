@@ -19,9 +19,10 @@ services:
       - 8006:8006
       - 3389:3389/tcp
       - 3389:3389/udp
+      - 127.0.0.1:2222:22  # OpenSSH server of the VM, used by `just test-windows`
     volumes:
       - ./win11:/storage
-      # - ./Win11_25H2_Italian_x64.iso:/boot.iso  # skip download and use custom ISO
+      # local ISO: `WIN_ISO=/path/to/windows.iso just win-up` (adds dockur-win11-iso.yml)
       -  ./oem:/oem  # OEM folder for unattended installation
       - ~/:/shared  # share home folder
     restart: unless-stopped
