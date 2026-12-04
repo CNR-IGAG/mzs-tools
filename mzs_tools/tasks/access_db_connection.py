@@ -17,9 +17,12 @@
 # along with MzS Tools.  If not, see <https://www.gnu.org/licenses/>.
 # -----------------------------------------------------------------------------
 
+import glob
 import platform
 import re
 import subprocess
+from collections.abc import Sequence
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
@@ -40,6 +43,197 @@ try:
     from jpype.types import *  # type: ignore # noqa: F403
 except ImportError:
     EXT_LIBS_LOADED = False
+
+
+@dataclass(frozen=True)
+class _InsertSpec:
+    """An MDB table written by AccessDbConnection: rows are sequences ordered as `columns`."""
+
+    table: str
+    columns: tuple[str, ...]
+    id_index: int  # index of the column identifying a row in the error reports
+    date_columns: tuple[str, ...] = ()
+    float_columns: tuple[str, ...] = ()
+
+
+_SITI_PUNTUALI = _InsertSpec(
+    "Sito_Puntuale",
+    (
+        "pkey_spu",
+        "ID_SPU",
+        "ubicazione_prov",
+        "ubicazione_com",
+        "indirizzo",
+        "coord_X",
+        "coord_Y",
+        "mod_identcoord",
+        "desc_modcoord",
+        "quota_slm",
+        "modo_quota",
+        "data_sito",
+        "note_sito",
+    ),
+    id_index=1,
+    date_columns=("data_sito",),
+)
+_INDAGINI_PUNTUALI = _InsertSpec(
+    "Indagini_Puntuali",
+    (
+        "pkey_spu",
+        "pkey_indpu",
+        "classe_ind",
+        "tipo_ind",
+        "ID_INDPU",
+        "id_indpuex",
+        "arch_ex",
+        "note_ind",
+        "prof_top",
+        "prof_bot",
+        "spessore",
+        "quota_slm_top",
+        "quota_slm_bot",
+        "data_ind",
+        "doc_pag",
+        "doc_ind",
+    ),
+    id_index=4,
+    date_columns=("data_ind",),
+)
+_PARAMETRI_PUNTUALI = _InsertSpec(
+    "Parametri_Puntuali",
+    (
+        "pkey_indpu",
+        "pkey_parpu",
+        "tipo_parpu",
+        "ID_PARPU",
+        "prof_top",
+        "prof_bot",
+        "spessore",
+        "quota_slm_top",
+        "quota_slm_bot",
+        "valore",
+        "attend_mis",
+        "tab_curve",
+        "note_par",
+        "data_par",
+    ),
+    id_index=3,
+    date_columns=("data_par",),
+)
+_CURVE = _InsertSpec("Curve", ("pkey_parpu", "pkey_curve", "cond_curve", "varx", "vary"), id_index=1)
+_SITI_LINEARI = _InsertSpec(
+    "Sito_Lineare",
+    (
+        "pkey_sln",
+        "ID_SLN",
+        "ubicazione_prov",
+        "ubicazione_com",
+        "Acoord_X",
+        "Acoord_Y",
+        "Bcoord_X",
+        "Bcoord_Y",
+        "mod_identcoord",
+        "desc_modcoord",
+        "Aquota",
+        "Bquota",
+        "data_sito",
+        "note_sito",
+    ),
+    id_index=1,
+    date_columns=("data_sito",),
+)
+_INDAGINI_LINEARI = _InsertSpec(
+    "Indagini_Lineari",
+    (
+        "pkey_sln",
+        "pkey_indln",
+        "classe_ind",
+        "tipo_ind",
+        "ID_INDLN",
+        "id_indlnex",
+        "arch_ex",
+        "note_indln",
+        "data_ind",
+        "doc_pag",
+        "doc_ind",
+    ),
+    id_index=4,
+    date_columns=("data_ind",),
+)
+_PARAMETRI_LINEARI = _InsertSpec(
+    "Parametri_Lineari",
+    (
+        "pkey_indln",
+        "pkey_parln",
+        "tipo_parln",
+        "ID_PARLN",
+        "prof_top",
+        "prof_bot",
+        "spessore",
+        "quota_slm_top",
+        "quota_slm_bot",
+        "valore",
+        "attend_mis",
+        "note_par",
+        "data_par",
+    ),
+    id_index=3,
+    date_columns=("data_par",),
+)
+_METADATI = _InsertSpec(
+    "Metadati",
+    (
+        "id_metadato",
+        "liv_gerarchico",
+        "resp_metadato_nome",
+        "resp_metadato_email",
+        "resp_metadato_sito",
+        "data_metadato",
+        "srs_dati",
+        "proprieta_dato_nome",
+        "proprieta_dato_email",
+        "proprieta_dato_sito",
+        "data_dato",
+        "ruolo",
+        "desc_dato",
+        "formato",
+        "tipo_dato",
+        "contatto_dato_nome",
+        "contatto_dato_email",
+        "contatto_dato_sito",
+        "keywords",
+        "keywords_inspire",
+        "limitazione",
+        "vincoli_accesso",
+        "vincoli_fruibilita",
+        "vincoli_sicurezza",
+        "scala",
+        "categoria_iso",
+        "estensione_ovest",
+        "estensione_est",
+        "estensione_sud",
+        "estensione_nord",
+        "formato_dati",
+        "distributore_dato_nome",
+        "distributore_dato_telefono",
+        "distributore_dato_email",
+        "distributore_dato_sito",
+        "url_accesso_dato",
+        "funzione_accesso_dato",
+        "precisione",
+        "genealogia",
+    ),
+    id_index=0,
+    date_columns=("data_metadato", "data_dato"),
+    float_columns=("precisione",),
+)
+
+
+def find_latest_java(pattern: str) -> str | None:
+    """Return the last match, in reverse alphabetical order (the latest version), of an absolute glob pattern."""
+    # Path().glob() does not support absolute patterns
+    matches = sorted(glob.glob(pattern), reverse=True)  # noqa: PTH207
+    return matches[0] if matches else None
 
 
 class AccessDbConnection:
@@ -132,13 +326,10 @@ class AccessDbConnection:
                 ]
 
                 for path_pattern in common_java_paths:
-                    matches = sorted(Path().glob(path_pattern), reverse=True)
-                    for match in matches:
-                        if match.is_file():
-                            java_executables_to_try.append(str(match))
-                            self.log(f"Found Java at common installation path: {match}", log_level=4)
-                            break  # Only add the first (latest) match from each pattern
-                    if java_executables_to_try:
+                    match = find_latest_java(path_pattern)
+                    if match and Path(match).is_file():
+                        java_executables_to_try.append(match)
+                        self.log(f"Found Java at common installation path: {match}", log_level=4)
                         break  # Stop searching once we find a Java installation
 
             # Finally, try system java command as last resort
@@ -295,9 +486,12 @@ class AccessDbConnection:
             # can import only when the JVM is running
             from net.ucanaccess.exception import AuthenticationException  # type: ignore
 
+            if not hasattr(e, "getCause"):
+                # not a Java exception
+                raise
+
             self.log(f"{e} - {e.getMessage()}", log_level=4)  # type: ignore
             self.log(f"cause: {e.getCause()}", log_level=4)  # type: ignore
-            # self.log(f"getErrorCode: {e.getErrorCode()}", log_level=4)
 
             if isinstance(e.getCause(), AuthenticationException):  # type: ignore
                 raise MdbAuthError("Invalid password") from e
@@ -404,486 +598,75 @@ class AccessDbConnection:
             self.log(f"Unable to parse float value '{float_value}' - setting to NULL", log_level=1)
             return None
 
-    def get_sito_puntuale_data(self):
-        field_names = [
-            "pkey_spu",
-            "ubicazione_prov",
-            "ubicazione_com",
-            "ID_SPU",
-            "indirizzo",
-            "coord_X",
-            "coord_Y",
-            "mod_identcoord",
-            "desc_modcoord",
-            "modo_quota",
-            "data_sito",
-            "note_sito",
-            "quota_slm",
+    def get_table_data(self, table: str, columns: Sequence[str]) -> list[dict[str, str]]:
+        """Read the `columns` of all the rows of `table`, as strings ("" for NULL)."""
+        # identifiers come from constants of the callers
+        query = f"SELECT {', '.join(f'[{column}]' for column in columns)} FROM [{table}]"  # noqa: S608  # nosec B608
+        return [
+            {column: "" if value is None else str(value) for column, value in zip(columns, row, strict=True)}
+            for row in self.execute(query)
         ]
-        query = """SELECT [pkey_spu], [ubicazione_prov], [ubicazione_com], ID_SPU, [indirizzo], [coord_X], [coord_Y],
-                   [mod_identcoord], [desc_modcoord], [modo_quota], [data_sito], [note_sito], [quota_slm] FROM [Sito_Puntuale]"""
-        data = self.execute(query)
-        return {
-            row[3]: {
-                field_name: str(value) if str(value) != "None" else ""
-                for field_name, value in zip(field_names, row, strict=False)
-            }
-            for row in data
-        }
 
-    def get_sito_lineare_data(self):
-        field_names = [
-            "pkey_sln",
-            "ubicazione_prov",
-            "ubicazione_com",
-            "ID_SLN",
-            "Acoord_X",
-            "Acoord_Y",
-            "Bcoord_X",
-            "Bcoord_Y",
-            "mod_identcoord",
-            "desc_modcoord",
-            "data_sito",
-            "note_sito",
-            "Aquota",
-            "Bquota",
-        ]
-        query = """SELECT [pkey_sln], [ubicazione_prov], [ubicazione_com], ID_SLN, [Acoord_X], [Acoord_Y], [Bcoord_X],
-                [Bcoord_Y], [mod_identcoord], [desc_modcoord], [data_sito], [note_sito], [Aquota], [Bquota] FROM
-                [Sito_Lineare]"""
-        data = self.execute(query)
-        return {
-            row[3]: {
-                field_name: str(value) if str(value) != "None" else ""
-                for field_name, value in zip(field_names, row, strict=False)
-            }
-            for row in data
-        }
+    def _insert_rows(self, spec: _InsertSpec, data) -> list[tuple]:
+        """Insert the rows (sequences ordered as `spec.columns`) with a single commit.
 
-    def get_indagini_puntuali_data(self):
-        field_names = [
-            "pkey_spu",
-            "pkey_indpu",
-            "classe_ind",
-            "tipo_ind",
-            "ID_INDPU",
-            "id_indpuex",
-            "arch_ex",
-            "note_ind",
-            "prof_top",
-            "prof_bot",
-            "spessore",
-            "quota_slm_top",
-            "quota_slm_bot",
-            "data_ind",
-            "doc_pag",
-            "doc_ind",
-        ]
-        query = """SELECT [pkey_spu], [pkey_indpu], [classe_ind], [tipo_ind], ID_INDPU, [id_indpuex], [arch_ex],
-                   [note_ind], [prof_top], [prof_bot], [spessore], [quota_slm_top], [quota_slm_bot], [data_ind],
-                   [doc_pag], [doc_ind] FROM [Indagini_Puntuali]"""
-        data = self.execute(query)
-        return {
-            (row[0], row[4]): {
-                field_name: str(value) if str(value) != "None" else ""
-                for field_name, value in zip(field_names, row, strict=False)
-            }
-            for row in data
-        }
+        UCanAccess rewrites the .mdb file on every commit, so rows are committed in one batch.
 
-    def get_indagini_lineari_data(self):
-        field_names = [
-            "pkey_sln",
-            "pkey_indln",
-            "classe_ind",
-            "tipo_ind",
-            "ID_INDLN",
-            "id_indlnex",
-            "arch_ex",
-            "note_indln",
-            "data_ind",
-            "doc_pag",
-            "doc_ind",
-        ]
-        query = """SELECT [pkey_sln], [pkey_indln], [classe_ind], [tipo_ind], ID_INDLN, [id_indlnex], [arch_ex],
-                [note_indln], [data_ind], [doc_pag], [doc_ind] FROM [Indagini_Lineari]"""
-        data = self.execute(query)
-        return {
-            (row[0], row[4]): {
-                field_name: str(value) if str(value) != "None" else ""
-                for field_name, value in zip(field_names, row, strict=False)
-            }
-            for row in data
+        Returns:
+            a list of (id, exception) for the rows that could not be inserted.
+        """
+        columns = [f"[{column}]" for column in spec.columns]
+        sql = f"INSERT INTO [{spec.table}] ({', '.join(columns)}) VALUES({', '.join('?' * len(columns))})"  # noqa: S608  # nosec B608
+        transforms = {
+            **{spec.columns.index(column): self._validate_date for column in spec.date_columns},
+            **{spec.columns.index(column): self._validate_float for column in spec.float_columns},
         }
-
-    def get_parametri_puntuali_data(self):
-        field_names = [
-            "pkey_indpu",
-            "pkey_parpu",
-            "tipo_parpu",
-            "ID_PARPU",
-            "prof_top",
-            "prof_bot",
-            "spessore",
-            "quota_slm_top",
-            "quota_slm_bot",
-            "valore",
-            "attend_mis",
-            "tab_curve",
-            "note_par",
-            "data_par",
-        ]
-        query = """SELECT [pkey_indpu], [pkey_parpu], [tipo_parpu], ID_PARPU, [prof_top], [prof_bot], [spessore],
-                   [quota_slm_top], [quota_slm_bot], [valore], [attend_mis], [tab_curve], [note_par], [data_par]
-                   FROM [Parametri_Puntuali]"""
-        data = self.execute(query)
-        return {
-            (row[0], row[3]): {
-                field_name: str(value) if str(value) != "None" else ""
-                for field_name, value in zip(field_names, row, strict=False)
-            }
-            for row in data
-        }
-
-    def get_parametri_lineari_data(self):
-        field_names = [
-            "pkey_indln",
-            "pkey_parln",
-            "tipo_parln",
-            "ID_PARLN",
-            "prof_top",
-            "prof_bot",
-            "spessore",
-            "quota_slm_top",
-            "quota_slm_bot",
-            "valore",
-            "attend_mis",
-            "note_par",
-            "data_par",
-        ]
-        query = """SELECT [pkey_indln], [pkey_parln], [tipo_parln], ID_PARLN, [prof_top], [prof_bot], [spessore],
-                [quota_slm_top], [quota_slm_bot], [valore], [attend_mis], [note_par], [data_par]
-                   FROM [Parametri_Lineari]"""
-        data = self.execute(query)
-        return {
-            (row[0], row[3]): {
-                field_name: str(value) if str(value) != "None" else ""
-                for field_name, value in zip(field_names, row, strict=False)
-            }
-            for row in data
-        }
-
-    def get_curve_data(self):
-        field_names = [
-            "pkey_parpu",
-            "pkey_curve",
-            "cond_curve",
-            "varx",
-            "vary",
-        ]
-        query = """SELECT [pkey_parpu], [pkey_curve], [cond_curve], [varx], [vary] FROM [Curve]"""
-        data = self.execute(query)
-        return {
-            (row[0], row[1]): {
-                field_name: str(value) if str(value) != "None" else ""
-                for field_name, value in zip(field_names, row, strict=False)
-            }
-            for row in data
-        }
+        insert_errors = []
+        for row in data:
+            try:
+                values = [transforms[i](row[i]) if i in transforms else row[i] for i in range(len(columns))]
+                self.cursor.execute(sql, values)
+            except Exception as e:
+                self.log(f"Error inserting in {spec.table} {row[spec.id_index]}: {row} - {e}", log_level=2)
+                insert_errors.append((row[spec.id_index], e))
+        try:
+            self.commit()
+        except Exception:
+            self.rollback()
+            raise
+        return insert_errors
 
     def insert_siti_puntuali(self, data):
         """Insert 'sito_puntuale' data into the database."""
-        insert_errors = []
-        for row in data:
-            try:
-                self.cursor.execute(
-                    """
-                    INSERT INTO [Sito_Puntuale] ([pkey_spu], ID_SPU, [ubicazione_prov], [ubicazione_com], [indirizzo],
-                    [coord_X], [coord_Y], [mod_identcoord], [desc_modcoord], [quota_slm], [modo_quota], [data_sito],
-                    [note_sito]) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        row[0],
-                        row[1],
-                        row[2],
-                        row[3],
-                        row[4],
-                        row[5],
-                        row[6],
-                        row[7],
-                        row[8],
-                        row[9],
-                        row[10],
-                        self._validate_date(row[11]),  # data_sito
-                        row[12],
-                    ),
-                )
-                self.commit()
-            except Exception as e:
-                self.log(f"Error inserting sito {row[1]}: {row} - {e}", log_level=2)
-                insert_errors.append((row[1], e))
-                continue
-        return insert_errors
+        return self._insert_rows(_SITI_PUNTUALI, data)
 
     def insert_indagini_puntuali(self, data):
         """Insert 'indagini_puntuali' data into the database."""
-        insert_errors = []
-        for row in data:
-            try:
-                self.cursor.execute(
-                    """
-                    INSERT INTO [Indagini_Puntuali] ([pkey_spu], [pkey_indpu], [classe_ind], [tipo_ind], ID_INDPU,
-                    [id_indpuex], [arch_ex], [note_ind], [prof_top], [prof_bot], [spessore], [quota_slm_top],
-                    [quota_slm_bot], [data_ind], [doc_pag], [doc_ind]) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-                    ?)""",
-                    (
-                        row[0],
-                        row[1],
-                        row[2],
-                        row[3],
-                        row[4],
-                        row[5],
-                        row[6],
-                        row[7],
-                        row[8],
-                        row[9],
-                        row[10],
-                        row[11],
-                        row[12],
-                        self._validate_date(row[13]),  # data_ind
-                        row[14],
-                        row[15],
-                    ),
-                )
-                self.commit()
-            except Exception as e:
-                self.log(f"Error inserting indagine {row[4]}: {row} - {e}", log_level=2)
-                insert_errors.append((row[4], e))
-                continue
-        return insert_errors
+        return self._insert_rows(_INDAGINI_PUNTUALI, data)
 
     def insert_parametri_puntuali(self, data):
         """Insert 'parametri_puntuali' data into the database."""
-        insert_errors = []
-        for row in data:
-            try:
-                self.cursor.execute(
-                    """
-                    INSERT INTO [Parametri_Puntuali] ([pkey_indpu], [pkey_parpu], [tipo_parpu], ID_PARPU, [prof_top],
-                    [prof_bot], [spessore], [quota_slm_top], [quota_slm_bot], [valore], [attend_mis], [tab_curve],
-                    [note_par], [data_par]) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                    (
-                        row[0],
-                        row[1],
-                        row[2],
-                        row[3],
-                        row[4],
-                        row[5],
-                        row[6],
-                        row[7],
-                        row[8],
-                        row[9],
-                        row[10],
-                        row[11],
-                        row[12],
-                        self._validate_date(row[13]),  # data_par
-                    ),
-                )
-                self.commit()
-            except Exception as e:
-                self.log(f"Error inserting parametro {row[3]}: {row} - {e}", log_level=2)
-                insert_errors.append((row[3], e))
-                continue
-        return insert_errors
+        return self._insert_rows(_PARAMETRI_PUNTUALI, data)
 
     def insert_curve(self, data):
         """Insert 'curve' data into the database."""
-        insert_errors = []
-        for row in data:
-            try:
-                self.cursor.execute(
-                    """
-                    INSERT INTO [Curve] ([pkey_parpu], [pkey_curve], [cond_curve], [varx], [vary]) VALUES(?, ?, ?, ?, ?)
-                    """,
-                    (
-                        row[0],
-                        row[1],
-                        row[2],
-                        row[3],
-                        row[4],
-                    ),
-                )
-                self.commit()
-            except Exception as e:
-                self.log(f"Error inserting curve {row[1]}: {row} - {e}", log_level=2)
-                insert_errors.append((row[1], e))
-                continue
-        return insert_errors
+        return self._insert_rows(_CURVE, data)
 
     def insert_siti_lineari(self, data):
         """Insert 'sito_lineare' data into the database."""
-        insert_errors = []
-        for row in data:
-            try:
-                self.cursor.execute(
-                    """
-                    INSERT INTO [Sito_Lineare] ([pkey_sln], ID_SLN, [ubicazione_prov], [ubicazione_com], [Acoord_X],
-                    [Acoord_Y], [Bcoord_X], [Bcoord_Y], [mod_identcoord], [desc_modcoord], [Aquota], [Bquota], [data_sito],
-                    [note_sito]) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        row[0],
-                        row[1],
-                        row[2],
-                        row[3],
-                        row[4],
-                        row[5],
-                        row[6],
-                        row[7],
-                        row[8],
-                        row[9],
-                        row[10],
-                        row[11],
-                        self._validate_date(row[12]),  # data_sito
-                        row[13],
-                    ),
-                )
-                self.commit()
-            except Exception as e:
-                self.log(f"Error inserting sito {row[1]}: {row} - {e}", log_level=2)
-                insert_errors.append((row[1], e))
-                continue
-        return insert_errors
+        return self._insert_rows(_SITI_LINEARI, data)
 
     def insert_indagini_lineari(self, data):
         """Insert 'indagini_lineari' data into the database."""
-        insert_errors = []
-        for row in data:
-            try:
-                self.cursor.execute(
-                    """
-                    INSERT INTO [Indagini_Lineari] ([pkey_sln], [pkey_indln], [classe_ind], [tipo_ind], ID_INDLN,
-                    [id_indlnex], [arch_ex], [note_indln], [data_ind], [doc_pag], [doc_ind]) VALUES(?, ?, ?, ?, ?, ?, ?,
-                    ?, ?, ?, ?)""",
-                    (
-                        row[0],
-                        row[1],
-                        row[2],
-                        row[3],
-                        row[4],
-                        row[5],
-                        row[6],
-                        row[7],
-                        self._validate_date(row[8]),  # data_ind
-                        row[9],
-                        row[10],
-                    ),
-                )
-                self.commit()
-            except Exception as e:
-                self.log(f"Error inserting indagine {row[4]}: {row} - {e}", log_level=2)
-                insert_errors.append((row[4], e))
-                continue
-        return insert_errors
+        return self._insert_rows(_INDAGINI_LINEARI, data)
 
     def insert_parametri_lineari(self, data):
         """Insert 'parametri_lineari' data into the database."""
-        insert_errors = []
-        for row in data:
-            try:
-                self.cursor.execute(
-                    """
-                    INSERT INTO [Parametri_Lineari] ([pkey_indln], [pkey_parln], [tipo_parln], ID_PARLN, [prof_top],
-                    [prof_bot], [spessore], [quota_slm_top], [quota_slm_bot], [valore], [attend_mis], [note_par],
-                    [data_par]) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                    (
-                        row[0],
-                        row[1],
-                        row[2],
-                        row[3],
-                        row[4],
-                        row[5],
-                        row[6],
-                        row[7],
-                        row[8],
-                        row[9],
-                        row[10],
-                        row[11],
-                        self._validate_date(row[12]),  # data_par
-                    ),
-                )
-                self.commit()
-            except Exception as e:
-                self.log(f"Error inserting parametro {row[3]}: {row} - {e}", log_level=2)
-                insert_errors.append((row[3], e))
-                continue
-        return insert_errors
+        return self._insert_rows(_PARAMETRI_LINEARI, data)
 
     def insert_metadata(self, data):
         """Insert 'metadata' data into the database."""
-        insert_errors = []
-        for row in data:
-            try:
-                self.cursor.execute(
-                    """
-                    INSERT INTO [Metadati] (id_metadato, liv_gerarchico, resp_metadato_nome, resp_metadato_email,
-                    resp_metadato_sito, data_metadato, srs_dati, proprieta_dato_nome, proprieta_dato_email,
-                    proprieta_dato_sito, data_dato, ruolo, desc_dato, formato, tipo_dato, contatto_dato_nome,
-                    contatto_dato_email, contatto_dato_sito, keywords, keywords_inspire, limitazione, vincoli_accesso,
-                    vincoli_fruibilita, vincoli_sicurezza, scala, categoria_iso, estensione_ovest, estensione_est,
-                    estensione_sud, estensione_nord, formato_dati, distributore_dato_nome, distributore_dato_telefono,
-                    distributore_dato_email, distributore_dato_sito, url_accesso_dato, funzione_accesso_dato,
-                    precisione, genealogia) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-                    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        row[0],
-                        row[1],
-                        row[2],
-                        row[3],
-                        row[4],
-                        self._validate_date(row[5]),  # data_metadato
-                        row[6],
-                        row[7],
-                        row[8],
-                        row[9],
-                        self._validate_date(row[10]),  # data_dato
-                        row[11],
-                        row[12],
-                        row[13],
-                        row[14],
-                        row[15],
-                        row[16],
-                        row[17],
-                        row[18],
-                        row[19],
-                        row[20],
-                        row[21],
-                        row[22],
-                        row[23],
-                        row[24],
-                        row[25],
-                        row[26],
-                        row[27],
-                        row[28],
-                        row[29],
-                        row[30],
-                        row[31],
-                        row[32],
-                        row[33],
-                        row[34],
-                        row[35],
-                        row[36],
-                        self._validate_float(row[37]),  # precisione
-                        row[38],
-                    ),
-                )
-                self.commit()
-            except Exception as e:
-                self.log(f"Error inserting metadata {row[0]}: {row} - {e}", log_level=2)
-                insert_errors.append((row[0], e))
-                continue
-        return insert_errors
+        return self._insert_rows(_METADATI, data)
 
 
 class MdbAuthError(Exception):

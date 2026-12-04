@@ -174,7 +174,8 @@ def test_import_siti_task(
         mdb_password=None,
         csv_files=csv_files,
     )
-    task.run()
+    assert task.run() is True
+    assert task.sites_failed == 0
 
     # verify imported features directly in the db
     if kind == "puntuali":
