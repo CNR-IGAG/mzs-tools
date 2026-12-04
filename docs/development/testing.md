@@ -257,6 +257,8 @@ How it works:
 - The host home directory is shared with the VM (drive `Z:`, `\\host.lan\Data`); the provisioning links `Z:\GIT\mzs-tools\mzs_tools` in the QGIS 3 and QGIS 4 profiles, to try the plugin from an RDP session (user `qgis`, password `qgis`). Adapt the path to your checkout.
 - Tests using the Access database (Java) print `Windows fatal exception: access violation` with thread stacks: the JVM uses access violations internally and handles them, pytest's `faulthandler` reports them anyway. They are harmless when the tests pass.
 
+On GitHub, the `Tester Windows` workflow (`.github/workflows/tester_windows.yml`) runs the same `tests\run_windows_tests.bat` on a `windows-latest` runner for the OSGeo4W packages `qgis-ltr` and `qgis`, with the same installation command as the VM (the downloaded packages are cached) and the default JDK of the runner. It is separate from the `Tester` workflow, so it does not gate the releases built by `build_release.yml`; it can also be started manually (`workflow_dispatch`).
+
 ### Temporary files and disk space
 
 The e2e tests copy complete project structures (QGIS project, SQLite databases, attachments) into pytest's `tmp_path` directories, and a single full run writes **about 2.4 GB** (each test using a sample project gets its own copy, about 50-60 MB; the archives themselves are extracted only once per session by the `extracted_archive` fixture). By default pytest creates these under the system temporary directory and keeps the directories of the last 3 runs. On systems where `/tmp` is a RAM-backed `tmpfs` (e.g. Arch Linux, Fedora; often limited to half of the RAM) the space can run out, especially when runs that crashed or were killed leave their directories behind.

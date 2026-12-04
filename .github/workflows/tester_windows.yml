@@ -1,0 +1,82 @@
+name: "🪟 Tester Windows"
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - '**.py'
+      - .github/workflows/tester_windows.yml
+      - pyproject.toml
+      - uv.lock
+      - mzs_tools/**
+      - tests/**
+
+  pull_request:
+    branches:
+      - master
+    paths:
+      - '**.py'
+      - .github/workflows/tester_windows.yml
+      - pyproject.toml
+      - uv.lock
+      - mzs_tools/**
+      - tests/**
+
+  workflow_dispatch:
+
+env:
+  OSGEO4W_SITE: "https://download.osgeo.org/osgeo4w/v2/x86_64/"
+
+jobs:
+  test-windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        # OSGeo4W packages: qgis-ltr = 3.44 LTR (Qt5), qgis = latest release (QGIS 4, Qt6)
+        qgis-package: ["qgis-ltr", "qgis"]
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v7
+
+      # the downloaded OSGeo4W packages are cached, keyed by the version of the QGIS package
+      - name: Get the QGIS package version
+        id: osgeo4w
+        shell: bash
+        run: |
+          version=$(curl -fsSL "${OSGEO4W_SITE}setup.ini" \
+            | awk -v pkg="@ ${{ matrix.qgis-package }}" '$0 == pkg {found = 1} found && !done && /^version:/ {print $2; done = 1}')
+          echo "QGIS package version: $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Cache OSGeo4W packages
+        uses: actions/cache@v6
+        with:
+          path: C:\OSGeo4W\packages
+          key: osgeo4w-${{ matrix.qgis-package }}-${{ steps.osgeo4w.outputs.version }}
+          restore-keys: osgeo4w-${{ matrix.qgis-package }}-
+
+      # same installation as docker/oem/install.bat (Windows VM), for one QGIS package
+      - name: Install QGIS (OSGeo4W)
+        shell: cmd
+        run: |
+          curl.exe -fsSL -o "%RUNNER_TEMP%\osgeo4w-setup.exe" https://download.osgeo.org/osgeo4w/v2/osgeo4w-setup.exe || exit /b 1
+          "%RUNNER_TEMP%\osgeo4w-setup.exe" --quiet-mode --advanced --autoaccept --site "%OSGEO4W_SITE%" --root C:\OSGeo4W ^
+            --local-package-dir C:\OSGeo4W\packages --packages ${{ matrix.qgis-package }},python3-pip
+          if not exist "C:\OSGeo4W\bin\python-${{ matrix.qgis-package }}.bat" exit /b 1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Export the locked testing dependencies
+        run: uv export --locked --only-group testing --no-hashes --no-emit-project --format requirements-txt -o requirements-windows.txt
+
+      # Java (UCanAccess, Access database tests): the runner default JDK (JAVA_HOME)
+      - name: Run tests
+        shell: cmd
+        env:
+          QGIS_PACKAGE: ${{ matrix.qgis-package }}
+        run: tests\run_windows_tests.bat
