@@ -17,6 +17,7 @@
 # along with MzS Tools.  If not, see <https://www.gnu.org/licenses/>.
 # -----------------------------------------------------------------------------
 
+import faulthandler
 import importlib
 import os
 import shutil
@@ -347,8 +348,16 @@ def wait_tasks_done(qtbot, qgis_app):
         try:
             qtbot.waitUntil(lambda: task_manager.countActiveTasks() == 0 and done(), timeout=timeout_ms)
         except qtbot.TimeoutError as e:
-            active = [f"{t.description()!r} (status {t.status()})" for t in task_manager.activeTasks()]
-            raise AssertionError(f"Timed out, done()={done()}, active tasks: {active or 'none'}") from e
+            tasks = [
+                f"{t.description()!r} (status {t.status()}, progress {t.progress():.0f})" for t in task_manager.tasks()
+            ]
+            pool = task_manager.threadPool()
+            # stacks of the worker threads running Python code, on stderr
+            faulthandler.dump_traceback(all_threads=True)
+            raise AssertionError(
+                f"Timed out, done()={done()}, tasks: {tasks or 'none'}, "
+                f"task thread pool: {pool.activeThreadCount()}/{pool.maxThreadCount()} threads active"
+            ) from e
 
     return _wait
 
