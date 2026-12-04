@@ -98,7 +98,7 @@ def retry_on_lock(retries=5, delay=1):
                     return func(*args, **kwargs)
                 except sqlite3.OperationalError as e:
                     if "database is locked" in str(e):
-                        args[0].log(f"Database is locked, retrying in {delay} seconds...", log_level=1)
+                        MzSToolsLogger.log(f"Database is locked, retrying in {delay} seconds...", log_level=1)
                         time.sleep(delay)
                     else:
                         raise

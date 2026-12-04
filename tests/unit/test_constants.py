@@ -32,6 +32,7 @@ from mzs_tools.core.constants import (
     PROJECT_MIGRATION_STEPS,
     ProjectMigrationStep,
     get_incremental_migration_flags,
+    is_version_older,
 )
 
 
@@ -178,6 +179,20 @@ class TestProjectMigrationSteps:
         """Every migration step must have a non-empty description (used for changelog)."""
         for step in PROJECT_MIGRATION_STEPS:
             assert step.description and step.description.strip(), f"Step '{step.version}' has an empty description"
+
+    @pytest.mark.parametrize(
+        ("version", "reference", "expected"),
+        [
+            ("2.0.9", "2.0.10", True),
+            ("2.0.10", "2.0.9", False),
+            ("1.9.4", "2.0.0", True),
+            ("2.0.9", "2.0.9", False),
+            ("2.0.9b4", "2.0.9", True),
+        ],
+    )
+    def test_is_version_older_uses_version_ordering(self, version, reference, expected):
+        """Versions are compared numerically, not as strings ("2.0.9" < "2.0.10")."""
+        assert is_version_older(version, reference) is expected
 
     def test_flags_for_version_2_0_0(self):
         """Project at 2.0.0 should get editing + layout update (all steps apply)."""

@@ -190,13 +190,17 @@ def test_on_tasks_progress_no_bar_does_not_raise(manager_with_mock_iface):
 # ---------------------------------------------------------------------------
 
 
-def test_cancel_tasks_calls_cancel_all(manager_with_mock_iface, mock_message_bar):
-    """cancel_tasks cancels all QGIS tasks and shows a Warning message."""
+def test_cancel_tasks_cancels_only_own_tasks(manager_with_mock_iface, mock_message_bar):
+    """cancel_tasks cancels the tracked export tasks, never all the QGIS tasks, and shows a Warning."""
     mgr = manager_with_mock_iface
+    tasks = [MagicMock(), MagicMock()]
+    mgr._tasks = list(tasks)
 
-    with patch.object(QgsApplication.taskManager(), "cancelAll") as mock_cancel:
+    with patch.object(QgsApplication.taskManager(), "cancelAll") as mock_cancel_all:
         mgr.cancel_tasks()
-        mock_cancel.assert_called_once()
+        mock_cancel_all.assert_not_called()
+    for task in tasks:
+        task.cancel.assert_called_once()
 
     mock_message_bar.clearWidgets.assert_called_once()
     call_kwargs = mock_message_bar.pushMessage.call_args
@@ -211,8 +215,7 @@ def test_cancel_tasks_cleans_up_logger(manager_with_mock_iface, tmp_path):
     mgr.file_handler = handler
     mgr.file_logger.addHandler(handler)
 
-    with patch.object(QgsApplication.taskManager(), "cancelAll"):
-        mgr.cancel_tasks()
+    mgr.cancel_tasks()
 
     assert mgr.file_handler is None
     assert handler not in mgr.file_logger.handlers

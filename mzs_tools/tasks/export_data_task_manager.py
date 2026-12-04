@@ -262,7 +262,10 @@ class ExportDataTaskManager:
         self.finished = True
         self.file_logger.warning(f"{'#' * 15} Data export cancelled. Terminating all tasks")
         self._disconnect_signals()
-        QgsApplication.taskManager().cancelAll()
+        # cancelling a parent task also cancels its subtasks
+        for task in self._tasks:
+            with contextlib.suppress(RuntimeError):  # already deleted by the task manager
+                task.cancel()
 
         self.iface.messageBar().clearWidgets()  # type: ignore[attr-defined]
         self.iface.messageBar().pushMessage(  # type: ignore[attr-defined]

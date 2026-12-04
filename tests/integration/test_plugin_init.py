@@ -21,7 +21,9 @@ import importlib
 from unittest.mock import Mock
 
 from qgis.core import QgsSettings
+from qgis.PyQt import sip
 from qgis.PyQt.QtCore import QCoreApplication
+from qgis.PyQt.QtWidgets import QToolBar
 
 
 def test_plugin_init(qgis_iface, monkeypatch):
@@ -36,12 +38,17 @@ def test_plugin_init(qgis_iface, monkeypatch):
     mod = importlib.import_module("mzs_tools.mzs_tools")
     main_class = mod.MzSTools
     main_class = main_class(qgis_iface)  # execute __init__
-
-    assert main_class is not None
-    assert hasattr(main_class, "initGui")
-    assert hasattr(main_class, "unload")
-    assert hasattr(main_class, "log")
-    assert hasattr(main_class, "prj_manager")
+    try:
+        assert main_class is not None
+        assert hasattr(main_class, "initGui")
+        assert hasattr(main_class, "unload")
+        assert hasattr(main_class, "log")
+        assert hasattr(main_class, "prj_manager")
+    finally:
+        # the translator is installed application-wide: remove it, or later tests would depend on when the garbage
+        # collector deletes this plugin instance (referenced by the projectRead mock)
+        if main_class.translator is not None:
+            QCoreApplication.removeTranslator(main_class.translator)
 
 
 def test_plugin_init_with_fixture(plugin, qgis_iface):
@@ -68,20 +75,15 @@ def test_plugin_init_with_locale_it(plugin, qgis_iface, monkeypatch):
     )
 
     plugin_instance = plugin(qgis_iface)
-    # the translator is installed application-wide: remove it, or later tests would depend on when the garbage
-    # collector deletes this plugin instance
-    try:
-        assert plugin_instance is not None
-        assert plugin_instance.translator is not None
-        # quick test of translations
-        assert plugin_instance.tr("MzSTools") == "MzSTools"  # plugin name should not be translated
-        assert plugin_instance.tr("New project") == "Nuovo progetto"
-    finally:
-        if plugin_instance.translator is not None:
-            QCoreApplication.removeTranslator(plugin_instance.translator)
+    # the translator is removed by the plugin fixture at teardown
+    assert plugin_instance is not None
+    assert plugin_instance.translator is not None
+    # quick test of translations
+    assert plugin_instance.tr("MzSTools") == "MzSTools"  # plugin name should not be translated
+    assert plugin_instance.tr("New project") == "Nuovo progetto"
 
 
-def test_plugin_initGui_and_unload(plugin, qgis_iface, monkeypatch):
+def test_plugin_initGui_and_unload(plugin, qgis_iface, monkeypatch, qtbot):
     """Test that the plugin's initGui and unload methods can be called without errors."""
     # no locale translator: the action texts are the untranslated source strings, whatever the user locale
     monkeypatch.setattr("mzs_tools.mzs_tools.install_translator", lambda: None)
@@ -101,11 +103,17 @@ def test_plugin_initGui_and_unload(plugin, qgis_iface, monkeypatch):
     action_texts = [action.text() for action in plugin_instance.actions]
     assert "New project" in action_texts
 
-    # Call unload
-    plugin_instance.unload()
+    toolbar = plugin_instance.toolbar
+    main_window = qgis_iface.mainWindow()
+    assert toolbar in main_window.findChildren(QToolBar)
+
+    # Call unload: the toolbar is owned by the main window, it must be removed and deleted, not only dereferenced
+    with qtbot.waitSignal(toolbar.destroyed, timeout=5000):
+        plugin_instance.unload()
 
     # plugin_instance should not have toolbar anymore
     assert not hasattr(plugin_instance, "toolbar")
+    assert sip.isdeleted(toolbar)
 
 
 # def test_check_project_read_signal(plugin, qgis_iface, monkeypatch):

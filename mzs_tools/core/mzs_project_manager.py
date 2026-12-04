@@ -27,7 +27,7 @@ from functools import partial
 from pathlib import Path
 from typing import cast
 
-from packaging.version import parse as parse_version
+from packaging.version import InvalidVersion
 from qgis.core import (
     Qgis,
     QgsCoordinateReferenceSystem,
@@ -70,9 +70,10 @@ from .constants import (
     MULTI_COMUNE_TRIGGERS_SCRIPT,
     NO_OVERLAPS_LAYER_GROUPS,
     PRINT_LAYOUT_MODELS,
-    PROJECT_MIGRATION_STEPS,
     REMOVED_EDITING_LAYERS,
+    get_applicable_migration_steps,
     get_incremental_migration_flags,
+    is_version_older,
 )
 
 # Properly typed iface for better type checking
@@ -125,6 +126,9 @@ class MzSProjectManager:
         # no signals are connected and no GUI (iface) interaction is performed
         self.is_detached: bool = False
 
+        # editing layers with connected editingStarted/editingStopped slots: {layer: (start_slot, stop_slot)}
+        self.editing_signals_connected_layers: dict[QgsVectorLayer, tuple] = {}
+
     @property
     def db(self) -> DatabaseManager:
         """Get database manager with validation.
@@ -165,6 +169,7 @@ class MzSProjectManager:
         """
         self.current_project = project if project is not None else QgsProject.instance()
         self.is_detached = project is not None
+        self._reset_project_state()
 
         # be careful using Path with QgsProject functions such as absolutePath(), fileName(), baseName(), etc.
         # when clicking on New Project these functions will return empty strings but Path.resolve() will return
@@ -177,36 +182,32 @@ class MzSProjectManager:
         # if project_file_name != "progetto_MS" or not db_path.exists() or not version_file_path.exists():
         if not project_path_str or not db_path.exists():
             self.log("No MzS Tools project detected", log_level=4)
-            self.is_mzs_project = False
-            self.comuni_progetto = []
-            self.project_path = None
-            self.db_path = None
-            # self.db_connection = None
-            self.db_manager = None
-            self.project_updateable = False
-            self.project_issues = None
+            self.cleanup_db_connection()
             # Disconnect layersAdded if it was connected from a previous project
             if not self.is_detached:
                 with contextlib.suppress(RuntimeError, TypeError):
                     self.current_project.layersAdded.disconnect(self._on_layers_added)
             return False
 
-        self.is_mzs_project = True
-
         self.project_path = Path(project_path_str)
         self.db_path = db_path
 
         # setup db connection and save it to the manager
-        connected = self._setup_db_connection()
-        if not connected:
+        if not self._setup_db_connection():
+            self.project_path = None
+            self.db_path = None
             return False
+
+        self.is_mzs_project = True
 
         if not self.is_detached:
             # cleanup db connection on project close
+            # (disconnect first since QgsProject is a singleton and init_manager is called multiple times)
+            with contextlib.suppress(RuntimeError, TypeError):
+                self.current_project.cleared.disconnect(self.cleanup_db_connection)
             self.current_project.cleared.connect(self.cleanup_db_connection)
 
             # detect and remove any duplicate MzS-managed layers added by the user
-            # (disconnect first since QgsProject is a singleton and init_manager is called multiple times)
             with contextlib.suppress(RuntimeError, TypeError):
                 self.current_project.layersAdded.disconnect(self._on_layers_added)
             self.current_project.layersAdded.connect(self._on_layers_added)
@@ -217,16 +218,41 @@ class MzSProjectManager:
                 self.current_project.cleared.disconnect(self._disconnect_layers_added)
             self.current_project.cleared.connect(self._disconnect_layers_added)
 
-        # load metadata from db if exists
-        # self.sm_project_metadata = self.get_sm_project_metadata()
-
         # check project structure
         self.check_project_structure()
 
-        # keep track of connected layers to avoid reconnecting signals
-        self.editing_signals_connected_layers = {}
-
         self.log(f"MzS Tools project version {self.project_version} detected. Manager initialized.")
+        return True
+
+    def _reset_project_state(self) -> None:
+        """Disconnect the editing signals of the previous project and reset all the per-project state.
+
+        The db connection is kept: ``_setup_db_connection`` reuses it if the db path did not change.
+        """
+        self.disconnect_editing_signals()
+        self.is_mzs_project = False
+        self.project_path = None
+        self.project_version = None
+        self.project_updateable = False
+        self.db_path = None
+        self.comune_data = None
+        self.comuni_progetto = []
+        self.project_metadata = None
+        self.required_layer_registry = {}
+        self.project_issues = None
+
+    def shutdown(self) -> None:
+        """Disconnect all the slots connected to the QGIS project and close the db connection (plugin unload)."""
+        self.disconnect_editing_signals()
+        project = QgsProject.instance()
+        for signal, slot in (
+            (project.cleared, self.cleanup_db_connection),
+            (project.cleared, self._disconnect_layers_added),
+            (project.layersAdded, self._on_layers_added),
+        ):
+            with contextlib.suppress(RuntimeError, TypeError):
+                signal.disconnect(slot)
+        self.cleanup_db_connection()
 
     def _add_project_issue(
         self,
@@ -272,7 +298,13 @@ class MzSProjectManager:
             # self.project_issues["general"].append("Error reading project version file")
             self._add_project_issue("project", f"Error reading project version file: {e}")
 
-        self.project_updateable = bool(self.project_version and self.project_version < __base_version__)
+        try:
+            self.project_updateable = bool(
+                self.project_version and is_version_older(self.project_version, __base_version__)
+            )
+        except InvalidVersion:
+            self._add_project_issue("project", f"Invalid project version: '{self.project_version}'")
+            self.project_updateable = False
         if self.project_updateable:
             self.log(
                 f"MzS Project is version {self.project_version} and should be updated to version {__base_version__}",
@@ -347,12 +379,11 @@ class MzSProjectManager:
                 if not isinstance(layer, QgsVectorLayer):
                     continue
                 if layer not in self.editing_signals_connected_layers:
-                    layer.editingStarted.connect(partial(self.set_advanced_editing_config, layer, table_name))
-                    layer.editingStopped.connect(self.reset_advanced_editing_config)
-                    self.editing_signals_connected_layers[layer] = (
-                        self.set_advanced_editing_config,
-                        self.reset_advanced_editing_config,
-                    )
+                    start_slot = partial(self.set_advanced_editing_config, layer, table_name)
+                    stop_slot = self.reset_advanced_editing_config
+                    layer.editingStarted.connect(start_slot)
+                    layer.editingStopped.connect(stop_slot)
+                    self.editing_signals_connected_layers[layer] = (start_slot, stop_slot)
 
     def set_advanced_editing_config(self, layer: QgsVectorLayer, table_name: str):
         auto_advanced_editing_setting = PlgOptionsManager.get_value_from_key(
@@ -456,10 +487,13 @@ class MzSProjectManager:
             self.log(f"Error resetting advanced editing config: {e}", log_level=2)
 
     def disconnect_editing_signals(self):
-        """Disconnect specific editing signals."""
-        for layer, (start_func, stop_func) in self.editing_signals_connected_layers.items():
-            layer.editingStarted.disconnect(start_func)
-            layer.editingStopped.disconnect(stop_func)
+        """Disconnect the editing slots connected by connect_editing_signals()."""
+        for layer, (start_slot, stop_slot) in self.editing_signals_connected_layers.items():
+            # the layer may have been already deleted
+            with contextlib.suppress(RuntimeError, TypeError):
+                layer.editingStarted.disconnect(start_slot)
+            with contextlib.suppress(RuntimeError, TypeError):
+                layer.editingStopped.disconnect(stop_slot)
         self.editing_signals_connected_layers.clear()
 
     def _build_required_layers_registry(self):
@@ -1108,9 +1142,15 @@ class MzSProjectManager:
 
         self.current_project = project if project is not None else QgsProject.instance()
         self.is_detached = project is not None
-        self._build_new_project(new_project_path, [cod_istat])
-        self.create_basic_project_metadata(cod_istat, study_author, author_email)
-        self._save_and_reload_project(new_project_path)
+        # created outside the try block: a failure must never remove a pre-existing directory
+        new_project_path.mkdir(parents=True, exist_ok=False)
+        try:
+            self._build_new_project(new_project_path, [cod_istat])
+            self.create_basic_project_metadata(cod_istat, study_author, author_email)
+            self._save_and_reload_project(new_project_path)
+        except Exception:
+            self._remove_failed_project(new_project_path)
+            raise
 
         return new_project_path
 
@@ -1137,18 +1177,36 @@ class MzSProjectManager:
 
         self.current_project = QgsProject.instance()
         self.is_detached = False
-        self._build_new_project(new_project_path, cod_istat_list)
-        self.db.execute_script_file(DIR_PLUGIN_ROOT / "data" / "sql_scripts" / MULTI_COMUNE_TRIGGERS_SCRIPT)
-        self._save_and_reload_project(new_project_path)
+        new_project_path.mkdir(parents=True, exist_ok=False)
+        try:
+            self._build_new_project(new_project_path, cod_istat_list)
+            self.db.execute_script_file(DIR_PLUGIN_ROOT / "data" / "sql_scripts" / MULTI_COMUNE_TRIGGERS_SCRIPT)
+            self._save_and_reload_project(new_project_path)
+        except Exception:
+            self._remove_failed_project(new_project_path)
+            raise
 
         return new_project_path
 
-    def _build_new_project(self, new_project_path: Path, cod_istat_list: list[str]) -> None:
-        """Create the project folder structure and database, insert the municipalities and set up the
-        QGIS project (layers, layouts, customizations)."""
-        # create the project directory
-        new_project_path.mkdir(parents=True, exist_ok=False)
+    def _remove_failed_project(self, project_path: Path) -> None:
+        """Clear the project and remove the directory of a project whose creation failed.
 
+        Only called with a directory created by the failed call (never with a pre-existing one).
+        """
+        self.current_project.clear()
+        # release the db file before removing it (it would be locked on Windows)
+        self.cleanup_db_connection()
+        if not project_path.exists():
+            return
+        self.log(f"Removing incomplete project in {project_path}")
+        try:
+            shutil.rmtree(project_path)
+        except OSError as e:
+            self.log(f"Cannot remove incomplete project in {project_path}: {e}", log_level=1)
+
+    def _build_new_project(self, new_project_path: Path, cod_istat_list: list[str]) -> None:
+        """Create the project folder structure (in the existing, empty project directory) and database, insert the
+        municipalities and set up the QGIS project (layers, layouts, customizations)."""
         # Allegati paths
         allegati_paths = ["Altro", "Documenti", "log", "Plot", "Spettri"]
         for sub_dir in allegati_paths:
@@ -1264,7 +1322,7 @@ class MzSProjectManager:
             iface.mainWindow().repaint()
 
         try:
-            if old_version < "2.0.0":
+            if is_version_older(old_version, "2.0.0"):
                 if self.is_detached:
                     raise RuntimeError("Projects older than 2.0.0 cannot be updated without opening them in QGIS")
                 # version is too old, clear the project and start from scratch
@@ -1388,12 +1446,10 @@ class MzSProjectManager:
                 f.write(__base_version__)
 
             msg = self.tr("Project upgrades completed! Project upgraded to version")
-            applied_steps = [
-                s for s in PROJECT_MIGRATION_STEPS if parse_version(old_version) < parse_version(s.version)
-            ]
+            applied_steps = get_applicable_migration_steps(old_version)
             if applied_steps:
                 changelog_lines = ["Changes applied:"]
-                if old_version < "2.0.0":
+                if is_version_older(old_version, "2.0.0"):
                     changelog_lines.append(self.tr("  Project version < 2.0.0 was completely cleared and rebuilt!"))
                 for step in applied_steps:
                     changelog_lines.append(f"  [{step.version}] {step.description}")
@@ -1758,6 +1814,10 @@ class MzSProjectManager:
             self.log("Database path is not set, cannot setup db connection", log_level=2)
             return False
 
+        if self.db_manager and self.db_manager.db_path != self.db_path:
+            self.log(f"Closing db connection to {self.db_manager.db_path}", log_level=4)
+            self.cleanup_db_connection()
+
         if not self.db_manager:
             self.log(f"Creating db connection to {self.db_path}...", log_level=4)
 
@@ -1835,7 +1895,7 @@ class MzSProjectManager:
         sql_scripts = []
 
         for version, script in DB_MIGRATION_SCRIPTS.items():
-            if self.project_version < version:
+            if is_version_older(self.project_version, version):
                 sql_scripts.append(script)
 
         for upgrade_script in sql_scripts:

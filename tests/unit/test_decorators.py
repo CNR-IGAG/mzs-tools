@@ -90,11 +90,9 @@ class TestDecorators:
         mock_sleep.assert_not_called()
 
     @patch("time.sleep")
-    def test_retry_on_lock_decorator_succeeds_after_retry(self, mock_sleep):
-        """Test retry_on_lock decorator succeeds after retry."""
-        mock_obj = Mock()
-        mock_obj.log = Mock()
-
+    @patch("mzs_tools.plugin_utils.misc.MzSToolsLogger")
+    def test_retry_on_lock_decorator_succeeds_after_retry(self, mock_logger, mock_sleep):
+        """Test retry_on_lock decorator succeeds after retry, also for objects without a log method (tasks)."""
         call_count = 0
 
         @retry_on_lock(retries=3, delay=1)
@@ -105,67 +103,65 @@ class TestDecorators:
                 raise sqlite3.OperationalError("database is locked")
             return "success"
 
-        result = test_function(mock_obj)
+        result = test_function(object())
         assert result == "success"
         assert call_count == 2
 
         # Should log the retry
-        mock_obj.log.assert_called_once()
-        args, kwargs = mock_obj.log.call_args
+        mock_logger.log.assert_called_once()
+        args, kwargs = mock_logger.log.call_args
         assert "Database is locked, retrying" in args[0]
         mock_sleep.assert_called_once_with(1)
 
     @patch("time.sleep")
-    def test_retry_on_lock_decorator_max_retries_exceeded(self, mock_sleep):
+    @patch("mzs_tools.plugin_utils.misc.MzSToolsLogger")
+    def test_retry_on_lock_decorator_max_retries_exceeded(self, mock_logger, mock_sleep):
         """Test retry_on_lock decorator when max retries exceeded."""
-        mock_obj = Mock()
-        mock_obj.log = Mock()
 
         @retry_on_lock(retries=2, delay=1)
         def test_function(self):
             raise sqlite3.OperationalError("database is locked")
 
         with pytest.raises(sqlite3.OperationalError, match="Database is locked after multiple retries"):
-            test_function(mock_obj)
+            test_function(object())
 
         # Should log retries
-        assert mock_obj.log.call_count == 2
+        assert mock_logger.log.call_count == 2
         assert mock_sleep.call_count == 2
 
-    def test_retry_on_lock_decorator_other_operational_error(self):
+    @patch("mzs_tools.plugin_utils.misc.MzSToolsLogger")
+    def test_retry_on_lock_decorator_other_operational_error(self, mock_logger):
         """Test retry_on_lock decorator with other OperationalError."""
-        mock_obj = Mock()
-        mock_obj.log = Mock()
 
         @retry_on_lock(retries=3, delay=1)
         def test_function(self):
             raise sqlite3.OperationalError("different error")
 
         with pytest.raises(sqlite3.OperationalError, match="different error"):
-            test_function(mock_obj)
+            test_function(object())
 
         # Should not log retries for other errors
-        mock_obj.log.assert_not_called()
+        mock_logger.log.assert_not_called()
 
-    def test_retry_on_lock_decorator_other_exception_type(self):
+    @patch("mzs_tools.plugin_utils.misc.MzSToolsLogger")
+    def test_retry_on_lock_decorator_other_exception_type(self, mock_logger):
         """Test retry_on_lock decorator with non-OperationalError."""
-        mock_obj = Mock()
-        mock_obj.log = Mock()
 
         @retry_on_lock(retries=3, delay=1)
         def test_function(self):
             raise ValueError("different error type")
 
         with pytest.raises(ValueError, match="different error type"):
-            test_function(mock_obj)
+            test_function(object())
 
         # Should not log retries for other error types
-        mock_obj.log.assert_not_called()
+        mock_logger.log.assert_not_called()
 
     @patch("time.sleep")
-    def test_retry_on_lock_decorator_default_parameters(self, mock_sleep):
+    @patch("mzs_tools.plugin_utils.misc.MzSToolsLogger")
+    def test_retry_on_lock_decorator_default_parameters(self, mock_logger, mock_sleep):
         """Test retry_on_lock decorator with default parameters (retries=5, delay=1)."""
-        mock_obj = Mock()
+        mock_obj = object()
         calls = 0
 
         @retry_on_lock()

@@ -18,7 +18,6 @@
 # -----------------------------------------------------------------------------
 
 import json
-import shutil
 import traceback
 from functools import partial
 from pathlib import Path
@@ -39,7 +38,7 @@ from qgis.PyQt.QtWidgets import (
 )
 
 from .__about__ import DIR_PLUGIN_ROOT, __title__, __version__
-from .core.constants import PROJECT_MIGRATION_STEPS
+from .core.constants import get_applicable_migration_steps, is_version_older
 from .core.mzs_project_manager import MzSProjectManager
 from .gui.dlg_clean_polygons import DlgCleanPolygons
 from .gui.dlg_create_project import DlgCreateProject
@@ -93,6 +92,18 @@ class MzSTools:
         self.menu = self.tr("&MzS Tools")
         self.toolbar = self.iface.addToolBar("MzSTools")
         self.toolbar.setObjectName("MzSTools")
+
+        # delayed calls, stopped on unload so that they never fire into an unloaded plugin.
+        # Connected to bound methods: a lambda capturing self would create a reference cycle keeping the plugin
+        # instance (and its installed translator) alive after it is dropped
+        self.update_dialog_timer = QTimer()
+        self.update_dialog_timer.setSingleShot(True)
+        self.update_dialog_timer.setInterval(2000)
+        self.update_dialog_timer.timeout.connect(self._on_update_dialog_timeout)
+        self.dependency_check_timer = QTimer()
+        self.dependency_check_timer.setSingleShot(True)
+        self.dependency_check_timer.setInterval(2000)
+        self.dependency_check_timer.timeout.connect(self._on_dependency_check_timeout)
 
         # QgsSettings().setValue("qgis/enableMacros", 3)
 
@@ -410,6 +421,9 @@ class MzSTools:
         self.check_project()
 
     def unload(self):
+        self.update_dialog_timer.stop()
+        self.dependency_check_timer.stop()
+
         if self.dlg_clean_polygons is not None:
             # cancels a running cleanup task
             self.dlg_clean_polygons.close()
@@ -418,9 +432,9 @@ class MzSTools:
         if self.provider:
             QgsApplication.processingRegistry().removeProvider(self.provider)
 
-        # close db connections
+        # disconnect the project signals and close db connections
         if self.prj_manager:
-            self.prj_manager.cleanup_db_connection()
+            self.prj_manager.shutdown()
 
         # Clean up preferences panel in QGIS settings
         self.iface.unregisterOptionsWidgetFactory(self.options_factory)
@@ -439,7 +453,12 @@ class MzSTools:
 
         for action in self.actions:
             self.iface.removePluginDatabaseMenu(self.tr("&MzS Tools"), action)
-            self.iface.removeToolBarIcon(action)
+            action.deleteLater()
+        self.actions = []
+        self.always_enabled_actions = []
+        # the toolbar is owned by the QGIS main window: remove and delete it, with its actions and menu buttons
+        self.iface.mainWindow().removeToolBar(self.toolbar)
+        self.toolbar.deleteLater()
         del self.toolbar
 
         # remove the help action from the QGIS plugin help menu
@@ -449,6 +468,10 @@ class MzSTools:
         # disconnect QgisInterface signals
         self.iface.projectRead.disconnect(self.check_project)
         self.iface.newProjectCreated.disconnect(self.check_project)
+
+        if self.translator is not None:
+            QCoreApplication.removeTranslator(self.translator)
+            self.translator = None
 
     def enable_plugin_actions(self, enabled: bool = False):
         for action in self.actions:
@@ -509,12 +532,7 @@ class MzSTools:
                 self.log(f"{err_msg}: {e} ", log_level=2)
                 self.log(traceback.format_exc(), log_level=2)
                 QMessageBox.critical(None, self.tr("MzS Tools error"), f'{err_msg}:\n"{str(e)}"')
-                # cleanup
-                QgsProject.instance().clear()
-                prj_path = Path(dir_out) / f"{cod_istat}_{self.prj_manager.sanitize_comune_name(comune_name)}"
-                if prj_path.exists():
-                    self.log(f"Removing incomplete project in {prj_path}")
-                    shutil.rmtree(prj_path)
+                # create_project() already removed the incomplete project
                 return
 
             if import_data:
@@ -553,12 +571,7 @@ class MzSTools:
             self.log(f"{err_msg}: {e} ", log_level=2)
             self.log(traceback.format_exc(), log_level=2)
             QMessageBox.critical(None, self.tr("MzS Tools error"), f'{err_msg}:\n"{str(e)}"')
-            # cleanup
-            QgsProject.instance().clear()
-            prj_path = Path(dir_out) / self.prj_manager.sanitize_comune_name(project_name)
-            if prj_path.exists():
-                self.log(f"Removing incomplete project in {prj_path}")
-                shutil.rmtree(prj_path)
+            # create_merged_project() already removed the incomplete project
             return
 
         self.merge_task_manager = MergeProjectsTaskManager(sources)
@@ -856,8 +869,8 @@ class MzSTools:
             return
 
         if self.prj_manager.project_updateable:
-            # Use QTimer to delay the display of the message box until the project is fully loaded
-            QTimer.singleShot(2000, self.show_project_update_dialog)
+            # delay the display of the message box until the project is fully loaded
+            self.update_dialog_timer.start()
             return
 
         self.report_project_issues()
@@ -865,6 +878,10 @@ class MzSTools:
 
     def show_project_update_dialog(self):
         """Display the project update confirmation dialog after a delay to ensure project is fully loaded."""
+        old_version = self.prj_manager.project_version
+        # the project may have been closed or changed while waiting
+        if not self.prj_manager.project_updateable or old_version is None:
+            return
         msg_box = QMessageBox()
         msg_box.setIcon(QMessageBox.Icon.Question)
         msg_box.setWindowTitle(self.tr("MzS Tools - Project Update"))
@@ -873,18 +890,10 @@ class MzSTools:
         msg_box.setText(f"{msg_upd1} {self.prj_manager.project_version} {msg_upd2} {__version__}.")
         msg_box.setInformativeText(self.tr("Do you want to proceed?"))
         # Build changelog entries from applicable migration steps
-        old_version = self.prj_manager.project_version or ""
-        try:
-            from packaging.version import parse as _parse_version
-
-            applicable_steps = [
-                s for s in PROJECT_MIGRATION_STEPS if _parse_version(old_version) < _parse_version(s.version)
-            ]
-        except Exception:
-            applicable_steps = [s for s in PROJECT_MIGRATION_STEPS if old_version < s.version]
+        applicable_steps = get_applicable_migration_steps(old_version)
         if applicable_steps:
             changelog_lines = [self.tr("Changes to be applied:")]
-            if old_version < "2.0.0":
+            if is_version_older(old_version, "2.0.0"):
                 changelog_lines.append(self.tr("  Project version < 2.0.0 will be completely cleared and rebuilt!"))
             for step in applicable_steps:
                 changelog_lines.append(f"  [{step.version}] {step.description}")
@@ -966,13 +975,17 @@ class MzSTools:
             QMessageBox.critical(None, self.tr("MzS Tools error"), f"{err_msg}\n\n{str(e)}\n\n{backup_msg}")
             return
 
+    # timer slots: the target methods are looked up when the timers fire (they can be replaced, e.g. in tests)
+    def _on_update_dialog_timeout(self):
+        self.show_project_update_dialog()
+
+    def _on_dependency_check_timeout(self):
+        self._perform_dependency_check()
+
     def _check_python_dependencies(self):
         """Check Python dependencies at startup and inform user if missing."""
-        try:
-            # Use QTimer to delay the check and avoid blocking GUI initialization
-            QTimer.singleShot(2000, self._perform_dependency_check)
-        except Exception as e:
-            self.log(f"Error scheduling dependency check: {str(e)}", log_level=1)
+        # delay the check to avoid blocking GUI initialization
+        self.dependency_check_timer.start()
 
     def _perform_dependency_check(self):
         """Perform the actual dependency check in a non-blocking way."""

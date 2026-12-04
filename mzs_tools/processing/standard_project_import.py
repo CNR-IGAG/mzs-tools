@@ -23,7 +23,6 @@ algorithms)."""
 import logging
 import os
 import re
-import shutil
 import sqlite3
 import tempfile
 from collections import Counter
@@ -275,10 +274,7 @@ def import_standard_project(
             comune_name, code, study_author or None, author_email or None, str(output_dir), project=project
         )
     except Exception as e:
-        manager.cleanup_db_connection()
-        project.clear()
-        if project_dir.exists():
-            shutil.rmtree(project_dir)
+        # create_project() already removed the incomplete project
         raise QgsProcessingException(tr("Project creation failed") + f": {e}") from e
 
     try:

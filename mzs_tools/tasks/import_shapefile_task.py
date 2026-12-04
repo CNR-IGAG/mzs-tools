@@ -26,6 +26,10 @@ from ..__about__ import DEBUG_MODE
 from ..core.mzs_project_manager import MzSProjectManager
 
 
+class _ImportCanceled(Exception):
+    """Raised inside the edit() block to roll back the changes of a cancelled import."""
+
+
 class ImportShapefileTask(QgsTask):
     def __init__(
         self,
@@ -218,35 +222,36 @@ class ImportShapefileTask(QgsTask):
             dest_layer.commitChanges()
 
         proj = self.prj_manager.current_project
-        # save current intersection mode
+        # save current intersection mode and digitizing geometry checks
         intersection_mode = proj.avoidIntersectionsMode()
+        geom_checks = dest_layer.geometryOptions().geometryChecks()
 
         if DEBUG_MODE:
             self.logger.warning(f"{'#' * 15} Truncating layer {dest_layer.name()}!")
             # TODO: causes random QGIS crashes
             dest_layer.dataProvider().truncate()
 
-        # Use edit context manager to enable cancelling task and rollback on failure
-        with edit(dest_layer):
-            # set AllowIntersections and disable digitizing geometry checks
-            # TODO: should be QgsProject.AllowIntersections for QGIS >= 3.26
-            proj.setAvoidIntersectionsMode(QgsProject.AvoidIntersectionsMode.AllowIntersections)
+        try:
+            # edit() commits on a normal exit and rolls back when an exception is raised
+            with edit(dest_layer):
+                # set AllowIntersections and disable digitizing geometry checks
+                proj.setAvoidIntersectionsMode(QgsProject.AvoidIntersectionsMode.AllowIntersections)
+                if geom_checks:
+                    dest_layer.geometryOptions().setGeometryChecks([])
 
-            geom_checks = dest_layer.geometryOptions().geometryChecks()
-            if geom_checks:
-                dest_layer.geometryOptions().setGeometryChecks([])
-
-            for f in feature_list:
-                self.iterations += 1
-                self.logger.debug(f"Inserting feature {self.iterations}/{len(feature_list)}")
-                dest_layer.addFeature(f)
-                if self.isCanceled():
-                    return False
-
-        # restore intersection mode and digitizing geometry checks
-        if intersection_mode is not None:
+                for f in feature_list:
+                    if self.isCanceled():
+                        raise _ImportCanceled
+                    self.iterations += 1
+                    self.logger.debug(f"Inserting feature {self.iterations}/{len(feature_list)}")
+                    dest_layer.addFeature(f)
+        except _ImportCanceled:
+            self.logger.warning(f"Import of {self.shapefile_name} cancelled, changes rolled back")
+            return False
+        finally:
+            # restore intersection mode and digitizing geometry checks
             proj.setAvoidIntersectionsMode(intersection_mode)
-        if geom_checks:
-            dest_layer.geometryOptions().setGeometryChecks(geom_checks)
+            if geom_checks:
+                dest_layer.geometryOptions().setGeometryChecks(geom_checks)
 
         return True

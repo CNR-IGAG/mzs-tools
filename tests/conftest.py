@@ -146,11 +146,31 @@ def reset_map_canvas_crs(qgis_iface):
 
 @pytest.fixture()
 def plugin(qgis_iface, monkeypatch):
-    """Fixture that imports the plugin main class lazily and returns the class."""
+    """Fixture that imports the plugin main class lazily and returns the class.
+
+    The translators installed by the plugin instances are removed at teardown: the instances are referenced by the
+    mocked signal below (a mock is freed only by the cyclic garbage collector), so their translators would otherwise
+    stay installed application-wide and translate the texts of the following tests.
+    """
+    from qgis.PyQt.QtCore import QCoreApplication
+
     # mock qgis_iface.projectRead signal
     monkeypatch.setattr(qgis_iface, "projectRead", MagicMock(), raising=False)
     mod = importlib.import_module("mzs_tools.mzs_tools")
-    return mod.MzSTools
+
+    installed_translators = []
+    install_translator = mod.install_translator
+
+    def tracked_install_translator():
+        translator = install_translator()
+        if translator is not None:
+            installed_translators.append(translator)
+        return translator
+
+    monkeypatch.setattr(mod, "install_translator", tracked_install_translator)
+    yield mod.MzSTools
+    for translator in installed_translators:
+        QCoreApplication.removeTranslator(translator)
 
 
 @pytest.fixture

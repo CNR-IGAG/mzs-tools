@@ -154,7 +154,18 @@ class AttachmentsTaskManager:
     def cancel_tasks(self):
         self.finished = True
         self.file_logger.warning(f"{'#' * 15} Attachment check cancelled. Terminating all tasks")
-        QgsApplication.taskManager().cancelAll()
+        task = self.manage_attachments_task
+        if task is not None:
+            with contextlib.suppress(RuntimeError):  # the task may have been already deleted by the task manager
+                # disconnected first: the "terminated" message must not replace the "cancelled" one
+                for signal, slot in (
+                    (task.progressChanged, self._on_manage_attachments_task_progress),
+                    (task.taskCompleted, self._on_task_completed),
+                    (task.taskTerminated, self._on_task_terminated),
+                ):
+                    with contextlib.suppress(TypeError):
+                        signal.disconnect(slot)
+                task.cancel()
 
         self.iface.messageBar().clearWidgets()  # type: ignore[attr-defined]
         self.iface.messageBar().pushMessage(  # type: ignore[attr-defined]

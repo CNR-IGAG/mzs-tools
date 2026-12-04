@@ -233,6 +233,35 @@ class TestNewProjectCreation:
         assert project_path != existing_dir
         assert project_path.name.startswith(f"{cod_istat}_{sanitized_name}_")
 
+    def test_failed_project_creation_keeps_existing_directory(
+        self, tmp_path, random_comune, project_data, prj_manager
+    ):
+        """A failure while creating a project next to an existing one removes only the new, incomplete project."""
+        comune_display_name, cod_istat, comune_name = random_comune
+
+        sanitized_name = prj_manager.sanitize_comune_name(comune_name)
+        existing_dir = tmp_path / f"{cod_istat}_{sanitized_name}"
+        existing_dir.mkdir(parents=True)
+        (existing_dir / "keep.txt").write_text("existing project")
+
+        with (
+            patch("mzs_tools.core.mzs_project_manager.iface") as mock_iface,
+            patch.object(MzSProjectManager, "create_basic_project_metadata", side_effect=RuntimeError("boom")),
+            pytest.raises(RuntimeError, match="boom"),
+        ):
+            mock_iface.mapCanvas.return_value.extent.return_value = QgsRectangle(0, 0, 100, 100)
+            prj_manager.create_project(
+                comune_name=comune_name,
+                cod_istat=cod_istat,
+                study_author=project_data["study_author"],
+                author_email=project_data["author_email"],
+                dir_out=str(tmp_path),
+            )
+
+        assert (existing_dir / "keep.txt").read_text() == "existing project"
+        # the incomplete timestamped project has been removed
+        assert [p.name for p in tmp_path.iterdir()] == [existing_dir.name]
+
     def test_project_database_contains_comune_data(self, tmp_path, random_comune, project_data, prj_manager):
         """Test that the project database contains the correct comune data."""
         comune_display_name, cod_istat, comune_name = random_comune

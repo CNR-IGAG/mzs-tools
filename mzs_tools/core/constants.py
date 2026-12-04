@@ -105,6 +105,20 @@ PROJECT_MIGRATION_STEPS: list[ProjectMigrationStep] = [
 ]
 
 
+def is_version_older(version: str, reference: str) -> bool:
+    """Return True if ``version`` precedes ``reference`` (PEP 440 ordering: "2.0.9" < "2.0.10").
+
+    Raises:
+        packaging.version.InvalidVersion: if one of the versions cannot be parsed.
+    """
+    return parse_version(version) < parse_version(reference)
+
+
+def get_applicable_migration_steps(old_version: str) -> list[ProjectMigrationStep]:
+    """Return the project migration steps to apply to a project of version ``old_version``."""
+    return [step for step in PROJECT_MIGRATION_STEPS if is_version_older(old_version, step.version)]
+
+
 def get_incremental_migration_flags(old_version: str, steps: list[ProjectMigrationStep] | None = None) -> dict:
     """Return the union of the flags of all applicable migration steps.
 

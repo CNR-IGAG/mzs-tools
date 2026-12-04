@@ -269,7 +269,10 @@ class ImportDataTaskManager:
         self.finished = True
         self.file_logger.warning(f"{'#' * 15} Data import cancelled. Terminating all tasks")
         self._disconnect_signals()
-        QgsApplication.taskManager().cancelAll()
+        # cancelling the first (parent) task also cancels its chained subtasks
+        if self._first_task is not None:
+            with contextlib.suppress(RuntimeError):  # already deleted by the task manager
+                self._first_task.cancel()
 
         self.iface.messageBar().clearWidgets()  # type: ignore[attr-defined]
         self.iface.messageBar().pushMessage(  # type: ignore[attr-defined]
