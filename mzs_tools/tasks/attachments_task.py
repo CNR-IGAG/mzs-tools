@@ -20,11 +20,17 @@
 import logging
 import re
 import shutil
+from pathlib import PurePath
 
 from qgis.core import QgsTask
 from qgis.utils import spatialite_connect
 
 from ..core.mzs_project_manager import MzSProjectManager
+
+
+def project_relative_posix(path: PurePath, project_path: PurePath) -> str:
+    """Return ``path`` relative to ``project_path`` as ``./a/b`` with forward slashes on every platform."""
+    return "./" + path.relative_to(project_path).as_posix()
 
 
 class AttachmentsTask(QgsTask):
@@ -164,8 +170,8 @@ class AttachmentsTask(QgsTask):
         """Process a single attachment file"""
         self.logger.debug(f"Checking attachment {file_path} for {table_name} {id_value}...")
 
-        # Get full path to the file
-        file_full_path = self.prj_manager.project_path / file_path
+        # Get full path to the file (stored paths may use Windows separators)
+        file_full_path = self.prj_manager.project_path / str(file_path).replace("\\", "/")
         file_full_path = file_full_path.resolve()
 
         # Check if the file exists
@@ -181,9 +187,13 @@ class AttachmentsTask(QgsTask):
         # Destination path
         dest_path = self.prj_manager.project_path / "Allegati" / dest_folder / dest_file_name  # type: ignore
 
+        relative_path = project_relative_posix(dest_path, self.prj_manager.project_path)
+
         # Check if file is already in the correct location
         if file_full_path == dest_path:
             self.logger.debug(f"Attachment {file_path} already in the correct folder")
+            if file_path != relative_path:
+                self.update_attachment_path(table_name, pkuid, relative_path)
             return
 
         # Move the file to the correct folder
@@ -200,7 +210,6 @@ class AttachmentsTask(QgsTask):
         self.logger.info(f"Attachment {file_path} copied to {dest_path}")
 
         # Update the database
-        relative_path = dest_path.relative_to(self.prj_manager.project_path)
         self.update_attachment_path(table_name, pkuid, relative_path)
         self.logger.info(f"Attachment path updated in the database to {relative_path}")
 

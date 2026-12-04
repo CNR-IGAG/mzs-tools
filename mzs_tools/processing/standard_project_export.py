@@ -45,6 +45,7 @@ from ..tasks.standard_project import (
 )
 from .feedback_log import feedback_file_log
 from .project_update import read_project_version
+from .task_runner import ProcessingCanceled, run_task, scale_progress
 
 EXPORT_STATUS_EXPORTED = "exported"
 EXPORT_STATUS_SKIPPED = "skipped"
@@ -88,14 +89,21 @@ def check_mdb_available() -> None:
 
 
 def export_project_to_standard(
-    project_file: Path, output_dir: Path, *, indagini_format: str, feedback: QgsProcessingFeedback
+    project_file: Path,
+    output_dir: Path,
+    *,
+    indagini_format: str,
+    feedback: QgsProcessingFeedback,
+    progress_range: tuple[float, float] = (0.0, 100.0),
 ) -> StandardProjectExportResult:
     """Export a MzS Tools project to a new standard project folder in output_dir, without loading it in QGIS.
 
     Args:
         indagini_format: "sqlite" or "mdb", the format of the CdI_Tabelle survey database.
+        progress_range: the (start, end) part of the feedback progress (0-100) used by this project.
 
     Raises:
+        ProcessingCanceled: if the feedback is canceled.
         QgsProcessingException: if the project cannot be read or the export fails (the export folder is kept when
             only some of the data cannot be exported).
     """
@@ -161,9 +169,24 @@ def export_project_to_standard(
                 raise QgsProcessingException(tr("Cannot create the export folder") + f": {e}") from e
             logger.info(f"Exported project path: {export_path}")
 
-            for table_name, (shp_name, role) in STANDARD_SHAPEFILE_EXPORTS.items():
+            # lineari before puntuali, as in the GUI (where lineari is a subtask of puntuali)
+            task_factories = (
+                lambda: ExportSitiLineariTask(export_path, indagini_format, prj_manager=manager),
+                lambda: ExportSitiPuntualiTask(export_path, indagini_format, prj_manager=manager),
+                lambda: ExportProjectFilesTask(export_path, prj_manager=manager),
+            )
+            steps = len(STANDARD_SHAPEFILE_EXPORTS) + len(task_factories)
+
+            def step_range(step: int) -> tuple[float, float]:
+                return (
+                    scale_progress(progress_range, step / steps),
+                    scale_progress(progress_range, (step + 1) / steps),
+                )
+
+            for step, (table_name, (shp_name, role)) in enumerate(STANDARD_SHAPEFILE_EXPORTS.items()):
                 if feedback.isCanceled():
-                    raise QgsProcessingException(tr("Export cancelled."))
+                    raise ProcessingCanceled(tr("Export cancelled."))
+                feedback.setProgress(step_range(step)[0])
                 layer_id = manager.find_layer_by_table_name_role(table_name, role)
                 if not layer_id:
                     logger.warning(f"Layer {table_name} ({role}) not found: not exported")
@@ -184,16 +207,16 @@ def export_project_to_standard(
                     logger.error(f"Error during post-processing of {table_name}: {e}")
                     failed.append(f"{table_name}: {e}")
 
-            # lineari before puntuali, as in the GUI (where lineari is a subtask of puntuali)
-            for task in (
-                ExportSitiLineariTask(export_path, indagini_format, prj_manager=manager),
-                ExportSitiPuntualiTask(export_path, indagini_format, prj_manager=manager),
-                ExportProjectFilesTask(export_path, prj_manager=manager),
-            ):
+            for i, task_factory in enumerate(task_factories):
                 if feedback.isCanceled():
-                    raise QgsProcessingException(tr("Export cancelled."))
+                    raise ProcessingCanceled(tr("Export cancelled."))
+                task = task_factory()
                 # run synchronously: finished() is not called, as it re-raises the task exception
-                if task.run():
+                task_ok = run_task(task, feedback, step_range(len(STANDARD_SHAPEFILE_EXPORTS) + i))
+                if feedback.isCanceled():
+                    logger.warning(f"Task {task.description()} canceled")
+                    raise ProcessingCanceled(tr("Export cancelled."))
+                if task_ok:
                     logger.info(f"Task {task.description()} completed with {task.iterations} iterations")
                 else:
                     logger.error(f"Task {task.description()} failed: {task.exception}")

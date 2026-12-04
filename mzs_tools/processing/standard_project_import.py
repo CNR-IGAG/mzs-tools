@@ -23,6 +23,7 @@ algorithms)."""
 import logging
 import os
 import re
+import shutil
 import sqlite3
 import tempfile
 from collections import Counter
@@ -43,6 +44,7 @@ from ..tasks.import_siti_lineari_task import ImportSitiLineariTask
 from ..tasks.import_siti_puntuali_task import ImportSitiPuntualiTask
 from ..tasks.standard_project import build_standard_project_paths, find_csv_files
 from .feedback_log import feedback_file_log
+from .task_runner import ProcessingCanceled, run_task, scale_progress
 
 IMPORT_STATUS_CREATED = "created"
 IMPORT_STATUS_SKIPPED = "skipped"
@@ -228,10 +230,15 @@ def import_standard_project(
     author_email: str | None,
     comuni_names: dict[str, str],
     feedback: QgsProcessingFeedback,
+    progress_range: tuple[float, float] = (0.0, 100.0),
 ) -> StandardProjectImportResult:
     """Create a new MzS Tools project in output_dir and import all the data found in a standard project.
 
+    Args:
+        progress_range: the (start, end) part of the feedback progress (0-100) used by this project.
+
     Raises:
+        ProcessingCanceled: if the feedback is canceled (the incomplete project is removed).
         QgsProcessingException: if the project cannot be created or the data import fails (the created project is
             kept when only the data import fails).
     """
@@ -269,6 +276,7 @@ def import_standard_project(
 
     project = QgsProject()
     manager = MzSProjectManager()
+    canceled = False
     try:
         manager.create_project(
             comune_name, code, study_author or None, author_email or None, str(output_dir), project=project
@@ -307,11 +315,21 @@ def import_standard_project(
         failed: list[str] = []
         with _import_log(project_dir, feedback, standard_project, source) as log_file:
             logger = logging.getLogger(IMPORT_LOGGER_NAME)
-            for task in tasks:
+            for i, task in enumerate(tasks):
                 if feedback.isCanceled():
-                    raise QgsProcessingException(tr("Import cancelled."))
+                    canceled = True
+                    raise ProcessingCanceled(tr("Import cancelled."))
+                task_range = (
+                    scale_progress(progress_range, i / len(tasks)),
+                    scale_progress(progress_range, (i + 1) / len(tasks)),
+                )
                 # run synchronously: finished() is not called, as it re-raises the task exception
-                if task.run():
+                task_ok = run_task(task, feedback, task_range)
+                if feedback.isCanceled():
+                    canceled = True
+                    logger.warning(f"Task {task.description()} canceled")
+                    raise ProcessingCanceled(tr("Import cancelled."))
+                if task_ok:
                     logger.info(f"Task {task.description()} completed with {task.iterations} iterations")
                 else:
                     logger.error(f"Task {task.description()} failed: {task.exception}")
@@ -337,3 +355,6 @@ def import_standard_project(
         # release SQLite handles before the next project
         manager.cleanup_db_connection()
         project.clear()
+        if canceled:
+            # the incomplete project would block the next run ("output project folder already exists")
+            shutil.rmtree(project_dir, ignore_errors=True)

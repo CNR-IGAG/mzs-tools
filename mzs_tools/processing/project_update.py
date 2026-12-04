@@ -35,7 +35,7 @@ UPDATE_STATUS_UP_TO_DATE = "up_to_date"
 UPDATE_STATUS_SKIPPED = "skipped"
 
 # matches the folder names created by MzSProjectManager.backup_project()
-BACKUP_DIR_RE = re.compile(r"_backup_v.+_\d{4}_\d{2}_\d{2}_\d{2}_\d{2}$")
+BACKUP_DIR_RE = re.compile(r"_backup_v.+_\d{4}_\d{2}_\d{2}_\d{2}_\d{2}(_\d+)?$")
 
 # older projects are cleared and rebuilt through the map canvas, so they must be opened in QGIS
 MIN_DETACHED_UPDATE_VERSION = "2.0.0"

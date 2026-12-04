@@ -76,6 +76,7 @@ from .standard_project_import import (
     import_standard_project,
     load_comuni_names,
 )
+from .task_runner import ProcessingCanceled
 
 # QGIS 3 / QGIS 4 compatibility (scoped enums first)
 try:
@@ -463,8 +464,12 @@ class ImportStandardProjectsInFolderAlgorithm(_StandardProjectImportAlgorithmBas
                     csv_dir=None,
                     comuni_names=comuni_names,
                     feedback=feedback,
+                    progress_range=(100 * i / len(projects), 100 * (i + 1) / len(projects)),
                     **common_values,
                 )
+            except ProcessingCanceled:
+                feedback.pushWarning(self.tr("Canceled while processing: {0}").format(p))
+                break
             except Exception as e:
                 failed.append(str(p))
                 feedback.reportError(f"{p}: {e}", fatalError=False)
@@ -636,7 +641,16 @@ class ExportProjectsInFolderToStandardAlgorithm(_StandardProjectExportAlgorithmB
                 break
             feedback.pushInfo(f"[{i + 1}/{len(projects)}] {p}")
             try:
-                result = export_project_to_standard(p, output_folder, indagini_format=fmt, feedback=feedback)
+                result = export_project_to_standard(
+                    p,
+                    output_folder,
+                    indagini_format=fmt,
+                    feedback=feedback,
+                    progress_range=(100 * i / len(projects), 100 * (i + 1) / len(projects)),
+                )
+            except ProcessingCanceled:
+                feedback.pushWarning(self.tr("Canceled while processing: {0}").format(p))
+                break
             except Exception as e:
                 failed.append(str(p))
                 feedback.reportError(f"{p}: {e}", fatalError=False)
@@ -796,6 +810,15 @@ class CleanPolygonsAlgorithm(_MzSToolsAlgorithmBase):
             raise QgsProcessingException(self.invalidSinkError(parameters, name))
         return sink, dest_id
 
+    @staticmethod
+    def _passthrough_geometry(geom):
+        """The geometry of an unprocessed feature for the MultiPolygon outputs: a polygon as is, else NULL."""
+        if geom.isNull() or geom.isEmpty() or geom.type() != Qgis.GeometryType.Polygon:
+            return QgsGeometry()
+        out = QgsGeometry(geom)
+        out.convertToMultiType()
+        return out
+
     def _read(self, source, crs, context, feedback):
         """Return the (fid, geometry in the working CRS) list and the {fid: attributes} map of a source."""
         transform = None
@@ -889,9 +912,13 @@ class CleanPolygonsAlgorithm(_MzSToolsAlgorithmBase):
         fields_changes.append(QgsField("area", QVariantCompat.Double))
         sink_changes, id_changes = self._sink(parameters, "OUTPUT_CHANGES", context, fields_changes, crs)
 
+        # features that cannot be processed (NULL, empty or non-polygonal geometry) are copied unchanged
+        skipped = set(result.stats.skipped)
         for key, source, (geoms, attrs), sink in zip(keys, sources, read, sinks, strict=True):
-            for fid, _geom in geoms:
+            for fid, original in geoms:
                 geom = result.geometries.get((key, fid))
+                if geom is None and (key, fid) in skipped:
+                    geom = self._passthrough_geometry(original)
                 if geom is None:
                     continue
                 feature = QgsFeature(source.fields())
@@ -920,7 +947,18 @@ class CleanPolygonsAlgorithm(_MzSToolsAlgorithmBase):
                     feature.setGeometry(geom)
                     sink_changes.addFeature(feature)
         for key, fid in result.stats.skipped:
-            feedback.pushWarning(self.tr("Skipped {0} feature {1}: empty or non-polygonal geometry").format(key, fid))
+            feedback.pushWarning(
+                self.tr(
+                    "{0} feature {1}: empty or non-polygonal geometry, not processed "
+                    "(attributes kept, non-polygonal geometry set to NULL)"
+                ).format(key, fid)
+            )
+        if skipped:
+            feedback.pushWarning(
+                self.tr("{0} features with NULL, empty or non-polygonal geometry were not processed.").format(
+                    len(skipped)
+                )
+            )
 
         if sink_merged is not None:
             outputs["OUTPUT_MERGED"] = id_merged

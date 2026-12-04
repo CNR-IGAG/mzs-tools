@@ -22,6 +22,7 @@ import sqlite3
 import zipfile
 from pathlib import Path
 
+import pytest
 from qgis.core import QgsApplication, QgsProcessingContext, QgsProcessingFeedback, QgsProject
 
 from mzs_tools.__about__ import __base_version__
@@ -113,3 +114,17 @@ def test_update_projects_in_folder_algorithm(mzs_provider, base_project_path_2_0
     assert results["UPDATED_COUNT"] == 0
     assert results["UP_TO_DATE_COUNT"] == 2
     assert results["SKIPPED_COUNT"] == 1
+
+
+@pytest.mark.parametrize(
+    "name,is_backup",
+    [
+        ("057001_Accumoli_backup_v2.0.5_2026_12_04_10_30", True),
+        ("057001_Accumoli_backup_v2.0.5_2026_12_04_10_30_2", True),
+        ("057001_Accumoli_2026", False),
+    ],
+)
+def test_backup_dir_pattern(name, is_backup):
+    from mzs_tools.processing.project_update import BACKUP_DIR_RE
+
+    assert bool(BACKUP_DIR_RE.search(name)) is is_backup

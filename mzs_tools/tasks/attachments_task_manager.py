@@ -20,7 +20,7 @@
 import contextlib
 import logging
 
-from qgis.core import Qgis, QgsApplication, QgsTask
+from qgis.core import Qgis, QgsApplication
 from qgis.gui import QgsMessageBarItem
 from qgis.PyQt import QtCore
 from qgis.PyQt.QtCore import QCoreApplication
@@ -70,6 +70,7 @@ class AttachmentsTaskManager:
         else:
             self.log("There is a problem with the project path! Process not started!", log_level=2)
             return
+        self.log_file_path.parent.mkdir(parents=True, exist_ok=True)
         self.file_handler = logging.FileHandler(self.log_file_path, encoding="utf-8")
         self.file_logger.addHandler(self.file_handler)
         formatter = logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
@@ -99,7 +100,6 @@ class AttachmentsTaskManager:
 
         self.manage_attachments_task = AttachmentsTask(prepend_ids=self.prepend_ids)
         self.manage_attachments_task.progressChanged.connect(self._on_manage_attachments_task_progress)
-        # self.manage_attachments_task.statusChanged.connect(self._on_manage_attachments_task_status_changed)
         self.manage_attachments_task.taskCompleted.connect(self._on_task_completed)
         self.manage_attachments_task.taskTerminated.connect(self._on_task_terminated)
 
@@ -108,11 +108,6 @@ class AttachmentsTaskManager:
     def _on_manage_attachments_task_progress(self, progress):
         with contextlib.suppress(Exception):
             self.progress_bar.setValue(int(progress))
-
-    def _on_manage_attachments_task_status_changed(self, status):
-        self.log(f"Task status changed: {status}")
-        if status == QgsTask.TaskStatus.Terminated:
-            self.task_failed = True
 
     def _on_task_completed(self):
         self.finished = True

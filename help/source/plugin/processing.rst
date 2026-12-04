@@ -83,7 +83,8 @@ cartella* creano un nuovo progetto MzS Tools per ogni progetto standard (shapefi
 - L'algoritmo per le cartelle considera progetto standard ogni cartella che contiene una sottocartella ``Indagini``; la
   cartella di output e i progetti MzS Tools presenti nella cartella non vengono esaminati.
 - Se l'importazione dei dati non va a buon fine, il progetto creato viene comunque mantenuto. Il report
-  dell'importazione viene salvato nella cartella ``Allegati/log`` del nuovo progetto.
+  dell'importazione viene salvato nella cartella ``Allegati/log`` del nuovo progetto. Se l'algoritmo viene annullato
+  dall'utente, il progetto incompleto viene invece eliminato.
 
 .. Note:: L'importazione dei dati delle indagini dal database Access richiede Java e le librerie Python di MzS Tools
    (vedi: :ref:`plugin-deps`).
@@ -129,7 +130,9 @@ L'algoritmo *Pulizia topologica dei poligoni* (gruppo *Geometrie*) esegue la ste
 Oltre ai layer ripuliti, che mantengono gli attributi originali, l'algoritmo può creare facoltativamente un layer con
 l'unione dei due layer ripuliti (con il campo ``LAYER_SRC`` che indica il layer di origine) e il layer delle **Aree
 modificate** (aree aggiunte e rimosse da ogni poligono e poligoni eliminati). Il registro dell'algoritmo riporta un
-riepilogo dell'elaborazione e il numero di elementi modificati ed eliminati per ogni layer.
+riepilogo dell'elaborazione e il numero di elementi modificati ed eliminati per ogni layer. Gli elementi con geometria
+nulla, vuota o non poligonale non vengono elaborati: sono copiati invariati nei layer di output (con la geometria
+nulla se non poligonale) e il registro ne riporta il numero.
 
 Modelli e qgis_process
 """"""""""""""""""""""
@@ -140,11 +143,13 @@ cartella): gli algoritmi di gestione, importazione ed esportazione dei progetti 
 elaborata o creata, che può essere utilizzata come input dell'algoritmo successivo.
 
 Gli algoritmi possono essere eseguiti anche da riga di comando, senza avviare l'interfaccia di QGIS, tramite
-``qgis_process``. Ad esempio, per aggiornare tutti i progetti di una cartella:
+``qgis_process``. Il nome da usare per abilitare il plugin è quello della cartella in cui è installato, ``MzSTools``
+(i nomi degli algoritmi, ad esempio ``mzs_tools:update_projects_in_folder``, non cambiano). Ad esempio, per aggiornare
+tutti i progetti di una cartella:
 
 .. code-block:: console
 
-   qgis_process plugins enable mzs_tools
+   qgis_process plugins enable MzSTools
    qgis_process run mzs_tools:update_projects_in_folder -- INPUT_FOLDER=/percorso/progetti BACKUP=true
 
 L'elenco degli algoritmi disponibili e la descrizione dei relativi parametri si ottengono con:

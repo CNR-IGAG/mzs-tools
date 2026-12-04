@@ -210,3 +210,46 @@ def test_clean_polygons_algorithm_geographic_crs_raises(mzs_provider):
             QgsProcessingFeedback(),
             catchExceptions=False,
         )
+
+
+class WarningFeedback(QgsProcessingFeedback):
+    def __init__(self):
+        super().__init__()
+        self.warnings: list[str] = []
+
+    def pushWarning(self, warning):
+        self.warnings.append(warning)
+        super().pushWarning(warning)
+
+
+def test_clean_polygons_algorithm_keeps_features_with_unusable_geometry(mzs_provider):
+    layer = QgsVectorLayer("Polygon?crs=EPSG:32633&field=label:string", "mixed", "memory")
+    wkts = {
+        "valid": "Polygon((0 0, 10 0, 10 10, 0 10, 0 0))",
+        "bowtie": "Polygon((20 0, 30 10, 30 0, 20 10, 20 0))",  # invalid, repaired
+        "null": None,
+        "degenerate": "Polygon((40 0, 41 0, 42 0, 40 0))",  # collinear: nothing left after the repair
+    }
+    for label, wkt in wkts.items():
+        feature = QgsFeature(layer.fields())
+        feature.setAttributes([label])
+        if wkt:
+            feature.setGeometry(QgsGeometry.fromWkt(wkt))
+        assert layer.dataProvider().addFeature(feature)
+    context = QgsProcessingContext()
+    feedback = WarningFeedback()
+    alg = QgsApplication.processingRegistry().createAlgorithmById("mzs_tools:clean_polygons")
+
+    results, ok = alg.run({"INPUT": layer, "OUTPUT": "memory:"}, context, feedback, catchExceptions=False)
+
+    assert ok
+    out = {f["label"]: f for f in QgsProcessingUtils.mapLayerFromString(results["OUTPUT"], context).getFeatures()}
+    # no feature is lost
+    assert set(out) == set(wkts)
+    assert abs(out["valid"].geometry().area() - 100) < 1e-6
+    assert out["bowtie"].geometry().area() > 0
+    assert out["null"].geometry().isNull()
+    assert abs(out["degenerate"].geometry().area()) < 1e-9
+    assert not out["degenerate"].geometry().isNull()
+    # the unprocessed features are reported
+    assert any("2 features" in w for w in feedback.warnings)

@@ -25,7 +25,7 @@ from qgis.core import QgsTask
 from qgis.utils import spatialite_connect
 
 from ..core.mzs_project_manager import MzSProjectManager
-from ..tasks.common_functions import setup_mdb_connection
+from .access_db_connection import AccessDbConnection
 
 
 class ExportSitiPuntualiTask(QgsTask):
@@ -80,12 +80,12 @@ class ExportSitiPuntualiTask(QgsTask):
                 # setup mdb connection
                 self.logger.debug("Setting up mdb connection...")
                 try:
-                    connected, self.mdb_connection = setup_mdb_connection(self.mdb_path)
+                    # assigned only once open: close() fails on a connection that never opened
+                    connection = AccessDbConnection(self.mdb_path)
+                    connection.open()
+                    self.mdb_connection = connection
                 except Exception as e:
                     self.exception = e
-                    return False
-
-                if not connected:
                     return False
 
             elif self.data_source == "sqlite":

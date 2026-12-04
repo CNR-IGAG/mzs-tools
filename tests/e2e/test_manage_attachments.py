@@ -83,10 +83,12 @@ def test_manage_attachments(
     # to be able to prepend IDs, these files are copied for each feature
     assert "Attachment ./Allegati/Documenti/057001P81-P87.pdf copied to" in log_text
     assert (
-        "Attachment path updated in the database to Allegati/Documenti/057001P82RGM129_057001P81-P87.pdf" in log_text
+        "Attachment path updated in the database to ./Allegati/Documenti/057001P82RGM129_057001P81-P87.pdf" in log_text
     )
     assert "Attachment ./Allegati/Documenti/057001P88-P90.pdf copied to" in log_text
-    assert "Attachment path updated in the database to Allegati/Documenti/057001P89DS136_057001P88-P90.pdf" in log_text
+    assert (
+        "Attachment path updated in the database to ./Allegati/Documenti/057001P89DS136_057001P88-P90.pdf" in log_text
+    )
 
 
 def test_manage_attachments_task(plugin, qgis_iface, prj_manager, base_project_path_current_imported):
