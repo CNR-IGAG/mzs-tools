@@ -186,19 +186,21 @@ def test_csv_with_bom_decimal_comma_and_missing_optional_column_is_imported(qgis
     assert _query(project_db, "SELECT COUNT(*) FROM sito_puntuale WHERE quota_slm IS NULL") == [(3,)]
 
 
-def test_failing_child_rolls_back_only_its_site(qgis_app, tmp_path, project_db, make_task):
+def test_failing_child_is_skipped_keeping_its_site(qgis_app, tmp_path, project_db, make_task):
+    """An indagine violating a constraint is skipped with its descendants; its site and siblings are imported."""
     shapefile, csv_files = _puntuali_dataset(tmp_path, failing_site=2)
     task = make_task(ImportSitiPuntualiTask, shapefile, csv_files)
 
     assert task.run() is True
-    assert task.sites_imported == 2
-    assert task.sites_failed == 1
+    assert task.sites_imported == 3
+    assert task.sites_failed == 0
+    assert task.children_failed == 1
 
-    # sites 1 and 3 are complete
-    assert _query(project_db, "SELECT pkuid FROM sito_puntuale ORDER BY pkuid") == [(1,), (3,)]
-    assert _query(project_db, "SELECT pkuid FROM indagini_puntuali ORDER BY pkuid") == [(1,), (4,)]
-    assert _query(project_db, "SELECT pkuid FROM parametri_puntuali ORDER BY pkuid") == [(1,), (4,)]
-    assert _query(project_db, "SELECT pkuid FROM curve ORDER BY pkuid") == [(1,), (4,)]
+    # site 2 is imported with its valid indagine (2), without the failing one (3)
+    assert _query(project_db, "SELECT pkuid FROM sito_puntuale ORDER BY pkuid") == [(1,), (2,), (3,)]
+    assert _query(project_db, "SELECT pkuid FROM indagini_puntuali ORDER BY pkuid") == [(1,), (2,), (4,)]
+    assert _query(project_db, "SELECT pkuid FROM parametri_puntuali ORDER BY pkuid") == [(1,), (2,), (4,)]
+    assert _query(project_db, "SELECT pkuid FROM curve ORDER BY pkuid") == [(1,), (2,), (4,)]
 
 
 class _BusyOnFirstRelease:
@@ -242,6 +244,40 @@ def test_site_is_retried_after_a_busy_commit(qgis_app, tmp_path, project_db, mak
     # committed: visible from another connection after the task closed its own
     assert _query(project_db, "SELECT COUNT(*) FROM sito_puntuale") == [(3,)]
     assert _query(project_db, "SELECT COUNT(*) FROM indagini_puntuali") == [(3,)]
+
+
+class _BusyOnFirstIndagine(_BusyOnFirstRelease):
+    """A connection whose first insert of an indagine fails as if the database were locked."""
+
+    def execute(self, sql, *args):
+        if self.busy_releases and sql.lstrip().upper().startswith("INSERT") and "indagini_puntuali" in sql:
+            self.busy_releases -= 1
+            raise sqlite3.OperationalError("database is locked")
+        return self._connection.execute(sql, *args)
+
+
+def test_lock_on_a_child_retries_the_whole_site(qgis_app, tmp_path, project_db, make_task, monkeypatch):
+    """A lock is not a broken child: the site is retried and imported complete, nothing is skipped."""
+    from mzs_tools.tasks import import_siti_common
+
+    connections = []
+    spatialite_connect = import_siti_common.spatialite_connect
+
+    def busy_connect(*args, **kwargs):
+        connections.append(_BusyOnFirstIndagine(spatialite_connect(*args, **kwargs)))
+        return connections[-1]
+
+    monkeypatch.setattr(import_siti_common, "spatialite_connect", busy_connect)
+    monkeypatch.setattr("time.sleep", lambda _delay: None)
+    shapefile, csv_files = _puntuali_dataset(tmp_path)
+    task = make_task(ImportSitiPuntualiTask, shapefile, csv_files)
+
+    assert task.run() is True
+    assert connections[0].busy_releases == 0
+    assert (task.sites_imported, task.sites_failed, task.children_failed) == (3, 0, 0)
+    assert _query(project_db, "SELECT COUNT(*) FROM sito_puntuale") == [(3,)]
+    assert _query(project_db, "SELECT COUNT(*) FROM indagini_puntuali") == [(3,)]
+    assert _query(project_db, "SELECT COUNT(*) FROM curve") == [(3,)]
 
 
 def test_linear_sites_keep_zero_quota_and_link_children(qgis_app, tmp_path, project_db, make_task):

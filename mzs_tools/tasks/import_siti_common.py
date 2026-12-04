@@ -20,8 +20,10 @@
 """Machinery shared by the import of the punctual and linear survey data.
 
 A survey import reads a hierarchy of tables (siti -> indagini -> parametri [-> curve]) from an MDB, an SQLite
-database or a set of CSV files, and writes it into the project database. Every site is written together with all
-its descendants in a single transaction (SAVEPOINT): a failure anywhere in the tree rolls back that site only.
+database or a set of CSV files, and writes it into the project database. Every site is written in a single
+transaction (SAVEPOINT) with its descendants: a site that cannot be inserted is not imported at all, while a
+descendant that cannot be inserted is skipped with its own descendants (nested SAVEPOINT), keeping the site and
+the rest of its data.
 
 ``QgsTask.run()`` runs in a worker thread: it only uses its own database connections and plain Python data, never
 iface, QgsProject or the project layers.
@@ -47,6 +49,12 @@ from .access_db_connection import AccessDbConnection
 ATTACHMENTS_REL_PATH = "./Allegati/Documenti/"
 
 SAVEPOINT = "import_site"
+CHILD_SAVEPOINT = "import_child"
+
+
+def _is_lock_error(error: Exception) -> bool:
+    """A database lock: the whole site is retried (retry_on_lock), the child is not skipped."""
+    return isinstance(error, sqlite3.OperationalError) and "database is locked" in str(error)
 
 
 @dataclass(frozen=True)
@@ -237,6 +245,9 @@ class SurveyImportTask(QgsTask):
         self.sites_imported = 0
         self.sites_failed = 0
         self.sites_skipped = 0
+        self.children_failed = 0
+        # children skipped while importing the current site (counted only if the site is imported)
+        self._site_children_failed = 0
 
         # the logger is configured in the import data dialog module
         self.logger = logging.getLogger("mzs_tools.tasks.import_data")
@@ -277,7 +288,7 @@ class SurveyImportTask(QgsTask):
             self.logger.warning(f"\n{'#' * 50}\n# Running in DEBUG MODE! Data will be DESTROYED! #\n{'#' * 50}")
 
         self.iterations = 0
-        self.sites_imported = self.sites_failed = self.sites_skipped = 0
+        self.sites_imported = self.sites_failed = self.sites_skipped = self.children_failed = 0
         try:
             return self._run()
         except Exception as e:
@@ -319,7 +330,7 @@ class SurveyImportTask(QgsTask):
 
         self.logger.info(
             f"{self.SITE.name}: {self.sites_imported} imported, {self.sites_failed} failed "
-            f"(rolled back), {self.sites_skipped} skipped"
+            f"(rolled back), {self.sites_skipped} skipped; {self.children_failed} related records not imported"
         )
         return True
 
@@ -421,6 +432,7 @@ class SurveyImportTask(QgsTask):
             self.sites_failed += 1
         else:
             self.sites_imported += 1
+            self.children_failed += self._site_children_failed
 
     def _site_geometry(self, geometry: QgsGeometry, site_id: str) -> QgsGeometry:
         if geometry.get().is3D():
@@ -430,9 +442,12 @@ class SurveyImportTask(QgsTask):
 
     @retry_on_lock()
     def _import_site_tree(self, source_row: dict, wkt: str):
-        """Insert a site and all its descendants, or nothing at all."""
+        """Insert a site and its descendants: nothing if the site fails, the site without the failing descendants
+        otherwise."""
         connection = self.db_connection
         site = self._prepare_site(source_row, wkt)
+        # reset on every attempt: a retried site starts again from scratch
+        self._site_children_failed = 0
         connection.execute(f"SAVEPOINT {SAVEPOINT}")  # type: ignore[union-attr]
         try:
             site_id = self._insert_row(self.SITE, site)
@@ -467,10 +482,29 @@ class SurveyImportTask(QgsTask):
             return
         spec = self.LEVELS[level]
         for source_row in self.children[level].get(parent_source_pkey, {}).values():
+            self._insert_child_tree(level, spec, source_row, parent_id)
+
+    def _insert_child_tree(self, level: int, spec: TableSpec, source_row: dict, parent_id: str):
+        """Insert a child with its descendants; on failure skip it with its descendants, keeping the rest."""
+        connection = self.db_connection
+        label = source_row.get(spec.id_field) if spec.id_field else source_row[spec.pkey]
+        connection.execute(f"SAVEPOINT {CHILD_SAVEPOINT}")  # type: ignore[union-attr]
+        try:
             row = self._prepare_child(spec, source_row, parent_id)
             stored_id = self._insert_row(spec, row)
             # children are linked to the ID stored by the DB, which triggers may have rewritten
             self._insert_children(level + 1, source_row[spec.pkey], stored_id)
+        except Exception as e:
+            # a lock is retried for the whole site; a RAISE(ROLLBACK) in a trigger has already ended the
+            # transaction, losing the site too
+            if _is_lock_error(e) or not connection.in_transaction:  # type: ignore[union-attr]
+                raise
+            connection.execute(f"ROLLBACK TO {CHILD_SAVEPOINT}")  # type: ignore[union-attr]
+            connection.execute(f"RELEASE {CHILD_SAVEPOINT}")  # type: ignore[union-attr]
+            self._site_children_failed += 1
+            self.logger.error(f"{spec.name} {label} not imported (with its related data): {e}")
+            return
+        connection.execute(f"RELEASE {CHILD_SAVEPOINT}")  # type: ignore[union-attr]
 
     def _prepare_child(self, spec: TableSpec, source_row: dict, parent_id: str) -> dict:
         row = {k: (None if v == "" else v) for k, v in source_row.items()}
