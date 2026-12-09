@@ -22,13 +22,13 @@ import site
 import sys
 from pathlib import Path
 
-from qgis.core import QgsApplication
+from qgis.core import Qgis, QgsApplication
 from qgis.PyQt.QtCore import QCoreApplication
 from qgis.PyQt.QtWidgets import QMessageBox
 from qgis.utils import iface
 
-from ..__about__ import DIR_PLUGIN_ROOT
-from ..plugin_utils.misc import run_cmd
+from ..__about__ import DIR_PLUGIN_ROOT, __title__
+from ..plugin_utils.misc import remove_message_bar_item, run_cmd
 from .logging import MzSToolsLogger
 
 
@@ -234,20 +234,17 @@ class DependencyManager:
             if reply != QMessageBox.StandardButton.Yes:
                 return False
 
-        # Show progress message
-        self.log(
-            self.tr(
-                "Installing Python dependencies. This may take a few moments or several minutes depending on the number and nature of the packages."
-            ),
-            log_level=0,  # Info
-            push=True,
-            duration=10,
+        # Show progress message, until the installation ends
+        msg = self.tr(
+            "Installing Python dependencies. This may take a few moments or several minutes depending on the number and nature of the packages."
         )
+        self.log(msg, log_level=0)  # Info
+        message_bar = self.iface.messageBar()  # type: ignore[attr-defined]
+        progress_item = message_bar.pushWidget(message_bar.createMessage(__title__, msg), Qgis.MessageLevel.Info)
 
         success = self.install_dependencies(requirements_for_install)  # Use full requirements with versions
 
-        # Clear progress message
-        self.iface.messageBar().clearWidgets()  # type: ignore[attr-defined]
+        remove_message_bar_item(message_bar, progress_item)
 
         if success:
             self.log(

@@ -17,6 +17,7 @@
 # along with MzS Tools.  If not, see <https://www.gnu.org/licenses/>.
 # -----------------------------------------------------------------------------
 
+import contextlib
 import os
 import sqlite3
 import time
@@ -30,6 +31,7 @@ from qgis.core import (
     QgsMapSettings,
     QgsSettings,
 )
+from qgis.gui import QgsMessageBar, QgsMessageBarItem
 from qgis.PyQt.QtCore import QCoreApplication, QLocale, QSize, Qt, QTranslator
 from qgis.PyQt.QtGui import QImage, QPainter
 from qgis.PyQt.QtWidgets import QLabel, QMessageBox, QProgressDialog
@@ -37,6 +39,18 @@ from qgis.utils import iface
 
 from ..__about__ import DIR_PLUGIN_ROOT
 from ..plugin_utils.logging import MzSToolsLogger
+
+
+def remove_message_bar_item(message_bar: QgsMessageBar, item: QgsMessageBarItem | None) -> None:
+    """Remove an item pushed to the message bar, unless it is already gone (dismissed by the user).
+
+    The QGIS message bar is shared with QGIS and the other plugins: remove only the items pushed by the plugin,
+    never all of them with ``clearWidgets()``.
+    """
+    if item is None:
+        return
+    with contextlib.suppress(RuntimeError):  # already deleted
+        message_bar.popWidget(item)
 
 
 def install_translator() -> QTranslator | None:

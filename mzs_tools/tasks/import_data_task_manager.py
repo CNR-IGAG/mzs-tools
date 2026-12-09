@@ -31,6 +31,7 @@ from qgis.utils import iface
 from ..__about__ import __version__
 from ..core.mzs_project_manager import MzSProjectManager
 from ..plugin_utils.logging import MzSToolsLogger
+from ..plugin_utils.misc import remove_message_bar_item
 from ..plugin_utils.qt_compat import get_alignment_flag
 from .import_shapefile_task import ImportShapefileTask
 from .import_siti_lineari_task import ImportSitiLineariTask
@@ -112,6 +113,7 @@ class ImportDataTaskManager:
         # set when the import ends (all tasks done or cancelled)
         self.finished: bool = False
         self.progress_bar: QProgressBar | None = None
+        self.progress_item: QgsMessageBarItem | None = None
         self.log_file_path: Path | None = None
         self.file_handler: logging.FileHandler | None = None
         self._sequence: TaskSequence | None = None
@@ -206,7 +208,7 @@ class ImportDataTaskManager:
         cancel_button.clicked.connect(self.cancel_tasks)
         progress_msg.layout().addWidget(cancel_button)
 
-        self.iface.messageBar().pushWidget(progress_msg, Qgis.MessageLevel.Info)  # type: ignore[attr-defined]
+        self.progress_item = self.iface.messageBar().pushWidget(progress_msg, Qgis.MessageLevel.Info)  # type: ignore[attr-defined]
 
         # Connect progress to the global signal (fires for all tasks, used for the bar only)
         QgsApplication.taskManager().progressChanged.connect(self._on_tasks_progress)
@@ -237,7 +239,7 @@ class ImportDataTaskManager:
             level = Qgis.MessageLevel.Warning
 
         self.file_logger.info(f"{'#' * 15} {msg}")
-        self.iface.messageBar().clearWidgets()  # type: ignore[attr-defined]
+        remove_message_bar_item(self.iface.messageBar(), self.progress_item)  # type: ignore[attr-defined]
         log_text = self.log_file_path.read_text(encoding="utf-8") if self.log_file_path else ""  # type: ignore[union-attr]
         self.iface.messageBar().pushMessage(  # type: ignore[attr-defined]
             "MzS Tools",
@@ -258,7 +260,7 @@ class ImportDataTaskManager:
         if self._sequence is not None:
             self._sequence.cancel()
 
-        self.iface.messageBar().clearWidgets()  # type: ignore[attr-defined]
+        remove_message_bar_item(self.iface.messageBar(), self.progress_item)  # type: ignore[attr-defined]
         self.iface.messageBar().pushMessage(  # type: ignore[attr-defined]
             "MzS Tools", self.tr("Data import cancelled!"), level=Qgis.MessageLevel.Warning
         )

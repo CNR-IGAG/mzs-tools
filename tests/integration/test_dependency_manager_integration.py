@@ -160,7 +160,8 @@ class TestInstallPythonDependenciesIntegration:
             ),
         ):
             dm = DependencyManager()
-            dm.iface.messageBar().clearWidgets = Mock()  # type: ignore # Add clearWidgets mock
+            # the progress message is pushed to and removed from the message bar of dm.iface
+            dm.iface = Mock()
 
             # Mock install_dependencies to avoid actual installation
             with patch.object(dm, "install_dependencies", return_value=True) as mock_install:
@@ -168,6 +169,9 @@ class TestInstallPythonDependenciesIntegration:
 
         assert result is True
         assert mock_install.called
+        message_bar = dm.iface.messageBar.return_value
+        message_bar.popWidget.assert_called_once_with(message_bar.pushWidget.return_value)
+        message_bar.clearWidgets.assert_not_called()
 
     def test_install_python_dependencies_failure_handling(self, tmp_path):
         """Test install_python_dependencies handles installation failure."""
@@ -184,9 +188,10 @@ class TestInstallPythonDependenciesIntegration:
             ),
         ):
             dm = DependencyManager()
-            dm.iface.messageBar().clearWidgets = Mock()  # type: ignore # Add clearWidgets mock
             # Mock pushMessage to accept showMore argument
             dm.iface.messageBar().pushMessage = Mock()  # type: ignore
+            # the progress message is pushed to and removed from the message bar of dm.iface
+            dm.iface = Mock()
 
             # Mock install_dependencies to return failure
             with patch.object(dm, "install_dependencies", return_value=False):

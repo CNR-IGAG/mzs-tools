@@ -33,6 +33,7 @@ from qgis.utils import iface
 from ..__about__ import __version__
 from ..core.mzs_project_manager import MzSProjectManager
 from ..plugin_utils.logging import MzSToolsLogger
+from ..plugin_utils.misc import remove_message_bar_item
 from ..plugin_utils.qt_compat import get_alignment_flag
 from ..plugin_utils.settings import PlgOptionsManager
 from .attachments_task import AttachmentsTask
@@ -54,6 +55,7 @@ class AttachmentsTaskManager:
             self.file_logger.addHandler(handler)
 
         self.manage_attachments_task = None
+        self.progress_item: QgsMessageBarItem | None = None
 
         self.task_failed = False
         # set when the check ends (task completed, terminated or cancelled)
@@ -98,7 +100,7 @@ class AttachmentsTaskManager:
         cancel_button.clicked.connect(self.cancel_tasks)
         progress_msg.layout().addWidget(cancel_button)
 
-        self.iface.messageBar().pushWidget(progress_msg, Qgis.MessageLevel.Info)  # type: ignore[attr-defined]
+        self.progress_item = self.iface.messageBar().pushWidget(progress_msg, Qgis.MessageLevel.Info)  # type: ignore[attr-defined]
 
         # QgsApplication.taskManager().progressChanged.connect(self._on_manage_attachments_task_progress)
         # QgsApplication.taskManager().allTasksFinished.connect(self._on_manage_attachments_task_completed)
@@ -119,7 +121,7 @@ class AttachmentsTaskManager:
         msg = self.tr("Attachment check completed successfully. Check the log for missing files or other problems.")
         self.file_logger.info(f"{'#' * 15} {msg}")
 
-        self.iface.messageBar().clearWidgets()  # type: ignore[attr-defined]
+        remove_message_bar_item(self.iface.messageBar(), self.progress_item)  # type: ignore[attr-defined]
         # load log file
         log_text = self.log_file_path.read_text(encoding="utf-8")
         self.iface.messageBar().pushMessage(  # type: ignore[attr-defined]
@@ -138,7 +140,7 @@ class AttachmentsTaskManager:
         msg = self.tr("Attachment check terminated. Check the log for details.")
         self.file_logger.info(f"{'#' * 15} {msg}")
 
-        self.iface.messageBar().clearWidgets()  # type: ignore[attr-defined]
+        remove_message_bar_item(self.iface.messageBar(), self.progress_item)  # type: ignore[attr-defined]
         # load log file
         log_text = self.log_file_path.read_text(encoding="utf-8")
         self.iface.messageBar().pushMessage(  # type: ignore[attr-defined]
@@ -167,7 +169,7 @@ class AttachmentsTaskManager:
                         signal.disconnect(slot)
                 task.cancel()
 
-        self.iface.messageBar().clearWidgets()  # type: ignore[attr-defined]
+        remove_message_bar_item(self.iface.messageBar(), self.progress_item)  # type: ignore[attr-defined]
         self.iface.messageBar().pushMessage(  # type: ignore[attr-defined]
             "MzS Tools", self.tr("Attachment check cancelled!"), level=Qgis.MessageLevel.Warning
         )

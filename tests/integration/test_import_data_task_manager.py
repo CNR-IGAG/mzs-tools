@@ -76,6 +76,7 @@ def manager_with_mock_iface(tmp_path, mock_message_bar):
         log_file = tmp_path / "test_import.log"
         log_file.write_text("test log content", encoding="utf-8")
         mgr.log_file_path = log_file
+        mgr.progress_item = MagicMock()
 
         yield mgr
 
@@ -149,7 +150,9 @@ def test_on_tasks_completed_success(manager_with_mock_iface, mock_message_bar):
 
     mgr._on_tasks_completed()
 
-    mock_message_bar.clearWidgets.assert_called_once()
+    # only the own progress message is removed: the message bar is shared with QGIS and other plugins
+    mock_message_bar.popWidget.assert_called_once_with(mgr.progress_item)
+    mock_message_bar.clearWidgets.assert_not_called()
     call_kwargs = mock_message_bar.pushMessage.call_args
     assert call_kwargs.kwargs["level"] == Qgis.MessageLevel.Success
 
@@ -161,7 +164,8 @@ def test_on_tasks_completed_with_failure(manager_with_mock_iface, mock_message_b
 
     mgr._on_tasks_completed()
 
-    mock_message_bar.clearWidgets.assert_called_once()
+    mock_message_bar.popWidget.assert_called_once_with(mgr.progress_item)
+    mock_message_bar.clearWidgets.assert_not_called()
     call_kwargs = mock_message_bar.pushMessage.call_args
     assert call_kwargs.kwargs["level"] == Qgis.MessageLevel.Warning
 
@@ -231,7 +235,8 @@ def test_cancel_tasks_cancels_only_own_tasks(manager_with_mock_iface, mock_messa
         mock_cancel_all.assert_not_called()
     mgr._sequence.cancel.assert_called_once()
 
-    mock_message_bar.clearWidgets.assert_called_once()
+    mock_message_bar.popWidget.assert_called_once_with(mgr.progress_item)
+    mock_message_bar.clearWidgets.assert_not_called()
     call_kwargs = mock_message_bar.pushMessage.call_args
     assert call_kwargs.kwargs["level"] == Qgis.MessageLevel.Warning
 
