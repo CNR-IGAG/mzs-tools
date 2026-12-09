@@ -40,7 +40,9 @@ class ExportSitiPuntualiTask(QgsTask):
 
         self.data_source = data_source
 
-        self.prj_manager = prj_manager if prj_manager is not None else MzSProjectManager.instance()
+        # read in the main thread: run() works in a worker thread and must not follow the project currently
+        # open in QGIS, which the user can close or replace while the task runs
+        self.db_path = (prj_manager if prj_manager is not None else MzSProjectManager.instance()).db_path
         self.spatialite_db_connection = None
         self.mdb_connection = None
         self.sqlite_db_connection = None
@@ -207,7 +209,7 @@ class ExportSitiPuntualiTask(QgsTask):
 
     def get_spatialite_db_connection(self):
         if not self.spatialite_db_connection:
-            self.spatialite_db_connection = spatialite_connect(str(self.prj_manager.db_path))
+            self.spatialite_db_connection = spatialite_connect(str(self.db_path))
         return self.spatialite_db_connection
 
     def get_sqlite_db_connection(self):

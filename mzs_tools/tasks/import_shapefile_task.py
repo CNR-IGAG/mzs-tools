@@ -65,6 +65,9 @@ class ImportShapefileTask(QgsTask):
         self.logger = logging.getLogger("mzs_tools.tasks.import_data")
 
         self.prj_manager = prj_manager if prj_manager is not None else MzSProjectManager.instance()
+        # read in the main thread: run() works in a worker thread and must not follow the project currently
+        # open in QGIS, which the user can close or replace while the task runs
+        self.project_path = self.prj_manager.project_path
 
         self.proj_paths = proj_paths
         self.shapefile_name = shapefile_name
@@ -100,7 +103,7 @@ class ImportShapefileTask(QgsTask):
             self._setup_error = e
 
     def run(self):
-        if not self.prj_manager.project_path:
+        if not self.project_path:
             self.logger.error("No project is currently loaded!")
             return False
 
@@ -124,9 +127,7 @@ class ImportShapefileTask(QgsTask):
                 # copy spettri files to the project folder
                 spettri_path = self.proj_paths["Spettri"]["path"]
                 if spettri_path and spettri_path.exists():
-                    shutil.copytree(
-                        spettri_path, self.prj_manager.project_path / "Allegati" / "Spettri", dirs_exist_ok=True
-                    )
+                    shutil.copytree(spettri_path, self.project_path / "Allegati" / "Spettri", dirs_exist_ok=True)
 
             source_layer = QgsVectorLayer(str(shapefile_path), self.shapefile_name, "ogr")
             if not source_layer.isValid():

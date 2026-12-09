@@ -116,6 +116,31 @@ def test_plugin_initGui_and_unload(plugin, qgis_iface, monkeypatch, qtbot):
     assert sip.isdeleted(toolbar)
 
 
+def test_unload_cancels_running_tasks(plugin, qgis_iface, monkeypatch):
+    """Background tasks still running when the plugin is unloaded are cancelled, ended ones are left alone."""
+    monkeypatch.setattr("mzs_tools.mzs_tools.install_translator", lambda: None)
+    plugin_instance = plugin(qgis_iface)
+    monkeypatch.setattr(qgis_iface, "addPluginToDatabaseMenu", Mock(), raising=False)
+    monkeypatch.setattr(qgis_iface, "removePluginDatabaseMenu", Mock(), raising=False)
+    monkeypatch.setattr(qgis_iface, "pluginHelpMenu", Mock(), raising=False)
+    monkeypatch.setattr(qgis_iface, "registerOptionsWidgetFactory", Mock(), raising=False)
+    monkeypatch.setattr(qgis_iface, "unregisterOptionsWidgetFactory", Mock(), raising=False)
+    plugin_instance.initGui()
+
+    running_merge = Mock(is_running=True)
+    running_import = Mock(is_running=True)
+    ended_export = Mock(is_running=False)
+    plugin_instance.merge_task_manager = running_merge
+    plugin_instance.dlg_import_data = Mock(import_data_task_manager=running_import)
+    plugin_instance.dlg_export_data = Mock(export_data_task_manager=ended_export)
+
+    plugin_instance.unload()
+
+    running_merge.cancel_tasks.assert_called_once()
+    running_import.cancel_tasks.assert_called_once()
+    ended_export.cancel_tasks.assert_not_called()
+
+
 # def test_check_project_read_signal(plugin, qgis_iface, monkeypatch):
 #     """Test that the plugin connects to the projectRead signal without errors."""
 #     # monkeypatch qgis_iface.projectRead to be a Mock

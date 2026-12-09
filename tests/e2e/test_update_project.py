@@ -108,7 +108,14 @@ def perform_update(
         reload_project: Whether to reload the project after update (default: True)
     """
     patch_message_bar(monkeypatch)
+    # a reloaded project is checked through projectRead: update_current_project() checks only a project it did
+    # not reload
+    add_project = Mock(wraps=qgis_iface.addProject)
+    monkeypatch.setattr(qgis_iface, "addProject", add_project, raising=False)
+    check_project = Mock(wraps=plugin_instance.check_project)
+    monkeypatch.setattr(plugin_instance, "check_project", check_project)
     plugin_instance.update_current_project()
+    assert check_project.call_count == (0 if add_project.called else 1)
 
     if reload_project:
         # Manually load the updated project as addProject is mocked
@@ -150,15 +157,19 @@ def verify_update_history(prj_manager: Any, project_version: str, check_history_
     assert len(history) > 0
 
     sql_scripts_applied = []
+    project_notes = []
     for record in history:
         assert record["from_version"] == project_version
         assert record["to_version"] == __version__
         if record["updated_component"] == "project":
-            # Different message for pre-2.0 vs 2.0+ projects
-            expected_note = "rebuilding project" if check_history_table_before else "project updated successfully"
-            assert expected_note in record["notes"]
+            project_notes.append(record["notes"])
         else:
             sql_scripts_applied.append(record["notes"])
+
+    # pre-2.0 projects are cleared and rebuilt first; every update ends with the completion record
+    if check_history_table_before:
+        assert "rebuilding project" in project_notes[0]
+    assert "project updated successfully" in project_notes[-1]
 
     return sql_scripts_applied
 

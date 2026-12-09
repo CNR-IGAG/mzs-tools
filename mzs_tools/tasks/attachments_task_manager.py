@@ -61,6 +61,11 @@ class AttachmentsTaskManager:
 
         self.debug = PlgOptionsManager.get_plg_settings().debug_mode
 
+    @property
+    def is_running(self) -> bool:
+        """True from the submission of the task until it ends or is cancelled."""
+        return self.manage_attachments_task is not None and not self.finished
+
     def start_manage_attachments_task(self):
         # setup file-based logging
         timestamp = QtCore.QDateTime.currentDateTime().toString("yyyy-MM-dd_hh-mm-ss")

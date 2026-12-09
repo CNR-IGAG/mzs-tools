@@ -82,6 +82,7 @@ class MzSTools:
         self.dlg_clean_polygons = None
         self.dlg_load_ogc_services = None
         self.dlg_merge_projects = None
+        self.dlg_manage_attachments = None
         self.merge_task_manager = None
         self.provider = None
 
@@ -123,6 +124,9 @@ class MzSTools:
         # and set some gui elements (actions) even when reloading the plugin in an already open project
         # https://qgis.org/pyqgis/master/gui/QgisInterface.html#qgis.gui.QgisInterface.newProjectCreated
         self.iface.newProjectCreated.connect(self.check_project)
+
+        # closing a project emits neither projectRead nor newProjectCreated
+        QgsProject.instance().cleared.connect(self._on_project_cleared)
 
     def add_action(
         self,
@@ -424,6 +428,17 @@ class MzSTools:
         self.update_dialog_timer.stop()
         self.dependency_check_timer.stop()
 
+        # cancel the background tasks still running: they must not outlive the plugin
+        task_managers = (
+            self.merge_task_manager,
+            self.dlg_import_data.import_data_task_manager if self.dlg_import_data is not None else None,
+            self.dlg_export_data.export_data_task_manager if self.dlg_export_data is not None else None,
+            self.dlg_manage_attachments.manager if self.dlg_manage_attachments is not None else None,
+        )
+        for task_manager in task_managers:
+            if task_manager is not None and task_manager.is_running:
+                task_manager.cancel_tasks()
+
         if self.dlg_clean_polygons is not None:
             # cancels a running cleanup task
             self.dlg_clean_polygons.close()
@@ -468,6 +483,7 @@ class MzSTools:
         # disconnect QgisInterface signals
         self.iface.projectRead.disconnect(self.check_project)
         self.iface.newProjectCreated.disconnect(self.check_project)
+        QgsProject.instance().cleared.disconnect(self._on_project_cleared)
 
         if self.translator is not None:
             QCoreApplication.removeTranslator(self.translator)
@@ -876,6 +892,14 @@ class MzSTools:
         self.report_project_issues()
         self.prj_manager.connect_editing_signals()
 
+    def _on_project_cleared(self):
+        """Disable the project actions when the project is closed or replaced by another one.
+
+        check_project() enables them again once a project has been read.
+        """
+        self.update_dialog_timer.stop()
+        self.enable_plugin_actions(False)
+
     def show_project_update_dialog(self):
         """Display the project update confirmation dialog after a delay to ensure project is fully loaded."""
         old_version = self.prj_manager.project_version
@@ -965,9 +989,10 @@ class MzSTools:
         try:
             backup_path = self.prj_manager.backup_project()
             self.prj_manager.update_db()
-            self.prj_manager.update_project()
-            # execute check_project() again to update the detected plugin version and re-enable the plugin actions
-            self.check_project()
+            if not self.prj_manager.update_project():
+                # update the detected project version and re-enable the plugin actions (a reloaded project is
+                # checked by check_project() through projectRead)
+                self.check_project()
         except Exception as e:
             err_msg = self.tr("An error occurred during project update.")
             self.log(f"{err_msg} {e}", log_level=2)

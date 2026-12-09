@@ -20,7 +20,6 @@
 import sqlite3
 from contextlib import closing
 from pathlib import PureWindowsPath
-from types import SimpleNamespace
 
 import pytest
 
@@ -47,7 +46,8 @@ def attachments_task(qgis_app, tmp_path):
         (tmp_path / "Allegati" / folder / name).write_text(name)
 
     task = AttachmentsTask(prepend_ids=False)
-    task.prj_manager = SimpleNamespace(project_path=tmp_path, db_path=db_path)
+    task.project_path = tmp_path
+    task.db_path = db_path
     yield task
     task.spatialite_db_connection.close()
 

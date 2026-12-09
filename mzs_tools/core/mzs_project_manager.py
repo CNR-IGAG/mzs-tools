@@ -200,22 +200,16 @@ class MzSProjectManager:
         self.is_mzs_project = True
 
         if not self.is_detached:
-            # cleanup db connection on project close
+            # release the project when it is closed or replaced by another one
             # (disconnect first since QgsProject is a singleton and init_manager is called multiple times)
             with contextlib.suppress(RuntimeError, TypeError):
-                self.current_project.cleared.disconnect(self.cleanup_db_connection)
-            self.current_project.cleared.connect(self.cleanup_db_connection)
+                self.current_project.cleared.disconnect(self._on_project_cleared)
+            self.current_project.cleared.connect(self._on_project_cleared)
 
             # detect and remove any duplicate MzS-managed layers added by the user
             with contextlib.suppress(RuntimeError, TypeError):
                 self.current_project.layersAdded.disconnect(self._on_layers_added)
             self.current_project.layersAdded.connect(self._on_layers_added)
-            # stop the detection when the project is closed: otherwise opening another project fires it
-            # for every loaded layer, and layout groups legitimately share tables with the same role
-            # (init_manager reconnects it once the new project has been read)
-            with contextlib.suppress(RuntimeError, TypeError):
-                self.current_project.cleared.disconnect(self._disconnect_layers_added)
-            self.current_project.cleared.connect(self._disconnect_layers_added)
 
         # check project structure
         self.check_project_structure()
@@ -240,13 +234,35 @@ class MzSProjectManager:
         self.required_layer_registry = {}
         self.project_issues = None
 
+    def _on_project_cleared(self) -> None:
+        """Release the project when it is closed or replaced by another one (``QgsProject.cleared``).
+
+        Closing a project in QGIS emits neither ``projectRead`` nor ``newProjectCreated``: without this the
+        manager would keep the closed project as the current MzS Tools project. ``init_manager()`` sets the
+        manager up again once a project has been read.
+        """
+        # stop the duplicate-layer detection: opening another project fires layersAdded for every loaded layer,
+        # and layout groups legitimately share tables with the same role
+        self._disconnect_layers_added()
+        self._reset_project_state()
+        self.cleanup_db_connection()
+
+    def _clear_project_keeping_state(self) -> None:
+        """Clear the QGIS project to rebuild it in place, keeping the manager state and the db connection."""
+        self._disconnect_layers_added()
+        with contextlib.suppress(RuntimeError, TypeError):
+            self.current_project.cleared.disconnect(self._on_project_cleared)
+        try:
+            self.current_project.clear()
+        finally:
+            self.current_project.cleared.connect(self._on_project_cleared)
+
     def shutdown(self) -> None:
         """Disconnect all the slots connected to the QGIS project and close the db connection (plugin unload)."""
         self.disconnect_editing_signals()
         project = QgsProject.instance()
         for signal, slot in (
-            (project.cleared, self.cleanup_db_connection),
-            (project.cleared, self._disconnect_layers_added),
+            (project.cleared, self._on_project_cleared),
             (project.layersAdded, self._on_layers_added),
         ):
             with contextlib.suppress(RuntimeError, TypeError):
@@ -1274,23 +1290,28 @@ class MzSProjectManager:
             self.log(f"Removing {len(to_remove)} hidden layers from the project", log_level=4)
             self.current_project.removeMapLayers(to_remove)
 
-    def update_project(self):
+    def update_project(self) -> bool:
         """Update the project without loading the project template.
         The database structure should be already updated.
+
+        Returns:
+            bool: True if the updated project was reloaded in QGIS (``iface.addProject()``, which emits
+                ``projectRead``), False otherwise.
         """
         if not self.project_updateable:
             self.log("Requested project update for non-updateable project!", log_level=1)
-            return
+            return False
 
         if self.project_path is None:
             self.log("Project path is not set, cannot update project", log_level=2)
-            return
+            return False
 
         if self.project_version is None:
             self.log("Cannot determine project version", log_level=2)
-            return
+            return False
 
         old_version = self.project_version
+        reload_project = False
 
         message_item = None
         if not self.is_detached:
@@ -1323,7 +1344,7 @@ class MzSProjectManager:
                     backup_label=f"backup_v.{old_version}", backup_all=True, backup_models=True
                 )
 
-                self.current_project.clear()  # db connection is automatically closed!
+                self._clear_project_keeping_state()
 
                 self.add_default_layers()
                 self.customize_project()
@@ -1356,19 +1377,7 @@ class MzSProjectManager:
                         elif path.is_dir():
                             shutil.rmtree(path)
 
-                # write the version file (must be done *before* addProject())
-                with open(self.project_path / "progetto" / "versione.txt", "w") as f:
-                    f.write(__base_version__)
-
-                # Disconnect layersAdded before reloading to prevent the duplicate-detection handler
-                # from firing while all project layers are being loaded at once.
-                # init_manager() will reconnect it properly once the project is fully read.
-                with contextlib.suppress(RuntimeError, TypeError):
-                    self.current_project.layersAdded.disconnect(self._on_layers_added)
-                # completely reload the project
-                # this will trigger projectRead() signal, the main module will execute check_project() and finally
-                # init_project() here, thus updating the detected plugin version
-                iface.addProject(os.path.join(self.project_path, "progetto_MS.qgz"))
+                reload_project = True
 
             # for versions >= 2.0.0 update only what's needed without clearing the project
             else:
@@ -1409,17 +1418,7 @@ class MzSProjectManager:
                     if flags["add_editing_layers"] and not self.is_detached:
                         # the project must be reloaded after adding the default relations to refresh the relation editor widgets
                         self.log("Saving and reloading the project after replacing the editing layers.", log_level=4)
-
-                        # write the version file (must be done *before* addProject())
-                        with open(self.project_path / "progetto" / "versione.txt", "w") as f:
-                            f.write(__base_version__)
-
-                        # Disconnect layersAdded before reloading to prevent the duplicate-detection handler
-                        # from firing while all project layers are being loaded at once.
-                        # init_manager() will reconnect it properly once the project is fully read.
-                        with contextlib.suppress(RuntimeError, TypeError):
-                            self.current_project.layersAdded.disconnect(self._on_layers_added)
-                        iface.addProject(str(self.current_project.absoluteFilePath()))  # type: ignore
+                        reload_project = True
 
                 else:
                     self.log(
@@ -1431,7 +1430,7 @@ class MzSProjectManager:
             # and enormous memory usage.
             self._resize_overview_map_image_if_needed()
 
-            # write the version file (if not already done)
+            # write the version file (must be done *before* reloading the project)
             with open(self.project_path / "progetto" / "versione.txt", "w") as f:
                 f.write(__base_version__)
 
@@ -1463,6 +1462,15 @@ class MzSProjectManager:
                 duration=0,
                 showmore_text=changelog,
             )
+
+            if not reload_project:
+                return False
+            # completely reload the project, as the last step: the plugin handles projectRead with
+            # check_project(), which sets the manager up again for the updated project.
+            # layersAdded is disconnected to prevent the duplicate-detection handler from firing while all the
+            # project layers are being loaded at once: init_manager() reconnects it once the project is read
+            self._disconnect_layers_added()
+            return bool(iface.addProject(str(self.project_path / "progetto_MS.qgz")))
         finally:
             # Clear the message bar once the operation is complete
             if message_item is not None:

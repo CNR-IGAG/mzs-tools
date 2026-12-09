@@ -111,6 +111,11 @@ class ExportDataTaskManager:
     # Public API
     # ------------------------------------------------------------------
 
+    @property
+    def is_running(self) -> bool:
+        """True from the submission of the tasks until they end or are cancelled."""
+        return self._sequence is not None and not self.finished
+
     def start_export_tasks(self):
         """Prepare logging, build the export directory structure and submit
         tasks to the QGIS task manager."""

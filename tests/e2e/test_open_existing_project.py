@@ -161,3 +161,35 @@ def test_open_existing_project_with_issues(plugin, qgis_iface, prj_manager, base
     layers = project.mapLayers().values()
     layer_names = [lyr.name() for lyr in layers]
     assert "Comune del progetto" in layer_names, "Layer not found in reopened project!"
+
+
+def test_close_project_releases_it(plugin, qgis_iface, prj_manager, base_project_path_current, monkeypatch):
+    """Closing the project (QgsProject.clear(), which emits neither projectRead nor newProjectCreated) releases it
+    and disables the project tools."""
+    monkeypatch.setattr("mzs_tools.mzs_tools.install_translator", lambda: None)
+    for name in (
+        "addPluginToDatabaseMenu",
+        "removePluginDatabaseMenu",
+        "pluginHelpMenu",
+        "registerOptionsWidgetFactory",
+        "unregisterOptionsWidgetFactory",
+    ):
+        monkeypatch.setattr(qgis_iface, name, Mock(), raising=False)
+    plugin_instance = plugin(qgis_iface)
+    plugin_instance.initGui()
+    actions = {action.text(): action for action in plugin_instance.actions}
+
+    project = QgsProject.instance()
+    project.read(str(base_project_path_current / "progetto_MS.qgz"))
+    plugin_instance.check_project()
+    assert actions["Backup database"].isEnabled()
+
+    project.clear()
+
+    assert prj_manager.is_mzs_project is False
+    assert prj_manager.project_path is None
+    assert prj_manager.db_manager is None
+    assert not actions["Backup database"].isEnabled()
+    assert actions["New project"].isEnabled()
+
+    plugin_instance.unload()

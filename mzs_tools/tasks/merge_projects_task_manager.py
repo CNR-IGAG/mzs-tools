@@ -61,10 +61,17 @@ class MergeProjectsTaskManager:
         self.log_file_path: Path | None = None
         self.file_handler: logging.FileHandler | None = None
         self._task: MergeProjectsTask | None = None
+        # set when the merge ends (task completed, terminated or cancelled)
+        self.finished: bool = False
 
     # ------------------------------------------------------------------
     # Public API
     # ------------------------------------------------------------------
+
+    @property
+    def is_running(self) -> bool:
+        """True from the submission of the task until it ends or is cancelled."""
+        return self._task is not None and not self.finished
 
     def start_merge_tasks(self):
         """Prepare logging and submit the merge task to the QGIS task manager."""
@@ -127,6 +134,7 @@ class MergeProjectsTaskManager:
         self.task_failed = True
 
     def _on_task_completed(self):
+        self.finished = True
         if not self.task_failed:
             msg = self.tr("Projects merged successfully")
             level = Qgis.MessageLevel.Success
@@ -153,6 +161,7 @@ class MergeProjectsTaskManager:
         self._cleanup_logger()
 
     def cancel_tasks(self):
+        self.finished = True
         self.file_logger.warning(f"{'#' * 15} Project merge cancelled. Terminating task")
         self._disconnect_signals()
         if self._task:

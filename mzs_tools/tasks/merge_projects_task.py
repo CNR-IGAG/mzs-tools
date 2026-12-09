@@ -182,7 +182,11 @@ class MergeProjectsTask(QgsTask):
         super().__init__("MzS Tools - merge projects", QgsTask.Flag.CanCancel)
 
         self.sources = sources
-        self.prj_manager = MzSProjectManager.instance()
+        # read in the main thread: run() works in a worker thread and must not follow the project currently
+        # open in QGIS, which the user can close or replace while the task runs
+        prj_manager = MzSProjectManager.instance()
+        self.project_path: Path = prj_manager.project_path  # type: ignore[assignment]
+        self.db_path: Path = prj_manager.db_path  # type: ignore[assignment]
         self.logger = logging.getLogger("mzs_tools.tasks.merge_projects")
         self.exception: Exception | None = None
         self.counts: dict[str, int] = dict.fromkeys(MERGE_TABLES, 0)
@@ -191,7 +195,7 @@ class MergeProjectsTask(QgsTask):
     def run(self) -> bool:
         self.logger.info(f"{'#' * 15} Starting task {self.description()}")
         try:
-            conn = spatialite_connect(str(self.prj_manager.db_path))
+            conn = spatialite_connect(str(self.db_path))
         except Exception as e:
             self.exception = e
             return False
@@ -327,7 +331,7 @@ class MergeProjectsTask(QgsTask):
             dict[str, str]: mapping of the renamed attachment paths (``./Allegati/...`` form), old -> new
         """
         src_allegati = source.path / "Allegati"
-        dst_allegati = self.prj_manager.project_path / "Allegati"
+        dst_allegati = self.project_path / "Allegati"
         rename_map: dict[str, str] = {}
 
         for dir_name in ATTACHMENT_DIRS:

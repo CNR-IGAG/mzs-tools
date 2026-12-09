@@ -36,11 +36,13 @@ class ExportProjectFilesTask(QgsTask):
         # the logger is configured in the import data dialog module
         self.logger = logging.getLogger("mzs_tools.tasks.export_data")
 
-        self.prj_manager = prj_manager if prj_manager is not None else MzSProjectManager.instance()
+        # read in the main thread: run() works in a worker thread and must not follow the project currently
+        # open in QGIS, which the user can close or replace while the task runs
+        self.project_path = (prj_manager if prj_manager is not None else MzSProjectManager.instance()).project_path
         self.exported_project_path = exported_project_path
 
     def run(self):
-        if not self.prj_manager.project_path or not self.exported_project_path:
+        if not self.project_path or not self.exported_project_path:
             self.logger.error("Project path or exported project path is not set")
             return False
 
@@ -50,7 +52,7 @@ class ExportProjectFilesTask(QgsTask):
         try:
             # copy attachments
             self.logger.debug("Copying indagini attachments (Indagini/Documenti)...")
-            orig_path = self.prj_manager.project_path / "Allegati" / "Documenti"
+            orig_path = self.project_path / "Allegati" / "Documenti"
             dest_path = self.exported_project_path / "Indagini" / "Documenti"
             shutil.copytree(orig_path, dest_path, dirs_exist_ok=True)
             self.iterations += 1
@@ -59,7 +61,7 @@ class ExportProjectFilesTask(QgsTask):
 
             # copy plots
             self.logger.debug("Copying plots (Indagini/Plots)...")
-            orig_path = self.prj_manager.project_path / "Allegati" / "Plot"
+            orig_path = self.project_path / "Allegati" / "Plot"
             dest_path = self.exported_project_path / "Plot"
             shutil.copytree(orig_path, dest_path, dirs_exist_ok=True)
             self.iterations += 1
@@ -68,7 +70,7 @@ class ExportProjectFilesTask(QgsTask):
 
             # copy spettri
             self.logger.debug("Copying spettri (Indagini/Spettri)...")
-            orig_path = self.prj_manager.project_path / "Allegati" / "Spettri"
+            orig_path = self.project_path / "Allegati" / "Spettri"
             dest_path = self.exported_project_path / "MS23" / "Spettri"
             shutil.copytree(orig_path, dest_path, dirs_exist_ok=True)
             self.iterations += 1

@@ -20,7 +20,7 @@
 import logging
 import re
 import shutil
-from pathlib import PurePath
+from pathlib import Path, PurePath
 
 from qgis.core import QgsTask
 from qgis.utils import spatialite_connect
@@ -45,7 +45,11 @@ class AttachmentsTask(QgsTask):
         # the logger is configured in attachment_task_manager
         self.logger = logging.getLogger("mzs_tools.tasks.attachment_manager")
 
-        self.prj_manager = MzSProjectManager.instance()
+        # read in the main thread: run() works in a worker thread and must not follow the project currently
+        # open in QGIS, which the user can close or replace while the task runs
+        prj_manager = MzSProjectManager.instance()
+        self.project_path: Path = prj_manager.project_path  # type: ignore[assignment]
+        self.db_path: Path = prj_manager.db_path  # type: ignore[assignment]
         self.spatialite_db_connection = None
 
         self.total_attachments = 0
@@ -171,7 +175,7 @@ class AttachmentsTask(QgsTask):
         self.logger.debug(f"Checking attachment {file_path} for {table_name} {id_value}...")
 
         # Get full path to the file (stored paths may use Windows separators)
-        file_full_path = self.prj_manager.project_path / str(file_path).replace("\\", "/")
+        file_full_path = self.project_path / str(file_path).replace("\\", "/")
         file_full_path = file_full_path.resolve()
 
         # Check if the file exists
@@ -185,9 +189,9 @@ class AttachmentsTask(QgsTask):
             dest_file_name = f"{id_value}_{file_full_path.name}"
 
         # Destination path
-        dest_path = self.prj_manager.project_path / "Allegati" / dest_folder / dest_file_name  # type: ignore
+        dest_path = self.project_path / "Allegati" / dest_folder / dest_file_name
 
-        relative_path = project_relative_posix(dest_path, self.prj_manager.project_path)
+        relative_path = project_relative_posix(dest_path, self.project_path)
 
         # Check if file is already in the correct location
         if file_full_path == dest_path:
@@ -229,7 +233,7 @@ class AttachmentsTask(QgsTask):
 
     def get_spatialite_db_connection(self):
         if not self.spatialite_db_connection:
-            self.spatialite_db_connection = spatialite_connect(str(self.prj_manager.db_path))
+            self.spatialite_db_connection = spatialite_connect(str(self.db_path))
         return self.spatialite_db_connection
 
     def update_attachment_path(self, table_name, pkuid, new_path):
