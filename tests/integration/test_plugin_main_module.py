@@ -60,6 +60,9 @@ def test_add_action_method(plugin_with_gui, qgis_app):
     # Verify action was added to toolbar (when add_to_toolbar=True)
     toolbar_actions = plugin_instance.toolbar.actions()
     assert action in toolbar_actions
+    # the callback is called without the "checked" argument of triggered(bool)
+    action.trigger()
+    mock_callback.assert_called_once_with()
 
     plugin_instance.unload()
 

@@ -103,7 +103,7 @@ class MzSProjectManager:
         return cls._instance
 
     def __init__(self):
-        self.log = MzSToolsLogger().log
+        self.log = MzSToolsLogger.log
 
         self.current_project: QgsProject | None = None
         self.project_path: Path | None = None
@@ -309,8 +309,6 @@ class MzSProjectManager:
             with version_file_path.open("r") as f:
                 self.project_version = f.read().strip()
         except Exception as e:
-            # self.log(f"Error reading project version: {e}", log_level=2)
-            # self.project_issues["general"].append("Error reading project version file")
             self._add_project_issue("project", f"Error reading project version file: {e}")
 
         try:

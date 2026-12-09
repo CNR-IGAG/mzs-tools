@@ -17,7 +17,6 @@
 # along with MzS Tools.  If not, see <https://www.gnu.org/licenses/>.
 # -----------------------------------------------------------------------------
 
-import contextlib
 import json
 import traceback
 from functools import partial
@@ -57,7 +56,7 @@ from .gui.dock_survey_dashboard import DockSurveyDashboard
 from .plugin_utils.db_utils import check_mdb_connection
 from .plugin_utils.dependency_manager import DependencyManager
 from .plugin_utils.logging import MzSToolsLogger
-from .plugin_utils.misc import install_translator, require_mzs_project
+from .plugin_utils.misc import install_translator, remove_message_bar_item, require_mzs_project
 from .processing.provider import MzSToolsProvider
 from .tasks.merge_projects_task_manager import MergeProjectsTaskManager
 
@@ -102,12 +101,11 @@ class MzSTools:
         self.update_dialog_timer.setSingleShot(True)
         self.update_dialog_timer.setInterval(2000)
         self.update_dialog_timer.timeout.connect(self._on_update_dialog_timeout)
-        self.dependency_check_timer = QTimer()
-        self.dependency_check_timer.setSingleShot(True)
-        self.dependency_check_timer.setInterval(2000)
-        self.dependency_check_timer.timeout.connect(self._on_dependency_check_timeout)
-
-        # QgsSettings().setValue("qgis/enableMacros", 3)
+        # the project issues are reported once the project has been loaded, not inside the projectRead handler
+        self.issues_dialog_timer = QTimer()
+        self.issues_dialog_timer.setSingleShot(True)
+        self.issues_dialog_timer.setInterval(0)
+        self.issues_dialog_timer.timeout.connect(self._on_issues_dialog_timeout)
 
         # create the project manager instance (initialized by check_project() in initGui)
         self.prj_manager = MzSProjectManager.instance()
@@ -130,7 +128,8 @@ class MzSTools:
     ):
         icon = QIcon(icon_path)
         action = QAction(icon, text, parent)  # type: ignore[arg-type]
-        action.triggered.connect(callback)
+        # callbacks take no arguments: discard the "checked" argument of triggered(bool)
+        action.triggered.connect(lambda _checked=False: callback())
         action.setEnabled(enabled_flag)
 
         if status_tip is not None:
@@ -153,13 +152,10 @@ class MzSTools:
         QgsApplication.processingRegistry().addProvider(self.provider)
 
     def initGui(self):
-        self.toolbar = self.iface.addToolBar("MzSTools")
+        self.toolbar = self.iface.addToolBar("MzS Tools")
         self.toolbar.setObjectName("MzSTools")
 
         self.initProcessing()
-
-        # Check and ensure Python dependencies are available at startup
-        self._check_python_dependencies()
 
         # settings page within the QGIS preferences menu
         self.options_factory = PlgOptionsFactory()
@@ -170,13 +166,11 @@ class MzSTools:
         ico_importa = DIR_PLUGIN_ROOT / "resources" / "icons" / "ico_importa.png"
         ico_esporta = DIR_PLUGIN_ROOT / "resources" / "icons" / "ico_esporta.png"
 
-        enabled_flag = (self.prj_manager and self.prj_manager.is_mzs_project) or False
-
-        project_menu_button = QToolButton()
+        project_menu_button = QToolButton(self.toolbar)
         project_menu_button.setIcon(QIcon(str(ico_nuovo_progetto)))
         project_menu_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         project_menu_button.setToolTip(self.tr("Tools for managing MzS Tools project and database"))
-        menu_project = QMenu()
+        menu_project = QMenu(project_menu_button)
         self.toolbar.addWidget(project_menu_button)
 
         new_project_action = self.add_action(
@@ -249,8 +243,7 @@ class MzSTools:
         menu_project.addSeparator()
 
         edit_metadata_action = self.add_action(
-            QgsApplication.getThemeIcon("/mActionEditHtml.svg"),
-            enabled_flag=enabled_flag,
+            QgsApplication.getThemeIcon("mActionEditHtml.svg"),
             text=self.tr("Edit project metadata"),
             callback=self.on_edit_metadata_action,
             parent=self.iface.mainWindow(),
@@ -260,15 +253,14 @@ class MzSTools:
 
         project_menu_button.setMenu(menu_project)
 
-        layers_menu_button = QToolButton()
+        layers_menu_button = QToolButton(self.toolbar)
         layers_menu_button.setIcon(QgsApplication.getThemeIcon("mIconLayerTree.svg"))
         layers_menu_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         layers_menu_button.setToolTip(self.tr("Tools for managing MzS Tools QGIS layers"))
-        menu_layers = QMenu()
+        menu_layers = QMenu(layers_menu_button)
         self.toolbar.addWidget(layers_menu_button)
         check_project_action = self.add_action(
             QgsApplication.getThemeIcon("mIconQgsProjectFile.svg"),
-            enabled_flag=enabled_flag,
             text=self.tr("Check the integrity of the current MzS Tools QGIS project"),
             status_tip=self.tr("Check the current MzS Tools QGIS project for common issues"),
             callback=self.on_check_project_action,
@@ -278,7 +270,6 @@ class MzSTools:
         menu_layers.addAction(check_project_action)  # type: ignore[arg-type]
         add_default_layers_action = self.add_action(
             QgsApplication.getThemeIcon("mActionAddLayer.svg"),
-            enabled_flag=enabled_flag,
             text=self.tr("Replace/repair default MzS Tools project layers"),
             status_tip=self.tr("Replace or repair the default MzS Tools project layers to fix common issues"),
             callback=self.on_add_default_layers_action,
@@ -289,7 +280,6 @@ class MzSTools:
 
         load_default_print_layouts_action = self.add_action(
             QgsApplication.getThemeIcon("mIconLayout.svg"),
-            enabled_flag=enabled_flag,
             text=self.tr("Load default MzS Tools print layouts"),
             status_tip=self.tr("Load the default MzS Tools print layouts, existing layouts will be preserved"),
             callback=self.on_load_default_print_layouts_action,
@@ -300,7 +290,6 @@ class MzSTools:
 
         clean_polygons_action = self.add_action(
             QgsApplication.getThemeIcon("mIconTopologicalEditing.svg"),
-            enabled_flag=enabled_flag,
             text=self.tr("Clean polygon topology"),
             status_tip=self.tr("Remove overlaps, small polygons and small gaps in the Stab, Instab and Geotec layers"),
             callback=self.on_clean_polygons_action,
@@ -313,7 +302,6 @@ class MzSTools:
 
         load_ogc_services_action = self.add_action(
             QgsApplication.getThemeIcon("mActionAddWmsLayer.svg"),
-            enabled_flag=enabled_flag,
             text=self.tr("Load WMS/WFS services"),
             status_tip=self.tr(
                 "Load useful OGC services (such as regional CTR and MS services) in the current project"
@@ -329,7 +317,6 @@ class MzSTools:
 
         self.add_action(
             str(ico_importa),
-            enabled_flag=enabled_flag,
             text=self.tr("Import project folder from geodatabase"),
             callback=self.on_import_data_action,
             parent=self.iface.mainWindow(),
@@ -337,7 +324,6 @@ class MzSTools:
 
         self.add_action(
             str(ico_esporta),
-            enabled_flag=enabled_flag,
             text=self.tr("Export data to Ms standard data structure"),
             callback=self.on_export_data_action,
             parent=self.iface.mainWindow(),
@@ -345,7 +331,6 @@ class MzSTools:
 
         self.survey_dashboard_action = self.add_action(
             QgsApplication.getThemeIcon("mActionFormView.svg"),
-            enabled_flag=enabled_flag,
             text=self.tr("Survey data dashboard"),
             status_tip=self.tr("Browse and edit sites, surveys and parameters, with survey log graphs"),
             callback=self.on_survey_dashboard_action,
@@ -356,7 +341,6 @@ class MzSTools:
         ico_dashboard = DIR_PLUGIN_ROOT / "resources" / "icons" / "ico_dashboard.svg"
         self.project_dashboard_action = self.add_action(
             str(ico_dashboard),
-            enabled_flag=enabled_flag,
             text=self.tr("Project dashboard"),
             status_tip=self.tr(
                 "Project statistics, charts, deliverables status and Standard MS 4.2 compliance checks"
@@ -426,7 +410,7 @@ class MzSTools:
 
     def unload(self):
         self.update_dialog_timer.stop()
-        self.dependency_check_timer.stop()
+        self.issues_dialog_timer.stop()
 
         # cancel the background tasks still running: they must not outlive the plugin
         task_managers = (
@@ -463,6 +447,7 @@ class MzSTools:
 
         if self.provider:
             QgsApplication.processingRegistry().removeProvider(self.provider)
+            self.provider = None
 
         # disconnect the project signals and close db connections
         if self.prj_manager:
@@ -484,7 +469,7 @@ class MzSTools:
             self.dock_project_dashboard = None
 
         for action in self.actions:
-            self.iface.removePluginDatabaseMenu(self.tr("&MzS Tools"), action)
+            self.iface.removePluginDatabaseMenu(self.menu, action)
             action.deleteLater()
         self.actions = []
         self.always_enabled_actions = []
@@ -537,7 +522,7 @@ class MzSTools:
             if not self.dependency_manager.check_python_dependencies():
                 reply = self._show_missing_dependencies_dialog()
                 if not reply:
-                    return False
+                    return
 
             QMessageBox.information(
                 self.iface.mainWindow(),
@@ -574,7 +559,7 @@ class MzSTools:
                 err_msg = self.tr("Error during project creation")
                 self.log(f"{err_msg}: {e} ", log_level=2)
                 self.log(traceback.format_exc(), log_level=2)
-                QMessageBox.critical(None, self.tr("MzS Tools error"), f'{err_msg}:\n"{str(e)}"')
+                QMessageBox.critical(self.iface.mainWindow(), self.tr("MzS Tools error"), f'{err_msg}:\n"{str(e)}"')
                 # create_project() already removed the incomplete project
                 return
 
@@ -607,7 +592,7 @@ class MzSTools:
             err_msg = self.tr("Error during project creation")
             self.log(f"{err_msg}: {e} ", log_level=2)
             self.log(traceback.format_exc(), log_level=2)
-            QMessageBox.critical(None, self.tr("MzS Tools error"), f'{err_msg}:\n"{str(e)}"')
+            QMessageBox.critical(self.iface.mainWindow(), self.tr("MzS Tools error"), f'{err_msg}:\n"{str(e)}"')
             # create_merged_project() already removed the incomplete project
             return
 
@@ -640,7 +625,7 @@ class MzSTools:
             self.report_project_issues()
         else:
             QMessageBox.information(
-                None,
+                self.iface.mainWindow(),
                 self.tr("MzS Tools - Project Issues"),
                 self.tr("No issues found in the current project."),
             )
@@ -693,7 +678,7 @@ class MzSTools:
         if not self.dependency_manager.check_python_dependencies():
             reply = self._show_missing_dependencies_dialog()
             if not reply:
-                return False
+                return
 
         self.dlg_import_data.exec()
 
@@ -708,7 +693,7 @@ class MzSTools:
         if not self.dependency_manager.check_python_dependencies():
             reply = self._show_missing_dependencies_dialog()
             if not reply:
-                return False
+                return
 
         self.dlg_export_data.exec()
 
@@ -767,7 +752,7 @@ class MzSTools:
             err_msg = self.tr("Error during database backup:")
             self.log(f"{err_msg} {e}", log_level=2)
             self.log(traceback.format_exc(), log_level=2)
-            QMessageBox.critical(None, self.tr("MzS Tools error"), f"{err_msg}\n{str(e)}")
+            QMessageBox.critical(self.iface.mainWindow(), self.tr("MzS Tools error"), f"{err_msg}\n{str(e)}")
             return
 
         if backup_path:
@@ -790,13 +775,13 @@ class MzSTools:
             msg = self.tr(
                 "The backup directory cannot be the same as the project directory. Select a different directory."
             )
-            QMessageBox.warning(None, self.tr("Warning"), msg)
+            QMessageBox.warning(self.iface.mainWindow(), self.tr("Warning"), msg)
             return
         if (Path(backup_dir) / "db" / "indagini.sqlite").exists():
             msg = self.tr(
                 "The selected directory seems to contain an MzS Tools project. Select a different directory."
             )
-            QMessageBox.warning(None, self.tr("Warning"), msg)
+            QMessageBox.warning(self.iface.mainWindow(), self.tr("Warning"), msg)
             return
 
         try:
@@ -805,7 +790,7 @@ class MzSTools:
             err_msg = self.tr("Error during project backup:")
             self.log(f"{err_msg} {e}", log_level=2)
             self.log(traceback.format_exc(), log_level=2)
-            QMessageBox.critical(None, self.tr("MzS Tools error"), f"{err_msg}\n{str(e)}")
+            QMessageBox.critical(self.iface.mainWindow(), self.tr("MzS Tools error"), f"{err_msg}\n{str(e)}")
             return
 
         if backup_path:
@@ -852,14 +837,14 @@ class MzSTools:
 
         if result["connected"]:
             QMessageBox.information(
-                None,
+                self.iface.mainWindow(),
                 self.tr("MzS Tools - Dependency Manager"),
                 self.tr("All dependencies are installed and the connection to Access database is successful.\n\n")
                 + check_msg,
             )
         else:
             QMessageBox.warning(
-                None,
+                self.iface.mainWindow(),
                 self.tr("MzS Tools - Dependency Manager"),
                 self.tr("Some dependencies are missing or the connection to Access database failed.\n\n") + check_msg,
             )
@@ -911,7 +896,8 @@ class MzSTools:
             self.update_dialog_timer.start()
             return
 
-        self.report_project_issues()
+        # deferred: a modal dialog must not run inside the projectRead handler, while QGIS is loading the project
+        self.issues_dialog_timer.start()
         self.prj_manager.connect_editing_signals()
 
     def _on_project_cleared(self):
@@ -920,15 +906,13 @@ class MzSTools:
         check_project() enables them again once a project has been read.
         """
         self.update_dialog_timer.stop()
+        self.issues_dialog_timer.stop()
         self.enable_plugin_actions(False)
         self._remove_update_message()
 
     def _remove_update_message(self):
         """Remove the message bar item with the "Update project" button, if it is still shown."""
-        if self.update_message is None:
-            return
-        with contextlib.suppress(RuntimeError):  # already deleted, when dismissed by the user
-            self.iface.messageBar().popWidget(self.update_message)
+        remove_message_bar_item(self.iface.messageBar(), self.update_message)
         self.update_message = None
 
     def show_project_update_dialog(self):
@@ -1033,42 +1017,15 @@ class MzSTools:
             if backup_path is not None:
                 backup_msg = self.tr("You can can find a backup of the project in: ") + "\n\n" + str(backup_path)
                 details = f"{details}\n\n{backup_msg}"
-            QMessageBox.critical(None, self.tr("MzS Tools error"), details)
+            QMessageBox.critical(self.iface.mainWindow(), self.tr("MzS Tools error"), details)
             return
 
     # timer slots: the target methods are looked up when the timers fire (they can be replaced, e.g. in tests)
     def _on_update_dialog_timeout(self):
         self.show_project_update_dialog()
 
-    def _on_dependency_check_timeout(self):
-        self._perform_dependency_check()
-
-    def _check_python_dependencies(self):
-        """Check Python dependencies at startup and inform user if missing."""
-        # delay the check to avoid blocking GUI initialization
-        self.dependency_check_timer.start()
-
-    def _perform_dependency_check(self):
-        """Perform the actual dependency check in a non-blocking way."""
-        try:
-            # Check if Python dependencies are available
-            if self.dependency_manager.check_python_dependencies():
-                self.log(
-                    self.tr("Python dependencies are available."),
-                    log_level=4,  # Debug/None - don't show to user
-                )
-            else:
-                # Show informational message about missing dependencies
-                self.log(
-                    self.tr(
-                        "Some Python dependencies are missing. "
-                        "Use the 'Manage Python Dependencies' tool or QPIP plugin to install them."
-                    ),
-                    log_level=1,
-                )
-
-        except Exception as e:
-            self.log(f"Error checking Python dependencies: {str(e)}", log_level=1)
+    def _on_issues_dialog_timeout(self):
+        self.report_project_issues()
 
     def _show_missing_dependencies_dialog(self) -> bool:
         """Show a dialog informing the user about missing dependencies.

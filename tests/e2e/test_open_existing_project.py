@@ -21,7 +21,6 @@ from unittest.mock import Mock
 
 import pytest
 from qgis.core import QgsProject
-from qgis.PyQt.QtWidgets import QMessageBox
 
 from mzs_tools.__about__ import __base_version__
 
@@ -111,7 +110,9 @@ def test_open_existing_project_requires_update(
     plugin_instance.show_project_update_dialog.assert_called_once()
 
 
-def test_open_existing_project_with_issues(plugin, qgis_iface, prj_manager, base_project_path_current, monkeypatch):
+def test_open_existing_project_with_issues(
+    plugin, qgis_iface, prj_manager, base_project_path_current, monkeypatch, qtbot
+):
     """
     Test opening an existing QGIS project with (simulated) issues.
     """
@@ -135,12 +136,13 @@ def test_open_existing_project_with_issues(plugin, qgis_iface, prj_manager, base
     if layer_to_remove:
         project.removeMapLayer(layer_to_remove.id())
 
-    # Patch QMessageBox to prevent actual dialog during tests
-    monkeypatch.setattr(QMessageBox, "exec", Mock(), raising=False)
+    # the issues dialog is shown after check_project() returns
+    monkeypatch.setattr(plugin_instance, "report_project_issues", Mock())
 
     # manually run check_project as qgis_iface lacks projectRead signal
     # this will initialize the plugin's project manager - prj_manager.init_manager()
     plugin_instance.check_project()
+    qtbot.waitUntil(lambda: plugin_instance.report_project_issues.called, timeout=5000)
 
     assert prj_manager.is_mzs_project is True
     assert prj_manager.project_updateable is False

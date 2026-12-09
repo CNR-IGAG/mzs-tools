@@ -553,7 +553,7 @@ class ProjectChecker:
                 results.append(CheckResult(definition, "not_run", [CheckItem(str(e))]))
                 continue
             except DatabaseError as e:
-                MzSToolsLogger().log(f"Check {definition.check_id} failed: {e}", log_level=1)
+                MzSToolsLogger.log(f"Check {definition.check_id} failed: {e}", log_level=1)
                 message = QCoreApplication.translate("ProjectChecks", "Check could not be run: {}").format(e)
                 results.append(CheckResult(definition, "not_run", [CheckItem(message)]))
                 continue

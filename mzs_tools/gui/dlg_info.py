@@ -52,7 +52,7 @@ class DlgPluginInfo(QDialog, FORM_CLASS):
     def __init__(self, parent=None):
         """Constructor."""
         super().__init__(parent)
-        self.log = MzSToolsLogger().log
+        self.log = MzSToolsLogger.log
         self.setupUi(self)
 
         self.button_manual.setIcon(QIcon(QgsApplication.getThemeIcon("/mActionHelpContents.svg")))

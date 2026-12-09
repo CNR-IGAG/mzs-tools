@@ -53,7 +53,7 @@ class ConfigOptionsPage(FORM_CLASS, QgsOptionsPageWidget):
 
     def __init__(self, parent):
         super().__init__(parent)
-        self.log = MzSToolsLogger().log
+        self.log = MzSToolsLogger.log
         self.plg_settings = PlgOptionsManager()
 
         # load UI and set objectName

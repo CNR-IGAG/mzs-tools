@@ -159,7 +159,7 @@ class DockProjectDashboard(QgsDockWidget, FORM_CLASS):
 
     def __init__(self, iface: QgisInterface, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.log = MzSToolsLogger().log
+        self.log = MzSToolsLogger.log
         self.setupUi(self)
 
         self.iface = iface

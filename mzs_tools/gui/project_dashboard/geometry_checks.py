@@ -341,7 +341,7 @@ def create_geometry_checks_task(
         layer_id = prj_manager.find_layer_by_table_name_role(table, role)
         layer = project.mapLayer(layer_id) if layer_id else None
         if not isinstance(layer, QgsVectorLayer):
-            MzSToolsLogger().log(f"Geometric checks: layer {table} ({role}) not found", log_level=4)
+            MzSToolsLogger.log(f"Geometric checks: layer {table} ({role}) not found", log_level=4)
             continue
         id_field = {"sito_puntuale": "id_spu", "sito_lineare": "id_sln"}.get(table)
         sources[table] = (QgsVectorLayerFeatureSource(layer), id_field)

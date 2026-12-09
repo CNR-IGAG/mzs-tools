@@ -254,7 +254,7 @@ class AccessDbConnection:
     def __init__(self, db_path: str, password: str | None = None, logger: logging.Logger | None = None):
         """`logger` (e.g. the export log) receives the warnings about the data changed to fit the MDB tables."""
         global EXT_LIBS_LOADED, jaydebeapi, jpype
-        self.log = MzSToolsLogger().log
+        self.log = MzSToolsLogger.log
         self.logger = logger
         self.plg_settings = PlgOptionsManager()
 

@@ -51,7 +51,7 @@ class DlgMetadataEdit(QDialog, FORM_CLASS):
     def __init__(self, parent: QDialog | None = None) -> None:
         """Constructor."""
         super().__init__(parent)
-        self.log = MzSToolsLogger().log
+        self.log = MzSToolsLogger.log
         self.setupUi(self)
 
         self.iface: QgisInterface = cast(QgisInterface, iface)

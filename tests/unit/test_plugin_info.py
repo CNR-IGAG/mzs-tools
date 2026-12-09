@@ -42,6 +42,7 @@ def test_metadata_types():
     assert isinstance(__about__.__copyright__, str)
     assert isinstance(__about__.__email__, str)
     assert isinstance(__about__.__keywords__, list)
+    assert "geology" in __about__.__keywords__
     assert isinstance(__about__.__license__, str)
     assert isinstance(__about__.__summary__, str)
     assert isinstance(__about__.__title__, str)

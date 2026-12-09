@@ -19,10 +19,11 @@
 
 
 def classFactory(iface):
-    """Load MzSTools class from file MzSTools.
+    """Return the plugin instance: the GUI plugin (MzSTools, in mzs_tools.py), or only the processing provider
+    when QGIS runs without a GUI (qgis_process).
 
-    :param iface: A QGIS interface instance.
-    :type iface: QgisInterface
+    :param iface: A QGIS interface instance, None in qgis_process.
+    :type iface: QgisInterface | None
     """
     if iface is None:
         # headless (qgis_process): only the processing provider is loaded

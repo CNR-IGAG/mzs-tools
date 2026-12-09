@@ -54,7 +54,7 @@ __author__: str = __plugin_md__.get("general").get("author")
 __copyright__: str = f"2018 - {date.today().year}, {__author__}"
 __email__: str = __plugin_md__.get("general").get("email")
 __icon_path__: Path = DIR_PLUGIN_ROOT.resolve() / __plugin_md__.get("general").get("icon")
-__keywords__: list = [t.strip() for t in __plugin_md__.get("general").get("repository").split("tags")]
+__keywords__: list = [t.strip() for t in __plugin_md__.get("general").get("tags").split(",")]
 __license__: str = "GPLv3"
 __summary__: str = "{}\n\n{}".format(
     __plugin_md__.get("general").get("description"),
