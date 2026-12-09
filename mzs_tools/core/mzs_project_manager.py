@@ -1809,8 +1809,6 @@ class MzSProjectManager:
             self.cleanup_db_connection()
 
         if not self.db_manager:
-            self.log(f"Creating db connection to {self.db_path}...", log_level=4)
-
             # Create new DatabaseManager
             self.db_manager = DatabaseManager(self.db_path, logger=self)
 
