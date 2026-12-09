@@ -25,7 +25,7 @@ from functools import partial
 from typing import cast
 
 from qgis.core import Qgis, QgsMessageLog, QgsMessageOutput
-from qgis.gui import QgisInterface, QgsMessageBar
+from qgis.gui import QgisInterface, QgsMessageBar, QgsMessageBarItem
 from qgis.PyQt.QtCore import QCoreApplication, QThread
 from qgis.PyQt.QtWidgets import QPushButton, QWidget
 from qgis.utils import iface as _iface
@@ -78,7 +78,7 @@ class MzSToolsLogger(logging.Handler):
         button_connect: Callable | None = None,
         # parent
         parent_location: QWidget | None = None,
-    ):
+    ) -> QgsMessageBarItem | None:
         """Send messages to QGIS messages windows and to the user as a message bar. \
         Plugin name is used as title. If debug mode is disabled, only warnings (1) and \
         errors (2) or with push are sent.
@@ -117,6 +117,8 @@ class MzSToolsLogger(logging.Handler):
         otherwise if a QgsMessageBar is available in parent_location it is used instead. \
         Defaults to None.
         :type parent_location: Widget, optional
+
+        :return: the message bar item, when a button is displayed (e.g. to remove it later), None otherwise
 
         :Example:
 
@@ -196,6 +198,7 @@ class MzSToolsLogger(logging.Handler):
 
                 notification.layout().addWidget(widget_button)
                 msg_bar.pushWidget(widget=notification, level=log_level, duration=duration)
+                return notification
 
             else:
                 # send simple message

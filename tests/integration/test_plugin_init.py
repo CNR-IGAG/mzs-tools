@@ -20,10 +20,10 @@
 import importlib
 from unittest.mock import Mock
 
-from qgis.core import QgsSettings
+from qgis.core import QgsProject, QgsSettings, QgsVectorLayer
 from qgis.PyQt import sip
 from qgis.PyQt.QtCore import QCoreApplication
-from qgis.PyQt.QtWidgets import QToolBar
+from qgis.PyQt.QtWidgets import QDialog, QToolBar
 
 
 def test_plugin_init(qgis_iface, monkeypatch):
@@ -61,8 +61,9 @@ def test_plugin_init_with_fixture(plugin, qgis_iface):
     assert hasattr(plugin_instance, "log")
     assert hasattr(plugin_instance, "prj_manager")
 
-    assert plugin_instance.toolbar is not None
-    assert plugin_instance.toolbar.objectName() == "MzSTools"
+    # the GUI is created by initGui(): QGIS does not call unload() if the plugin fails to load
+    toolbars = qgis_iface.mainWindow().findChildren(QToolBar)
+    assert "MzSTools" not in [toolbar.objectName() for toolbar in toolbars]
 
 
 def test_plugin_init_with_locale_it(plugin, qgis_iface, monkeypatch):
@@ -116,29 +117,54 @@ def test_plugin_initGui_and_unload(plugin, qgis_iface, monkeypatch, qtbot):
     assert sip.isdeleted(toolbar)
 
 
-def test_unload_cancels_running_tasks(plugin, qgis_iface, monkeypatch):
+def test_unload_cancels_running_tasks(plugin_with_gui):
     """Background tasks still running when the plugin is unloaded are cancelled, ended ones are left alone."""
-    monkeypatch.setattr("mzs_tools.mzs_tools.install_translator", lambda: None)
-    plugin_instance = plugin(qgis_iface)
-    monkeypatch.setattr(qgis_iface, "addPluginToDatabaseMenu", Mock(), raising=False)
-    monkeypatch.setattr(qgis_iface, "removePluginDatabaseMenu", Mock(), raising=False)
-    monkeypatch.setattr(qgis_iface, "pluginHelpMenu", Mock(), raising=False)
-    monkeypatch.setattr(qgis_iface, "registerOptionsWidgetFactory", Mock(), raising=False)
-    monkeypatch.setattr(qgis_iface, "unregisterOptionsWidgetFactory", Mock(), raising=False)
-    plugin_instance.initGui()
-
     running_merge = Mock(is_running=True)
     running_import = Mock(is_running=True)
     ended_export = Mock(is_running=False)
-    plugin_instance.merge_task_manager = running_merge
-    plugin_instance.dlg_import_data = Mock(import_data_task_manager=running_import)
-    plugin_instance.dlg_export_data = Mock(export_data_task_manager=ended_export)
+    plugin_with_gui.merge_task_manager = running_merge
+    plugin_with_gui.dlg_import_data = Mock(import_data_task_manager=running_import)
+    plugin_with_gui.dlg_export_data = Mock(export_data_task_manager=ended_export)
 
-    plugin_instance.unload()
+    plugin_with_gui.unload()
 
     running_merge.cancel_tasks.assert_called_once()
     running_import.cancel_tasks.assert_called_once()
     ended_export.cancel_tasks.assert_not_called()
+
+
+def test_unload_deletes_dialogs(plugin_with_gui, qgis_iface, qtbot):
+    """The dialogs are children of the QGIS main window: unload deletes them, a reload must not leave them behind."""
+    dialog = QDialog(qgis_iface.mainWindow())
+    plugin_with_gui.dlg_plugin_info = dialog
+
+    with qtbot.waitSignal(dialog.destroyed, timeout=5000):
+        plugin_with_gui.unload()
+
+    assert plugin_with_gui.dlg_plugin_info is None
+
+
+def test_new_project_refused_with_unsaved_layers(plugin, qgis_iface, qgis_new_project, monkeypatch):
+    """New projects are built in the current QGIS project: an unsaved project with layers must be closed first."""
+    plugin_instance = plugin(qgis_iface)
+    warning = Mock()
+    monkeypatch.setattr("mzs_tools.mzs_tools.QMessageBox.warning", warning)
+    create_dialog = Mock()
+    monkeypatch.setattr("mzs_tools.mzs_tools.DlgCreateProject", create_dialog)
+    merge_dialog = Mock()
+    monkeypatch.setattr("mzs_tools.mzs_tools.DlgMergeProjects", merge_dialog)
+
+    project = QgsProject.instance()
+    project.addMapLayer(QgsVectorLayer("Point?crs=EPSG:32633", "unsaved", "memory"))
+    try:
+        plugin_instance.on_new_project_action()
+        plugin_instance.on_merge_projects_action()
+    finally:
+        project.clear()
+
+    assert warning.call_count == 2
+    create_dialog.assert_not_called()
+    merge_dialog.assert_not_called()
 
 
 # def test_check_project_read_signal(plugin, qgis_iface, monkeypatch):

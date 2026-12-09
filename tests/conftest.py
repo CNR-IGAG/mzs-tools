@@ -26,7 +26,7 @@ import traceback
 import warnings
 import zipfile
 from pathlib import Path
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, Mock
 
 import pytest
 
@@ -172,6 +172,26 @@ def plugin(qgis_iface, monkeypatch):
     yield mod.MzSTools
     for translator in installed_translators:
         QCoreApplication.removeTranslator(translator)
+
+
+@pytest.fixture
+def plugin_with_gui(plugin, qgis_iface, monkeypatch):
+    """Plugin instance after initGui(), with the QgisInterface methods missing from the pytest-qgis mock.
+
+    Request ``prj_manager`` before this fixture when the test needs a fresh project manager.
+    """
+    monkeypatch.setattr("mzs_tools.mzs_tools.install_translator", lambda: None)
+    for name in (
+        "addPluginToDatabaseMenu",
+        "removePluginDatabaseMenu",
+        "pluginHelpMenu",
+        "registerOptionsWidgetFactory",
+        "unregisterOptionsWidgetFactory",
+    ):
+        monkeypatch.setattr(qgis_iface, name, Mock(), raising=False)
+    plugin_instance = plugin(qgis_iface)
+    plugin_instance.initGui()
+    return plugin_instance
 
 
 @pytest.fixture

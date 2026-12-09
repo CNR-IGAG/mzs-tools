@@ -34,9 +34,10 @@ def _silence_message_boxes(monkeypatch):
         monkeypatch.setattr(QMessageBox, name, lambda *a, **k: QMessageBox.StandardButton.Ok)
 
 
-def test_add_action_method(plugin, qgis_iface, qgis_app):
+def test_add_action_method(plugin_with_gui, qgis_app):
     """Test the add_action method."""
-    plugin_instance = plugin(qgis_iface)
+    # the toolbar is created by initGui()
+    plugin_instance = plugin_with_gui
 
     # Mock callback
     mock_callback = Mock()
@@ -59,6 +60,8 @@ def test_add_action_method(plugin, qgis_iface, qgis_app):
     # Verify action was added to toolbar (when add_to_toolbar=True)
     toolbar_actions = plugin_instance.toolbar.actions()
     assert action in toolbar_actions
+
+    plugin_instance.unload()
 
 
 def test_on_new_project_action(plugin, qgis_iface, monkeypatch, qgis_new_project):

@@ -17,6 +17,7 @@
 # along with MzS Tools.  If not, see <https://www.gnu.org/licenses/>.
 # -----------------------------------------------------------------------------
 
+import contextlib
 import json
 import traceback
 from functools import partial
@@ -84,6 +85,8 @@ class MzSTools:
         self.dlg_merge_projects = None
         self.dlg_manage_attachments = None
         self.merge_task_manager = None
+        # message bar item with the "Update project" button, shown when the user postpones the update
+        self.update_message = None
         self.provider = None
 
         self.actions = []
@@ -91,8 +94,6 @@ class MzSTools:
         # Keep reference to help_action as it's needed in unload()
         self.help_action = None
         self.menu = self.tr("&MzS Tools")
-        self.toolbar = self.iface.addToolBar("MzSTools")
-        self.toolbar.setObjectName("MzSTools")
 
         # delayed calls, stopped on unload so that they never fire into an unloaded plugin.
         # Connected to bound methods: a lambda capturing self would create a reference cycle keeping the plugin
@@ -108,25 +109,11 @@ class MzSTools:
 
         # QgsSettings().setValue("qgis/enableMacros", 3)
 
-        # create the project manager instance
+        # create the project manager instance (initialized by check_project() in initGui)
         self.prj_manager = MzSProjectManager.instance()
-        # immediately init the manager to be able to set some gui elements (actions)
-        # even when reloading the plugin in an already open project
-        self.prj_manager.init_manager()
 
         # initialize dependency manager
         self.dependency_manager = DependencyManager()
-
-        # connect to projectRead signal
-        self.iface.projectRead.connect(self.check_project)
-
-        # check project also when clicking on "New project" in the QGIS interface, to reinit the project manager
-        # and set some gui elements (actions) even when reloading the plugin in an already open project
-        # https://qgis.org/pyqgis/master/gui/QgisInterface.html#qgis.gui.QgisInterface.newProjectCreated
-        self.iface.newProjectCreated.connect(self.check_project)
-
-        # closing a project emits neither projectRead nor newProjectCreated
-        QgsProject.instance().cleared.connect(self._on_project_cleared)
 
     def add_action(
         self,
@@ -166,6 +153,9 @@ class MzSTools:
         QgsApplication.processingRegistry().addProvider(self.provider)
 
     def initGui(self):
+        self.toolbar = self.iface.addToolBar("MzSTools")
+        self.toolbar.setObjectName("MzSTools")
+
         self.initProcessing()
 
         # Check and ensure Python dependencies are available at startup
@@ -422,6 +412,16 @@ class MzSTools:
         # add the help action to the QGIS plugin help menu
         self.iface.pluginHelpMenu().addAction(self.help_action)  # type: ignore[arg-type]
 
+        # connected last: QGIS does not call unload() if initGui() fails, and no slot of a plugin that failed to
+        # load must stay connected
+        self.iface.projectRead.connect(self.check_project)
+        # check project also when clicking on "New project" in the QGIS interface, to reinit the project manager
+        # https://qgis.org/pyqgis/master/gui/QgisInterface.html#qgis.gui.QgisInterface.newProjectCreated
+        self.iface.newProjectCreated.connect(self.check_project)
+        # closing a project emits neither projectRead nor newProjectCreated
+        QgsProject.instance().cleared.connect(self._on_project_cleared)
+
+        # set up the project manager and the actions for the project already open (plugin enabled or reloaded)
         self.check_project()
 
     def unload(self):
@@ -439,10 +439,27 @@ class MzSTools:
             if task_manager is not None and task_manager.is_running:
                 task_manager.cancel_tasks()
 
-        if self.dlg_clean_polygons is not None:
-            # cancels a running cleanup task
-            self.dlg_clean_polygons.close()
-            self.dlg_clean_polygons = None
+        # the dialogs are children of the QGIS main window: delete them, or every plugin reload leaves a set behind
+        # (closing the clean polygons dialog cancels a running cleanup task)
+        for dialog_attr in (
+            "dlg_create_project",
+            "dlg_metadata_edit",
+            "dlg_plugin_info",
+            "dlg_import_data",
+            "dlg_export_data",
+            "dlg_fix_layers",
+            "dlg_clean_polygons",
+            "dlg_load_ogc_services",
+            "dlg_merge_projects",
+            "dlg_manage_attachments",
+        ):
+            dialog = getattr(self, dialog_attr)
+            if dialog is not None:
+                dialog.close()
+                dialog.deleteLater()
+                setattr(self, dialog_attr, None)
+
+        self._remove_update_message()
 
         if self.provider:
             QgsApplication.processingRegistry().removeProvider(self.provider)
@@ -496,14 +513,24 @@ class MzSTools:
 
     # action callbacks --------------------------------------------------------
 
+    def _ensure_no_open_project(self) -> bool:
+        """Return True if no project is open, otherwise warn the user and return False.
+
+        New projects are built in the current QGIS project: the layers of an open project, saved or not, would end
+        up in them.
+        """
+        project = QgsProject.instance()
+        if not project.fileName() and project.count() == 0:
+            return True
+        QMessageBox.warning(
+            self.iface.mainWindow(),
+            self.tr("MzS Tools"),
+            self.tr("Close the current project before creating a new one."),
+        )
+        return False
+
     def on_new_project_action(self, import_data=False):
-        # check if there is a project already open
-        if QgsProject.instance().fileName():
-            QMessageBox.warning(
-                self.iface.mainWindow(),
-                self.tr("MzS Tools"),
-                self.tr("Close the current project before creating a new one."),
-            )
+        if not self._ensure_no_open_project():
             return
 
         if import_data:
@@ -559,13 +586,7 @@ class MzSTools:
                 self.log(f"{msg} {project_path}", push=True, duration=0)
 
     def on_merge_projects_action(self):
-        # check if there is a project already open
-        if QgsProject.instance().fileName():
-            QMessageBox.warning(
-                self.iface.mainWindow(),
-                self.tr("MzS Tools"),
-                self.tr("Close the current project before creating a new one."),
-            )
+        if not self._ensure_no_open_project():
             return
 
         if self.dlg_merge_projects is None:
@@ -793,7 +814,8 @@ class MzSTools:
 
     @require_mzs_project
     def on_check_attachments_action(self):
-        self.dlg_manage_attachments = DlgManageAttachments(self.iface.mainWindow())
+        if self.dlg_manage_attachments is None:
+            self.dlg_manage_attachments = DlgManageAttachments(self.iface.mainWindow())
         self.dlg_manage_attachments.exec()
 
     @require_mzs_project
@@ -899,6 +921,15 @@ class MzSTools:
         """
         self.update_dialog_timer.stop()
         self.enable_plugin_actions(False)
+        self._remove_update_message()
+
+    def _remove_update_message(self):
+        """Remove the message bar item with the "Update project" button, if it is still shown."""
+        if self.update_message is None:
+            return
+        with contextlib.suppress(RuntimeError):  # already deleted, when dismissed by the user
+            self.iface.messageBar().popWidget(self.update_message)
+        self.update_message = None
 
     def show_project_update_dialog(self):
         """Display the project update confirmation dialog after a delay to ensure project is fully loaded."""
@@ -950,7 +981,8 @@ class MzSTools:
                 "Project update cancelled! Most of the plugin functionality will be disabled until the project is updated. "
                 "It is highly recommended to update the project to avoid possible issues."
             )
-            self.log(
+            self._remove_update_message()
+            self.update_message = self.log(
                 msg,
                 log_level=1,
                 push=True,
@@ -983,7 +1015,7 @@ class MzSTools:
         if not self.prj_manager.is_mzs_project or not self.prj_manager.project_updateable:
             return
         self.log("Starting project update process.", log_level=1)
-        self.iface.messageBar().clearWidgets()
+        self._remove_update_message()
 
         backup_path = None
         try:
