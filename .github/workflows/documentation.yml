@@ -117,7 +117,16 @@ jobs:
         # Upload entire repository
         path: help/_build/html/
 
+  deploy:
+    # separate job so that a failed deployment can be re-run without uploading a duplicate github-pages artifact
+    needs: build
+    if: ${{ github.event_name == 'workflow_run' && ( startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/master' ) }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
     - name: Deploy to GitHub Pages
       id: deployment
-      if: ${{ github.event_name == 'workflow_run' && ( startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/master' ) }}
       uses: actions/deploy-pages@v5
