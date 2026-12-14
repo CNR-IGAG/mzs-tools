@@ -73,12 +73,18 @@ These tests verify that:
 11. **`TestSetLayerCustomProperty`** & **`TestSetProjectLayerCapabilities`** - Tests for helper methods
 """
 
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import pytest
 from qgis.core import (
+    QgsFeature,
+    QgsGeometry,
     QgsLayerTreeGroup,
+    QgsPointXY,
     QgsProject,
+    QgsVectorDataProvider,
     QgsVectorLayer,
 )
 
@@ -657,6 +663,70 @@ class TestFindLayersFunctions:
         layer_id = prj_manager.find_layer_by_table_name_role("comune_progetto", "editing")
 
         assert layer_id is None, "Should not find base layer when searching for editing role"
+
+    def test_find_layers_by_table_name_with_ogr_subset_string(self, prj_manager, sample_project_path):
+        """A filter on an OGR editing layer (``|subset=`` in its source) does not hide its table name."""
+        prj_manager._add_default_layer_group(DEFAULT_EDITING_LAYERS, "BANCA DATI GEOGRAFICA")
+        layer_id = prj_manager.find_layer_by_table_name_role("sito_puntuale", "editing")
+        assert layer_id is not None
+        layer = prj_manager.current_project.mapLayer(layer_id)
+        assert layer.setSubsetString('"pkuid" > 0')
+        assert "subset=" in layer.source()
+
+        assert prj_manager.find_layer_by_table_name_role("sito_puntuale", "editing") == layer_id
+
+
+class TestEditingLayersProvider:
+    """The editing layers use the OGR provider (QGIS issue #68414 of the SpatiaLite provider)."""
+
+    @staticmethod
+    def _editing_layer(prj_manager, table_name: str) -> QgsVectorLayer:
+        layer_id = prj_manager.find_layer_by_table_name_role(table_name, "editing")
+        assert layer_id is not None, f"editing layer of {table_name} not found"
+        return prj_manager.current_project.mapLayer(layer_id)
+
+    def test_editing_layers_are_writable_ogr_layers(self, prj_manager, sample_project_path):
+        """Every editing table is loaded with the OGR provider and can be edited (GDAL built with SpatiaLite)."""
+        prj_manager._add_default_layer_group(DEFAULT_EDITING_LAYERS, "BANCA DATI GEOGRAFICA")
+        required = (
+            QgsVectorDataProvider.AddFeatures
+            | QgsVectorDataProvider.ChangeAttributeValues
+            | QgsVectorDataProvider.DeleteFeatures
+        )
+        for table_name, layer_data in DEFAULT_EDITING_LAYERS.items():
+            if layer_data["type"] == "group":
+                continue
+            layer = self._editing_layer(prj_manager, table_name)
+            assert layer.isValid(), f"{table_name} layer is not valid"
+            assert layer.providerType() == "ogr", f"{table_name} layer uses the {layer.providerType()} provider"
+            capabilities = layer.dataProvider().capabilities()
+            assert capabilities & required == required, f"{table_name} layer is not editable"
+
+    def test_save_after_rejected_save_is_written(self, prj_manager, sample_project_path):
+        """After a save rejected by a CHECK constraint, the next save is written to the database."""
+        prj_manager._add_default_layer_group(DEFAULT_EDITING_LAYERS, "BANCA DATI GEOGRAFICA")
+        layer = self._editing_layer(prj_manager, "sito_puntuale")
+        feature = QgsFeature(layer.fields())
+        feature["id_spu"] = "(generato automaticamente)"
+        feature.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(350000, 4720000)))
+        assert layer.startEditing()
+        assert layer.addFeature(feature)
+        assert layer.commitChanges(), layer.commitErrors()
+        fid = max(layer.allFeatureIds())
+        idx = layer.fields().indexOf("quota_slm")
+
+        assert layer.startEditing()
+        layer.changeAttributeValue(fid, idx, 20000)  # quota_slm_verify: BETWEEN 0 AND 10000
+        assert not layer.commitChanges()
+        assert layer.rollBack()
+
+        assert layer.startEditing()
+        layer.changeAttributeValue(fid, idx, 100)
+        assert layer.commitChanges(), layer.commitErrors()
+
+        assert layer.getFeature(fid)["quota_slm"] == 100
+        with closing(sqlite3.connect(prj_manager.db_path)) as conn:
+            assert conn.execute("SELECT quota_slm FROM sito_puntuale WHERE pkuid = ?", (fid,)).fetchone() == (100,)
 
 
 class TestSetLayerCustomProperty:

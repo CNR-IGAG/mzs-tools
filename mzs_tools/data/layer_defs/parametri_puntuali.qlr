@@ -4,7 +4,7 @@
     <customproperties>
       <Option/>
     </customproperties>
-    <layer-tree-layer legend_split_behavior="0" providerKey="spatialite" expanded="1" source="dbname='./db/indagini.sqlite' table=&quot;parametri_puntuali&quot;" checked="Qt::Unchecked" name="Parametri puntuali" patch_size="0,0" id="Parametri_puntuali_ac8f63ab_019a_4c4a_8d98_428ab2ae82f0" legend_exp="">
+    <layer-tree-layer legend_split_behavior="0" providerKey="ogr" expanded="1" source="./db/indagini.sqlite|layername=parametri_puntuali" checked="Qt::Unchecked" name="Parametri puntuali" patch_size="0,0" id="Parametri_puntuali_ac8f63ab_019a_4c4a_8d98_428ab2ae82f0" legend_exp="">
       <customproperties>
         <Option type="Map">
           <Option value="Parametri puntuali" type="QString" name="cached_name"/>
@@ -15,7 +15,7 @@
   <maplayers>
     <maplayer styleCategories="AllStyleCategories" refreshOnNotifyEnabled="0" autoRefreshMode="Disabled" wkbType="NoGeometry" minScale="1e+08" geometry="No geometry" type="vector" autoRefreshTime="0" maxScale="0" legendPlaceholderImage="" refreshOnNotifyMessage="" hasScaleBasedVisibilityFlag="0" readOnly="0">
       <id>Parametri_puntuali_ac8f63ab_019a_4c4a_8d98_428ab2ae82f0</id>
-      <datasource>dbname='./db/indagini.sqlite' table="parametri_puntuali"</datasource>
+      <datasource>./db/indagini.sqlite|layername=parametri_puntuali</datasource>
       <keywordList>
         <value></value>
       </keywordList>
@@ -76,7 +76,7 @@
           </temporal>
         </extent>
       </resourceMetadata>
-      <provider encoding="UTF-8">spatialite</provider>
+      <provider encoding="UTF-8">ogr</provider>
       <vectorjoins/>
       <layerDependencies/>
       <dataDependencies/>
@@ -262,7 +262,7 @@
       </geometryOptions>
       <legend showLabelLegend="0" type="default-vector"/>
       <referencedLayers>
-        <relation strength="Association" referencedLayer="Indagini_puntuali_1e49e23d_c66b_4424_bcce_9bbb10e0e4dc" providerKey="spatialite" layerId="Indagini_puntuali_1e49e23d_c66b_4424_bcce_9bbb10e0e4dc" name="indagini_parametri_puntuali" id="indagini_parametri_puntuali" layerName="Indagini puntuali" dataSource="dbname='/home/francesco/temp/mzs/057001_Accumoli/db/indagini.sqlite' table=&quot;indagini_puntuali&quot;" referencingLayer="Parametri_puntuali_ac8f63ab_019a_4c4a_8d98_428ab2ae82f0">
+        <relation strength="Association" referencedLayer="Indagini_puntuali_1e49e23d_c66b_4424_bcce_9bbb10e0e4dc" providerKey="ogr" layerId="Indagini_puntuali_1e49e23d_c66b_4424_bcce_9bbb10e0e4dc" name="indagini_parametri_puntuali" id="indagini_parametri_puntuali" layerName="Indagini puntuali" dataSource="./db/indagini.sqlite|layername=indagini_puntuali" referencingLayer="Parametri_puntuali_ac8f63ab_019a_4c4a_8d98_428ab2ae82f0">
           <fieldRef referencedField="id_indpu" referencingField="id_indpu"/>
         </relation>
       </referencedLayers>

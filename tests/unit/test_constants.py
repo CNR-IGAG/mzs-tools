@@ -204,34 +204,34 @@ class TestProjectMigrationSteps:
         assert flags["print_layouts"] == ["carta_ms_fa.qpt"]
 
     def test_flags_for_version_2_0_1(self):
-        """Project at 2.0.1 should get layout-only update (2.0.2, 2.0.4, 2.0.6, 2.0.8 steps apply)."""
+        """Project at 2.0.1 should get editing + layout update (2.0.2, 2.0.4, 2.0.6, 2.0.8, 2.0.9 steps apply)."""
         flags = get_incremental_migration_flags("2.0.1", PROJECT_MIGRATION_STEPS)
         assert flags["add_base_layers"] is False
-        assert flags["add_editing_layers"] is False
+        assert flags["add_editing_layers"] is True
         assert flags["add_layout_groups"] is True
         assert flags["print_layouts"] == ["carta_ms_fa.qpt"]
 
     def test_flags_for_version_2_0_2(self):
-        """Project at 2.0.2 should get layout-only update (2.0.4, 2.0.6, 2.0.8 steps apply)."""
+        """Project at 2.0.2 should get editing + layout update (2.0.4, 2.0.6, 2.0.8, 2.0.9 steps apply)."""
         flags = get_incremental_migration_flags("2.0.2", PROJECT_MIGRATION_STEPS)
         assert flags["add_base_layers"] is False
-        assert flags["add_editing_layers"] is False
+        assert flags["add_editing_layers"] is True
         assert flags["add_layout_groups"] is True
         assert flags["print_layouts"] == ["carta_ms_fa.qpt"]
 
     def test_flags_for_version_2_0_6(self):
-        """Project at 2.0.6 should get layout update + new FA print layout (2.0.8 step applies)."""
+        """Project at 2.0.6 should get editing + layout update + new FA print layout (2.0.8, 2.0.9 steps apply)."""
         flags = get_incremental_migration_flags("2.0.6", PROJECT_MIGRATION_STEPS)
         assert flags["add_base_layers"] is False
-        assert flags["add_editing_layers"] is False
+        assert flags["add_editing_layers"] is True
         assert flags["add_layout_groups"] is True
         assert flags["print_layouts"] == ["carta_ms_fa.qpt"]
 
     def test_flags_for_version_2_0_7(self):
-        """Project at 2.0.7 should get layout update + new FA print layout (2.0.8 step applies)."""
+        """Project at 2.0.7 should get editing + layout update + new FA print layout (2.0.8, 2.0.9 steps apply)."""
         flags = get_incremental_migration_flags("2.0.7", PROJECT_MIGRATION_STEPS)
         assert flags["add_base_layers"] is False
-        assert flags["add_editing_layers"] is False
+        assert flags["add_editing_layers"] is True
         assert flags["add_layout_groups"] is True
         assert flags["remove_hidden_layers"] is True
         assert flags["print_layouts"] == ["carta_ms_fa.qpt"]

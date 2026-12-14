@@ -4,7 +4,7 @@
     <customproperties>
       <Option/>
     </customproperties>
-    <layer-tree-layer name="Parametri lineari" patch_size="0,0" source="dbname='./db/indagini.sqlite' table=&quot;parametri_lineari&quot;" legend_exp="" providerKey="spatialite" legend_split_behavior="0" id="Parametri_lineari_87a1aed5_c321_4053_9f8e_e5f5369f61db" checked="Qt::Unchecked" expanded="1">
+    <layer-tree-layer name="Parametri lineari" patch_size="0,0" source="./db/indagini.sqlite|layername=parametri_lineari" legend_exp="" providerKey="ogr" legend_split_behavior="0" id="Parametri_lineari_87a1aed5_c321_4053_9f8e_e5f5369f61db" checked="Qt::Unchecked" expanded="1">
       <customproperties>
         <Option type="Map">
           <Option type="QString" name="cached_name" value="Parametri lineari"/>
@@ -15,7 +15,7 @@
   <maplayers>
     <maplayer type="vector" styleCategories="AllStyleCategories" readOnly="0" legendPlaceholderImage="" maxScale="0" geometry="No geometry" wkbType="NoGeometry" hasScaleBasedVisibilityFlag="0" minScale="1e+08" autoRefreshMode="Disabled" refreshOnNotifyEnabled="0" autoRefreshTime="0" refreshOnNotifyMessage="">
       <id>Parametri_lineari_87a1aed5_c321_4053_9f8e_e5f5369f61db</id>
-      <datasource>dbname='./db/indagini.sqlite' table="parametri_lineari"</datasource>
+      <datasource>./db/indagini.sqlite|layername=parametri_lineari</datasource>
       <keywordList>
         <value></value>
       </keywordList>
@@ -76,7 +76,7 @@
           </temporal>
         </extent>
       </resourceMetadata>
-      <provider encoding="UTF-8">spatialite</provider>
+      <provider encoding="UTF-8">ogr</provider>
       <vectorjoins/>
       <layerDependencies/>
       <dataDependencies/>
@@ -260,7 +260,7 @@
       </geometryOptions>
       <legend type="default-vector" showLabelLegend="0"/>
       <referencedLayers>
-        <relation referencedLayer="Indagini_lineari_61707442_1ae1_47a5_9585_0ecb17e22785" layerName="Indagini lineari" name="indagini_parametri_lineari" referencingLayer="Parametri_lineari_87a1aed5_c321_4053_9f8e_e5f5369f61db" providerKey="spatialite" dataSource="dbname='/mnt/KS1/TestMzS1.9.2/057001_Accumoli/db/indagini.sqlite' table=&quot;indagini_lineari&quot;" layerId="Indagini_lineari_61707442_1ae1_47a5_9585_0ecb17e22785" id="indagini_parametri_lineari" strength="Association">
+        <relation referencedLayer="Indagini_lineari_61707442_1ae1_47a5_9585_0ecb17e22785" layerName="Indagini lineari" name="indagini_parametri_lineari" referencingLayer="Parametri_lineari_87a1aed5_c321_4053_9f8e_e5f5369f61db" providerKey="ogr" dataSource="./db/indagini.sqlite|layername=indagini_lineari" layerId="Indagini_lineari_61707442_1ae1_47a5_9585_0ecb17e22785" id="indagini_parametri_lineari" strength="Association">
           <fieldRef referencedField="id_indln" referencingField="id_indln"/>
         </relation>
       </referencedLayers>

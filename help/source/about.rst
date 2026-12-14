@@ -53,7 +53,7 @@ Per maggiori informazioni sulla CC BY 4.0, visita: `<https://creativecommons.org
 Changelog
 =========
 
-v2.0.9-beta5
+v2.0.9-beta6
     - Aggiornati i gruppi di layout "Carta di microzonazione sismica (FA)" (#49) e "Carta delle indagini"
     - Aggiunto un nuovo provider di processing con i primi algoritmi per la gestione dei progetti e l'elaborazione dei
       dati (utilizzabili anche in modalità batch e con ``qgis_process``):
@@ -89,6 +89,8 @@ v2.0.9-beta5
 
     - Aggiunto lo strumento sperimentale "Unisci progetti MzS Tools" per creare un progetto multi-comunale a partire da
       progetti esistenti
+    - I layer di editing vengono ora caricati con il provider OGR invece del provider SpatiaLite, per evitare problemi
+      di blocco del database (`QGIS #68414 <https://github.com/qgis/QGIS/issues/68414>`_)
     - Numerose correzioni e miglioramenti in tutte le funzioni del plugin
 
 v2.0.8

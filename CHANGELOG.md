@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.0.9-beta5] - 2026-12-04
+## [2.0.9-beta6] - 2026-12-14
 
 - Updated "Carta di microzonazione sismica (FA)" layout group (#49) and "Carta delle indagini" layout group
 - Added new processing provider with initial project management and data processing algorithms:
@@ -17,6 +17,7 @@
   - Standard MS 4.2 compliance checks on surveys, CGT, zonation and metadata, and geometric checks run in background, with a compliance score and the failing features shown on the map
   - export of an HTML report
 - Added experimental tool "Merge MzS Tools projects" to create a multi-municipality project from existing projects
+- Editing layers are now loaded with the OGR provider instead of the SpatiaLite provider to avoid database lock issues ([QGIS #68414](https://github.com/qgis/QGIS/issues/68414))
 - Lots of fixes and improvements
 
 ## [2.0.8] - 2026-05-12

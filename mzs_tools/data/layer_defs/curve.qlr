@@ -4,7 +4,7 @@
     <customproperties>
       <Option/>
     </customproperties>
-    <layer-tree-layer source="dbname='./db/indagini.sqlite' table=&quot;curve&quot;" patch_size="0,0" checked="Qt::Unchecked" expanded="1" providerKey="spatialite" legend_exp="" name="Curve di riferimento" legend_split_behavior="0" id="Curve_di_riferimento_f6b56a72_81c0_4e2f_baa8_5b8e23b8744d">
+    <layer-tree-layer source="./db/indagini.sqlite|layername=curve" patch_size="0,0" checked="Qt::Unchecked" expanded="1" providerKey="ogr" legend_exp="" name="Curve di riferimento" legend_split_behavior="0" id="Curve_di_riferimento_f6b56a72_81c0_4e2f_baa8_5b8e23b8744d">
       <customproperties>
         <Option type="Map">
           <Option value="Curve di riferimento" type="QString" name="cached_name"/>
@@ -15,7 +15,7 @@
   <maplayers>
     <maplayer readOnly="0" legendPlaceholderImage="" type="vector" minScale="1e+08" wkbType="NoGeometry" refreshOnNotifyMessage="" refreshOnNotifyEnabled="0" geometry="No geometry" maxScale="0" autoRefreshMode="Disabled" autoRefreshTime="0" styleCategories="AllStyleCategories" hasScaleBasedVisibilityFlag="0">
       <id>Curve_di_riferimento_f6b56a72_81c0_4e2f_baa8_5b8e23b8744d</id>
-      <datasource>dbname='./db/indagini.sqlite' table="curve"</datasource>
+      <datasource>./db/indagini.sqlite|layername=curve</datasource>
       <keywordList>
         <value></value>
       </keywordList>
@@ -76,7 +76,7 @@
           </temporal>
         </extent>
       </resourceMetadata>
-      <provider encoding="UTF-8">spatialite</provider>
+      <provider encoding="UTF-8">ogr</provider>
       <vectorjoins/>
       <layerDependencies/>
       <dataDependencies/>
@@ -266,7 +266,7 @@
       </geometryOptions>
       <legend type="default-vector" showLabelLegend="0"/>
       <referencedLayers>
-        <relation referencedLayer="Parametri_puntuali_780e49c0_ed5a_48ed_8749_50df45b54b43" layerId="Parametri_puntuali_780e49c0_ed5a_48ed_8749_50df45b54b43" providerKey="spatialite" referencingLayer="Curve_di_riferimento_f6b56a72_81c0_4e2f_baa8_5b8e23b8744d" dataSource="dbname='/mnt/KS1/TestMzS1.9.2/057001_Accumoli/db/indagini.sqlite' table=&quot;parametri_puntuali&quot;" strength="Association" name="parametri_curve_puntuali" id="parametri_curve_puntuali" layerName="Parametri puntuali">
+        <relation referencedLayer="Parametri_puntuali_780e49c0_ed5a_48ed_8749_50df45b54b43" layerId="Parametri_puntuali_780e49c0_ed5a_48ed_8749_50df45b54b43" providerKey="ogr" referencingLayer="Curve_di_riferimento_f6b56a72_81c0_4e2f_baa8_5b8e23b8744d" dataSource="./db/indagini.sqlite|layername=parametri_puntuali" strength="Association" name="parametri_curve_puntuali" id="parametri_curve_puntuali" layerName="Parametri puntuali">
           <fieldRef referencedField="id_parpu" referencingField="id_parpu"/>
         </relation>
       </referencedLayers>

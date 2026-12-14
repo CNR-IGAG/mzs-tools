@@ -4,7 +4,7 @@
     <customproperties>
       <Option/>
     </customproperties>
-    <layer-tree-layer source="dbname='./db/indagini.sqlite' table=&quot;geoidr&quot; (geom)" patch_size="0,0" checked="Qt::Checked" expanded="0" providerKey="spatialite" legend_exp="" name="Elementi geologici e idrogeologici puntuali" legend_split_behavior="0" id="Elementi_geologici_e_idrogeologici_puntuali_bbe85b3c_7541_42fb_86c4_006a20b6393f">
+    <layer-tree-layer source="./db/indagini.sqlite|layername=geoidr" patch_size="0,0" checked="Qt::Checked" expanded="0" providerKey="ogr" legend_exp="" name="Elementi geologici e idrogeologici puntuali" legend_split_behavior="0" id="Elementi_geologici_e_idrogeologici_puntuali_bbe85b3c_7541_42fb_86c4_006a20b6393f">
       <customproperties>
         <Option type="Map">
           <Option value="Elementi geologici e idrogeologici puntuali" type="QString" name="cached_name"/>
@@ -27,7 +27,7 @@
         <ymax>42.6986635926823368</ymax>
       </wgs84extent>
       <id>Elementi_geologici_e_idrogeologici_puntuali_bbe85b3c_7541_42fb_86c4_006a20b6393f</id>
-      <datasource>dbname='./db/indagini.sqlite' table="geoidr" (geom)</datasource>
+      <datasource>./db/indagini.sqlite|layername=geoidr</datasource>
       <keywordList>
         <value></value>
       </keywordList>
@@ -88,7 +88,7 @@
           </temporal>
         </extent>
       </resourceMetadata>
-      <provider encoding="UTF-8">spatialite</provider>
+      <provider encoding="UTF-8">ogr</provider>
       <vectorjoins/>
       <layerDependencies/>
       <dataDependencies/>

@@ -19,10 +19,16 @@
 
 """Unit tests for path utilities and file search functions."""
 
+import shutil
+
+import pytest
+
+from mzs_tools.plugin_utils import misc
 from mzs_tools.plugin_utils.misc import (
     get_file_path,
     get_path_for_name,
     get_subdir_path,
+    rmtree_with_retry,
 )
 
 
@@ -121,3 +127,56 @@ class TestPathUtils:
         result = get_path_for_name(tmp_path, "testitem")
         # Should find the directory since we're looking for exact name match
         assert result == test_dir
+
+
+class TestRmtreeWithRetry:
+    """rmtree_with_retry waits on Windows for files locked by another handle."""
+
+    @staticmethod
+    def _locked_rmtree(monkeypatch, failures: int) -> list:
+        """Make shutil.rmtree fail with a sharing violation the first ``failures`` times."""
+        calls = []
+        real_rmtree = shutil.rmtree
+
+        def rmtree(path, *args, **kwargs):
+            calls.append(path)
+            if len(calls) <= failures:
+                raise PermissionError(32, "The process cannot access the file", str(path))
+            real_rmtree(path, *args, **kwargs)
+
+        monkeypatch.setattr(misc.shutil, "rmtree", rmtree)
+        return calls
+
+    def test_windows_retries_until_released(self, tmp_path, monkeypatch):
+        project = tmp_path / "project"
+        (project / "db").mkdir(parents=True)
+        calls = self._locked_rmtree(monkeypatch, failures=2)
+        monkeypatch.setattr(misc.os, "name", "nt")
+
+        rmtree_with_retry(project, timeout=5, interval=0.01)
+
+        assert not project.exists()
+        assert len(calls) == 3
+
+    def test_windows_raises_after_timeout(self, tmp_path, monkeypatch):
+        project = tmp_path / "project"
+        project.mkdir()
+        self._locked_rmtree(monkeypatch, failures=10**6)
+        monkeypatch.setattr(misc.os, "name", "nt")
+
+        with pytest.raises(PermissionError):
+            rmtree_with_retry(project, timeout=0.05, interval=0.01)
+        assert project.exists()
+
+    def test_other_platforms_do_not_retry(self, tmp_path, monkeypatch):
+        project = tmp_path / "project"
+        project.mkdir()
+        calls = self._locked_rmtree(monkeypatch, failures=1)
+        monkeypatch.setattr(misc.os, "name", "posix")
+
+        with pytest.raises(PermissionError):
+            rmtree_with_retry(project, timeout=5, interval=0.01)
+        assert len(calls) == 1
+
+    def test_missing_directory_is_ignored(self, tmp_path):
+        rmtree_with_retry(tmp_path / "missing")

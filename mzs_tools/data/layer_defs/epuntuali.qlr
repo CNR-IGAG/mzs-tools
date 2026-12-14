@@ -4,7 +4,7 @@
     <customproperties>
       <Option/>
     </customproperties>
-    <layer-tree-layer id="Elementi_puntuali_6b24976c_9547_40f4_933d_c301fb26e1f7" patch_size="0,0" source="dbname='./db/indagini.sqlite' table=&quot;epuntuali&quot; (geom)" providerKey="spatialite" legend_split_behavior="0" legend_exp="" name="Elementi puntuali" checked="Qt::Checked" expanded="0">
+    <layer-tree-layer id="Elementi_puntuali_6b24976c_9547_40f4_933d_c301fb26e1f7" patch_size="0,0" source="./db/indagini.sqlite|layername=epuntuali" providerKey="ogr" legend_split_behavior="0" legend_exp="" name="Elementi puntuali" checked="Qt::Checked" expanded="0">
       <customproperties>
         <Option type="Map">
           <Option value="Elementi puntuali" name="cached_name" type="QString"/>
@@ -15,7 +15,7 @@
   <maplayers>
     <maplayer simplifyLocal="1" symbologyReferenceScale="-1" simplifyAlgorithm="0" simplifyMaxScale="1" legendPlaceholderImage="" minScale="100000000" labelsEnabled="0" wkbType="Point" hasScaleBasedVisibilityFlag="0" refreshOnNotifyEnabled="0" geometry="Point" autoRefreshTime="0" simplifyDrawingTol="1" refreshOnNotifyMessage="" readOnly="0" autoRefreshMode="Disabled" maxScale="0" type="vector" styleCategories="AllStyleCategories" simplifyDrawingHints="0">
       <id>Elementi_puntuali_6b24976c_9547_40f4_933d_c301fb26e1f7</id>
-      <datasource>dbname='./db/indagini.sqlite' table="epuntuali" (geom)</datasource>
+      <datasource>./db/indagini.sqlite|layername=epuntuali</datasource>
       <keywordList>
         <value></value>
       </keywordList>
@@ -76,7 +76,7 @@
           </temporal>
         </extent>
       </resourceMetadata>
-      <provider encoding="UTF-8">spatialite</provider>
+      <provider encoding="UTF-8">ogr</provider>
       <vectorjoins/>
       <layerDependencies/>
       <dataDependencies/>

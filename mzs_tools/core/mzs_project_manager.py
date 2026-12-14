@@ -56,7 +56,7 @@ from qgis.utils import iface as _iface
 from ..__about__ import DIR_PLUGIN_ROOT, __base_version__, __version__
 from ..core.db_manager import DatabaseManager
 from ..plugin_utils.logging import MzSToolsLogger
-from ..plugin_utils.misc import save_map_image, save_map_image_direct
+from ..plugin_utils.misc import rmtree_with_retry, save_map_image, save_map_image_direct
 from ..plugin_utils.qt_compat import get_alignment_flag
 from ..plugin_utils.settings import PlgOptionsManager
 from .constants import (
@@ -348,15 +348,7 @@ class MzSProjectManager:
             role = layer.customProperty("mzs_tools/layer_role")
             if not role:
                 continue
-            provider = layer.dataProvider()
-            if provider is None:
-                continue
-            # Resolve the table name from the URI, same logic as find_layers_by_table_name().
-            uri_table = provider.uri().table()
-            if not uri_table:
-                strings = provider.dataSourceUri().split("layername=")
-                if len(strings) > 1:
-                    uri_table = strings[1]
+            uri_table = self.layer_table_name(layer)
             if not uri_table:
                 continue
             # If more than one layer with this table name and role exists, the
@@ -1083,19 +1075,17 @@ class MzSProjectManager:
                 # Check if layer is valid and has a data provider
                 if not layer.isValid():
                     continue
-                provider = layer.dataProvider()
-                if provider is None:
+                if layer.dataProvider() is None:
                     continue
-
-                uri_table = provider.uri().table()
-                if not uri_table:
-                    # try to get the table name from 'layername' in dataSourceUri()...
-                    strings = provider.dataSourceUri().split("layername=")
-                    if len(strings) > 1:
-                        uri_table = strings[1]
-                if uri_table == table_name:
+                if self.layer_table_name(layer) == table_name:
                     layers.append(layer)
         return layers
+
+    @staticmethod
+    def layer_table_name(layer: QgsVectorLayer) -> str | None:
+        """Return the database table of a layer: the ``table`` of a spatialite layer, the ``layername`` of an OGR
+        layer (other source options, such as a subset string, are ignored)."""
+        return QgsProviderRegistry.instance().decodeUri(layer.providerType(), layer.source()).get("layerName")
 
     def find_layer_by_table_name_role(self, table_name: str, role: str) -> str | None:
         """Find a single vector layer by table name and custom property mzs_tools/layer_role
@@ -1204,7 +1194,8 @@ class MzSProjectManager:
             return
         self.log(f"Removing incomplete project in {project_path}")
         try:
-            shutil.rmtree(project_path)
+            # the editing layers (OGR) may keep the db file open for a while after the project is cleared
+            rmtree_with_retry(project_path)
         except OSError as e:
             self.log(f"Cannot remove incomplete project in {project_path}: {e}", log_level=1)
 

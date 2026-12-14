@@ -19,6 +19,7 @@
 
 import contextlib
 import os
+import shutil
 import sqlite3
 import time
 from functools import wraps
@@ -32,7 +33,7 @@ from qgis.core import (
     QgsSettings,
 )
 from qgis.gui import QgsMessageBar, QgsMessageBarItem
-from qgis.PyQt.QtCore import QCoreApplication, QLocale, QSize, Qt, QTranslator
+from qgis.PyQt.QtCore import QCoreApplication, QEventLoop, QLocale, QSize, Qt, QThread, QTranslator
 from qgis.PyQt.QtGui import QImage, QPainter
 from qgis.PyQt.QtWidgets import QLabel, QMessageBox, QProgressDialog
 from qgis.utils import iface
@@ -121,6 +122,43 @@ def retry_on_lock(retries=5, delay=1):
         return wrapper
 
     return decorator
+
+
+def rmtree_with_retry(path: Path, timeout: float = 130.0, interval: float = 1.0) -> None:
+    """Remove a directory tree, waiting on Windows for the files still open in QGIS to be released.
+
+    QGIS keeps idle OGR connections (e.g. of the project editing layers) open in a connection pool after the layers
+    are removed: they are closed by a timer of the main thread within about two minutes (60 s of inactivity, checked
+    every 60 s), and an open file cannot be deleted on Windows. In the main thread, events are processed while
+    waiting (user input excluded) to let the timer run.
+
+    Raises:
+        OSError: if the tree cannot be removed (on Windows, still locked after ``timeout`` seconds).
+    """
+    deadline = time.monotonic() + timeout
+    logged = False
+    while True:
+        try:
+            shutil.rmtree(path)
+            return
+        except FileNotFoundError:
+            if not path.exists():
+                return
+            raise
+        except PermissionError:
+            if os.name != "nt" or time.monotonic() >= deadline:
+                raise
+            if not logged:
+                MzSToolsLogger.log(f"Waiting for the files in {path} to be released...", log_level=4)
+                logged = True
+        app = QCoreApplication.instance()
+        if app is not None and QThread.currentThread() == app.thread():
+            end = time.monotonic() + interval
+            while time.monotonic() < end:
+                QCoreApplication.processEvents(QEventLoop.ProcessEventsFlag.ExcludeUserInputEvents, 100)
+                time.sleep(0.05)
+        else:
+            time.sleep(interval)
 
 
 def save_map_image(image_path, zoom_to_layer, canvas, width=1280, height=1024):

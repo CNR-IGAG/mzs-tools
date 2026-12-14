@@ -97,8 +97,10 @@ PROJECT_MIGRATION_STEPS: list[ProjectMigrationStep] = [
         version="2.0.9",
         description=(
             "'Carta di microzonazione sismica (FA)' and 'Carta delle indagini' layout groups updated; "
-            "removed hidden layers left in the project by previous layout group updates"
+            "removed hidden layers left in the project by previous layout group updates; "
+            "editing layers loaded with the OGR provider instead of the SpatiaLite provider"
         ),
+        add_editing_layers=True,
         add_layout_groups=True,
         remove_hidden_layers=True,
     ),

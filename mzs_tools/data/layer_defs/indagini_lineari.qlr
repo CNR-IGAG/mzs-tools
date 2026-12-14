@@ -4,7 +4,7 @@
     <customproperties>
       <Option/>
     </customproperties>
-    <layer-tree-layer legend_split_behavior="0" providerKey="spatialite" expanded="1" source="dbname='./db/indagini.sqlite' table=&quot;indagini_lineari&quot;" checked="Qt::Unchecked" name="Indagini lineari" patch_size="0,0" id="Indagini_lineari_b186f746_0bb6_4753_b917_f9e8b1555590" legend_exp="">
+    <layer-tree-layer legend_split_behavior="0" providerKey="ogr" expanded="1" source="./db/indagini.sqlite|layername=indagini_lineari" checked="Qt::Unchecked" name="Indagini lineari" patch_size="0,0" id="Indagini_lineari_b186f746_0bb6_4753_b917_f9e8b1555590" legend_exp="">
       <customproperties>
         <Option type="Map">
           <Option value="Indagini lineari" type="QString" name="cached_name"/>
@@ -15,7 +15,7 @@
   <maplayers>
     <maplayer styleCategories="AllStyleCategories" refreshOnNotifyEnabled="0" autoRefreshMode="Disabled" wkbType="NoGeometry" minScale="1e+08" geometry="No geometry" type="vector" autoRefreshTime="0" maxScale="0" legendPlaceholderImage="" refreshOnNotifyMessage="" hasScaleBasedVisibilityFlag="0" readOnly="0">
       <id>Indagini_lineari_b186f746_0bb6_4753_b917_f9e8b1555590</id>
-      <datasource>dbname='./db/indagini.sqlite' table="indagini_lineari"</datasource>
+      <datasource>./db/indagini.sqlite|layername=indagini_lineari</datasource>
       <keywordList>
         <value></value>
       </keywordList>
@@ -76,7 +76,7 @@
           </temporal>
         </extent>
       </resourceMetadata>
-      <provider encoding="UTF-8">spatialite</provider>
+      <provider encoding="UTF-8">ogr</provider>
       <vectorjoins/>
       <layerDependencies/>
       <dataDependencies/>
@@ -258,7 +258,7 @@
       </geometryOptions>
       <legend showLabelLegend="0" type="default-vector"/>
       <referencedLayers>
-        <relation strength="Association" referencedLayer="Siti_lineari_16a1632c_0a57_4f30_9f5e_f0bd758114b4" providerKey="spatialite" layerId="Siti_lineari_16a1632c_0a57_4f30_9f5e_f0bd758114b4" name="siti_indagini_lineari" id="siti_indagini_lineari" layerName="Siti lineari" dataSource="dbname='/home/francesco/temp/mzs/057001_Accumoli/db/indagini.sqlite' table=&quot;sito_lineare&quot; (geom)" referencingLayer="Indagini_lineari_b186f746_0bb6_4753_b917_f9e8b1555590">
+        <relation strength="Association" referencedLayer="Siti_lineari_16a1632c_0a57_4f30_9f5e_f0bd758114b4" providerKey="ogr" layerId="Siti_lineari_16a1632c_0a57_4f30_9f5e_f0bd758114b4" name="siti_indagini_lineari" id="siti_indagini_lineari" layerName="Siti lineari" dataSource="./db/indagini.sqlite|layername=sito_lineare" referencingLayer="Indagini_lineari_b186f746_0bb6_4753_b917_f9e8b1555590">
           <fieldRef referencedField="id_sln" referencingField="id_sln"/>
         </relation>
       </referencedLayers>

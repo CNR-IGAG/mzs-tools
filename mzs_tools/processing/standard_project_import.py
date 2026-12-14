@@ -23,7 +23,6 @@ algorithms)."""
 import logging
 import os
 import re
-import shutil
 import sqlite3
 import tempfile
 from collections import Counter
@@ -38,6 +37,7 @@ from qgis.PyQt.QtCore import QCoreApplication
 
 from ..__about__ import __version__
 from ..core.mzs_project_manager import MzSProjectManager
+from ..plugin_utils.misc import rmtree_with_retry
 from ..tasks.access_db_connection import AccessDbConnection
 from ..tasks.import_shapefile_task import ImportShapefileTask
 from ..tasks.import_siti_lineari_task import ImportSitiLineariTask
@@ -356,5 +356,9 @@ def import_standard_project(
         manager.cleanup_db_connection()
         project.clear()
         if canceled:
-            # the incomplete project would block the next run ("output project folder already exists")
-            shutil.rmtree(project_dir, ignore_errors=True)
+            # the incomplete project would block the next run ("output project folder already exists"); the
+            # editing layers (OGR) may keep the db file open for a while after the project is cleared
+            try:
+                rmtree_with_retry(project_dir)
+            except OSError as e:
+                feedback.reportError(tr("Cannot remove the incomplete project") + f" {project_dir}: {e}")

@@ -28,7 +28,7 @@ from qgis.core import QgsProject, QgsVectorLayer
 from qgis.PyQt.QtWidgets import QMessageBox
 
 from mzs_tools.__about__ import __base_version__, __version__
-from mzs_tools.core.constants import DB_MIGRATION_SCRIPTS
+from mzs_tools.core.constants import DB_MIGRATION_SCRIPTS, DEFAULT_EDITING_LAYERS
 from mzs_tools.core.db_manager import DatabaseError, DatabaseManager
 
 
@@ -314,6 +314,8 @@ def test_update_project_from_2_0_5(plugin, qgis_iface, prj_manager, base_project
     assert project_version == "2.0.5"
     assert prj_manager.is_mzs_project is True
     assert prj_manager.project_updateable is True
+    sito_puntuale_id = prj_manager.find_layer_by_table_name_role("sito_puntuale", "editing")
+    assert project.mapLayer(sito_puntuale_id).providerType() == "spatialite"
 
     # Perform update (no project reload needed for 2.0+ projects)
     perform_update(plugin_instance, project, project_file, qgis_iface, monkeypatch, reload_project=False)
@@ -321,6 +323,15 @@ def test_update_project_from_2_0_5(plugin, qgis_iface, prj_manager, base_project
     # Verify update results
     assert prj_manager.project_updateable is False
     assert prj_manager.project_version == __base_version__
+
+    # the editing layers are replaced by OGR layers (2.0.9 migration step), with valid relations
+    for table_name, layer_data in DEFAULT_EDITING_LAYERS.items():
+        if layer_data["type"] == "group":
+            continue
+        layer_id = prj_manager.find_layer_by_table_name_role(table_name, "editing")
+        assert layer_id is not None, f"a single editing layer of {table_name} is expected"
+        assert project.mapLayer(layer_id).providerType() == "ogr", table_name
+    assert prj_manager._check_default_project_relations()
 
     # Verify update history and SQL scripts
     sql_scripts_applied = verify_update_history(prj_manager, project_version, check_history_table_before=False)
