@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.0.9-beta6] - 2026-12-14
+## [2.1.0-beta1] - 2026-12-15
 
 - Updated "Carta di microzonazione sismica (FA)" layout group (#49) and "Carta delle indagini" layout group
 - Added new processing provider with initial project management and data processing algorithms:
@@ -16,6 +16,7 @@
   - key figures, survey and zonation charts, deliverables progress with the missing data and failed checks, project status and study metadata
   - Standard MS 4.2 compliance checks on surveys, CGT, zonation and metadata, and geometric checks run in background, with a compliance score and the failing features shown on the map
   - export of an HTML report
+- Added "Survey report" tool and processing algorithm: HTML report of the surveys of a tipo_ind with filterable tables, charts, identical stratigraphic columns, one SMS per Tipo_z, parameters per stratum, Vs profiles with Vs,eq and NTC 2018 subsoil category, and PDF/PNG drawings of the SMS stratigraphic columns
 - Added experimental tool "Merge MzS Tools projects" to create a multi-municipality project from existing projects
 - Editing layers are now loaded with the OGR provider instead of the SpatiaLite provider to avoid database lock issues ([QGIS #68414](https://github.com/qgis/QGIS/issues/68414))
 - Lots of fixes and improvements

@@ -1261,7 +1261,7 @@ class MzSProjectManager:
     def _remove_hidden_layers(self):
         """Remove the project layers stored in the project database that have no node in the layer tree.
 
-        Layout group updates of plugin versions < 2.0.9 saved the layers of the replaced groups as hidden
+        Layout group updates of plugin versions < 2.1.0 saved the layers of the replaced groups as hidden
         layers (see ``_remove_group_with_layers``). Hidden layers with other sources are kept.
         """
         if self.db_path is None:

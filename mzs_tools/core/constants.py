@@ -32,7 +32,7 @@ class ProjectMigrationStep:
     ``add_print_layouts`` lists ``.qpt`` model file names (relative to ``data/print_layouts/``)
     that should be loaded into the project print layout manager during the update.
     ``remove_hidden_layers`` removes the project layers stored in the project database that have no
-    node in the layer tree (left behind by layout group updates of plugin versions < 2.0.9).
+    node in the layer tree (left behind by layout group updates of plugin versions < 2.1.0).
     """
 
     version: str
@@ -93,8 +93,10 @@ PROJECT_MIGRATION_STEPS: list[ProjectMigrationStep] = [
         add_layout_groups=True,
         add_print_layouts=["carta_ms_fa.qpt"],
     ),
+    # 2.0.9 was never released: its beta versions saved "2.0.9" as project version, and the step grew during the
+    # beta cycle, so it is registered as 2.1.0 to be applied again to the projects updated by the betas
     ProjectMigrationStep(
-        version="2.0.9",
+        version="2.1.0",
         description=(
             "'Carta di microzonazione sismica (FA)' and 'Carta delle indagini' layout groups updated; "
             "removed hidden layers left in the project by previous layout group updates; "

@@ -324,7 +324,7 @@ def test_update_project_from_2_0_5(plugin, qgis_iface, prj_manager, base_project
     assert prj_manager.project_updateable is False
     assert prj_manager.project_version == __base_version__
 
-    # the editing layers are replaced by OGR layers (2.0.9 migration step), with valid relations
+    # the editing layers are replaced by OGR layers (2.1.0 migration step), with valid relations
     for table_name, layer_data in DEFAULT_EDITING_LAYERS.items():
         if layer_data["type"] == "group":
             continue
@@ -393,7 +393,7 @@ def test_failed_db_update_leaves_project_unchanged_and_update_can_be_repeated(
 def test_update_project_removes_hidden_db_layers(
     plugin, qgis_iface, prj_manager, base_project_path_2_0_5, monkeypatch
 ):
-    """Hidden layers saved by layout group updates of versions < 2.0.9 are removed; other hidden layers are kept."""
+    """Hidden layers saved by layout group updates of versions < 2.1.0 are removed; other hidden layers are kept."""
     plugin_instance = plugin(qgis_iface)
     project_file = base_project_path_2_0_5 / "progetto_MS.qgz"
     db_file = base_project_path_2_0_5 / "db" / "indagini.sqlite"

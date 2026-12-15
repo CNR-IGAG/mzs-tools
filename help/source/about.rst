@@ -53,7 +53,7 @@ Per maggiori informazioni sulla CC BY 4.0, visita: `<https://creativecommons.org
 Changelog
 =========
 
-v2.0.9-beta6
+v2.1.0-beta1
     - Aggiornati i gruppi di layout "Carta di microzonazione sismica (FA)" (#49) e "Carta delle indagini"
     - Aggiunto un nuovo provider di processing con i primi algoritmi per la gestione dei progetti e l'elaborazione dei
       dati (utilizzabili anche in modalità batch e con ``qgis_process``):
@@ -87,6 +87,9 @@ v2.0.9-beta6
         eseguiti in background, con un punteggio di conformità e gli elementi non conformi mostrati sulla mappa
       - esportazione di un report HTML
 
+    - Aggiunto lo strumento e algoritmo di processing "Report indagini": report HTML delle indagini di un tipo_ind con
+      tabelle filtrabili, grafici, colonne stratigrafiche identiche, un solo SMS per Tipo_z, parametri per strato,
+      profili di Vs con Vs,eq e categoria di sottosuolo NTC 2018, e disegni PDF/PNG delle colonne stratigrafiche SMS
     - Aggiunto lo strumento sperimentale "Unisci progetti MzS Tools" per creare un progetto multi-comunale a partire da
       progetti esistenti
     - I layer di editing vengono ora caricati con il provider OGR invece del provider SpatiaLite, per evitare problemi

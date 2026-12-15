@@ -26,11 +26,12 @@ Run from the repository root:
     export UV_ENV_FILE=.env.uv QT_QPA_PLATFORM=offscreen
     uv run python tests/tools/build_test_data.py standard --source ~/mzs-tools-test-data-originals/Accumoli.zip
     uv run python tests/tools/build_test_data.py imported
+    uv run python tests/tools/build_test_data.py new
     uv run python tests/tools/build_test_data.py legacy \
         --source ~/mzs-tools-test-data-originals/057001_Accumoli_v1.9.4_imported.zip
 
-`imported` reads the output of `standard` and must be rerun after every plugin version bump (`just test-data-imported`).
-`legacy` is independent of the other two.
+`imported` reads the output of `standard`; `imported` and `new` must be rerun after every plugin version bump
+(`just test-data-current`). `legacy` is independent of the others.
 """
 
 import argparse
@@ -691,6 +692,32 @@ def build_imported(standard: Path, out_dir: Path) -> None:
         zip_dir(project, out_dir / f"057001_Accumoli_v{__base_version__}_imported.zip")
 
 
+# ----------------------------------------------------------------------------- new
+
+
+def build_new(out_dir: Path) -> None:
+    """Build the empty Accumoli project created by the current plugin version (no study author, like the GUI)."""
+    from qgis.core import QgsProject
+
+    from mzs_tools.__about__ import __base_version__
+    from mzs_tools.core.mzs_project_manager import MzSProjectManager
+
+    with tempfile.TemporaryDirectory() as tmp_name:
+        tmp = Path(tmp_name)
+        manager = MzSProjectManager()
+        try:
+            project = manager.create_project("Accumoli", "057001", None, None, str(tmp), project=QgsProject())
+        finally:
+            manager.cleanup_db_connection()
+        for backup in (project / "db").glob("*backup*.sqlite"):
+            backup.unlink()
+        with closing(open_spatialite(project / "db" / "indagini.sqlite")) as conn:
+            trim_comuni(conn)
+            conn.commit()
+            conn.execute("VACUUM")
+        zip_dir(project, out_dir / f"057001_Accumoli_v{__base_version__}_new.zip")
+
+
 # ----------------------------------------------------------------------------- legacy
 
 
@@ -793,6 +820,9 @@ def main() -> None:
     p.add_argument("--standard", type=Path, default=REPO_ROOT / "tests/data/standard_projects/Accumoli.zip")
     p.add_argument("--out-dir", type=Path, default=REPO_ROOT / "tests/data/mzs_projects")
 
+    p = sub.add_parser("new", help="build the empty project archive for the current plugin version")
+    p.add_argument("--out-dir", type=Path, default=REPO_ROOT / "tests/data/mzs_projects")
+
     p = sub.add_parser("legacy", help="build the reduced 1.9.4 imported project archive")
     p.add_argument("--source", type=Path, required=True, help="original 057001_Accumoli_v1.9.4_imported.zip")
     p.add_argument(
@@ -807,6 +837,8 @@ def main() -> None:
     qgis_objects = start_qgis()  # noqa: F841 - keep references alive while the QGIS objects are in use
     if args.command == "standard":
         build_standard(args.source.expanduser(), args.out)
+    elif args.command == "new":
+        build_new(args.out_dir)
     else:
         build_imported(args.standard, args.out_dir)
 

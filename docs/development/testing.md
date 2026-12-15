@@ -30,7 +30,7 @@ Tests can also be run with different QGIS versions in Docker containers (directl
 
 #### Test data archives
 
-The Accumoli archives used by the e2e tests (`tests/data/standard_projects/Accumoli.zip`, `tests/data/mzs_projects/057001_Accumoli_v*_imported.zip`) are reduced, anonymized copies of the original (non-public) data, built by `tests/tools/build_test_data.py`: see the module docstring for the commands. After every plugin version bump, regenerate the "imported" project for the new version with `just test-data-imported`. The archives are extracted once per session by the `extracted_archive` fixture in `tests/conftest.py`; a missing archive makes the tests using it fail, not skip.
+The Accumoli archives used by the e2e tests (`tests/data/standard_projects/Accumoli.zip`, `tests/data/mzs_projects/057001_Accumoli_v*_imported.zip`) are reduced, anonymized copies of the original (non-public) data, built by `tests/tools/build_test_data.py`: see the module docstring for the commands. After every plugin version bump, build the "new" (empty) and "imported" projects for the new version with `just test-data-current`: the `base_project_path_current*` fixtures load the archives of the current base version (`057001_Accumoli_v<version>_new.zip` and `_imported.zip`). The archives of the previous versions are kept as sample projects for the update tests. The archives are extracted once per session by the `extracted_archive` fixture in `tests/conftest.py`; a missing archive makes the tests using it fail, not skip.
 
 ### Test Markers
 

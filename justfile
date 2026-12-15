@@ -279,8 +279,10 @@ test-act QGIS_VERSION="stable-resolute":
     fi
     echo "act run succeeded for: $VERSIONS"
 
-# Regenerate the reduced "imported" test project for the current plugin version (run after a version bump)
-test-data-imported:
+# Regenerate the "new" and reduced "imported" test projects for the current plugin version (run after a version bump)
+test-data-current:
+    uv sync --group testing
+    uv run python tests/tools/build_test_data.py new
     uv run python tests/tools/build_test_data.py imported
 
 @package VERSION:
