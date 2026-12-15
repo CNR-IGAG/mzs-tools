@@ -51,6 +51,7 @@ from .gui.dlg_manage_attachments import DlgManageAttachments
 from .gui.dlg_merge_projects import DlgMergeProjects
 from .gui.dlg_metadata_edit import DlgMetadataEdit
 from .gui.dlg_settings import PlgOptionsFactory
+from .gui.dlg_survey_report import DlgSurveyReport
 from .gui.dock_project_dashboard import DockProjectDashboard
 from .gui.dock_survey_dashboard import DockSurveyDashboard
 from .plugin_utils.db_utils import check_mdb_connection
@@ -80,6 +81,7 @@ class MzSTools:
         self.dlg_export_data = None
         self.dlg_fix_layers = None
         self.dlg_clean_polygons = None
+        self.dlg_survey_report = None
         self.dlg_load_ogc_services = None
         self.dlg_merge_projects = None
         self.dlg_manage_attachments = None
@@ -338,6 +340,17 @@ class MzSTools:
         )
         self.survey_dashboard_action.setCheckable(True)
 
+        ico_survey_report = DIR_PLUGIN_ROOT / "resources" / "icons" / "ico_survey_report.svg"
+        self.add_action(
+            str(ico_survey_report),
+            text=self.tr("Survey report"),
+            status_tip=self.tr(
+                "HTML report of the surveys of a type, SMS stratigraphic columns per Tipo_z, Vs profiles and NTC 2018 subsoil category"
+            ),
+            callback=self.on_survey_report_action,
+            parent=self.iface.mainWindow(),
+        )
+
         ico_dashboard = DIR_PLUGIN_ROOT / "resources" / "icons" / "ico_dashboard.svg"
         self.project_dashboard_action = self.add_action(
             str(ico_dashboard),
@@ -433,6 +446,7 @@ class MzSTools:
             "dlg_export_data",
             "dlg_fix_layers",
             "dlg_clean_polygons",
+            "dlg_survey_report",
             "dlg_load_ogc_services",
             "dlg_merge_projects",
             "dlg_manage_attachments",
@@ -617,6 +631,15 @@ class MzSTools:
         self.dlg_clean_polygons.show()
         self.dlg_clean_polygons.raise_()
         self.dlg_clean_polygons.activateWindow()
+
+    @require_mzs_project
+    def on_survey_report_action(self):
+        if self.dlg_survey_report is None:
+            self.dlg_survey_report = DlgSurveyReport(self.iface.mainWindow())
+        self.dlg_survey_report.refresh()
+        self.dlg_survey_report.show()
+        self.dlg_survey_report.raise_()
+        self.dlg_survey_report.activateWindow()
 
     @require_mzs_project
     def on_check_project_action(self):
@@ -909,6 +932,9 @@ class MzSTools:
         self.issues_dialog_timer.stop()
         self.enable_plugin_actions(False)
         self._remove_update_message()
+        # the survey report dialog reads the project database, which is gone with the project
+        if self.dlg_survey_report is not None:
+            self.dlg_survey_report.close()
 
     def _remove_update_message(self):
         """Remove the message bar item with the "Update project" button, if it is still shown."""

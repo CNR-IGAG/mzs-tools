@@ -19,6 +19,7 @@
 
 from pathlib import Path
 
+from packaging.version import parse as parse_version
 from qgis.core import (
     Qgis,
     QgsCoordinateTransform,
@@ -38,12 +39,15 @@ from qgis.core import (
     QgsProcessingParameterFeatureSink,
     QgsProcessingParameterFeatureSource,
     QgsProcessingParameterFile,
+    QgsProcessingParameterFileDestination,
     QgsProcessingParameterFolderDestination,
     QgsProcessingParameterNumber,
     QgsProcessingParameterString,
 )
 from qgis.PyQt.QtCore import QCoreApplication
 
+from ..__about__ import __base_version__
+from ..core.db_manager import DatabaseManager
 from ..core.polygon_cleaner import (
     CleanerCanceled,
     CleanerError,
@@ -53,12 +57,16 @@ from ..core.polygon_cleaner import (
     clean_polygons,
     format_summary,
 )
+from ..core.survey_report.reader import SurveyReportError
+from ..core.survey_report.report import SurveyReportOptions, generate_survey_report
+from ..core.survey_report.texts import format_note
 from ..plugin_utils.qt_compat import QVariantCompat
 from .project_update import (
     UPDATE_STATUS_SKIPPED,
     UPDATE_STATUS_UP_TO_DATE,
     UPDATE_STATUS_UPDATED,
     find_mzs_projects,
+    read_project_version,
     update_project_file,
 )
 from .standard_project_export import (
@@ -675,6 +683,143 @@ class ExportProjectsInFolderToStandardAlgorithm(_StandardProjectExportAlgorithmB
             "EXPORTED_PATHS": "\n".join(exported),
             "FAILED_PROJECTS": "\n".join(failed),
             "OUTPUT_FOLDER": str(output_folder),
+        }
+
+
+class SurveyReportAlgorithm(_MzSToolsAlgorithmBase):
+    def name(self):
+        return "survey_report"
+
+    def displayName(self):
+        return self.tr("Survey report (tables, charts and stratigraphic columns)")
+
+    def group(self):
+        return self.tr("Surveys")
+
+    def groupId(self):
+        return "surveys"
+
+    def shortHelpString(self):
+        return self.tr(
+            "Read the surveys of the chosen tipo_ind (point and linear) from the survey database of the project "
+            "and export them to a web page report (.html) with filterable tables and charts.<br>"
+            "Report sections: Data (one record per parameter value), Survey summary, Charts and, for lithologies, "
+            "Identical columns (surveys with the same sequence of layers and contacts within the chosen tolerance, "
+            "from 0 to 5 m) and Lithology legend. For tipo_ind = SMS the 'SMS per Tipo_z' section groups the "
+            "surveys by the Tipo_z of stab_l1 and flags the surplus ones (only one SMS must remain for each Tipo_z: "
+            "the one reaching the bedrock is kept and, if equal, the deepest one). The NTC 2018 section reports "
+            "the equivalent shear wave velocity Vs,eq and the subsoil category of each Tipo_z: the E category "
+            "applies when Vs,eq < 360 m/s and the bedrock (Vs >= 800 m/s) is within 30 m.<br>"
+            "The chart depends on the data: lithology (parameter L) = coloured stratigraphic column; numeric "
+            "parameters with depth (e.g. VS, SPT) = stepped value/depth profile; values without depth (e.g. FR of "
+            "HVSR) = bars per survey. The 'Checks' column reports gaps, overlaps and inconsistencies.<br>"
+            "If a folder is chosen, the drawing of each stratigraphic column (with colours, patterns, Tipo_z and "
+            "wavy base) is also saved as a vector PDF and a PNG (sms_stratigrafia_mops_NNNN.pdf/.png, with "
+            "NNNN = Tipo_z: one file per Tipo_z, for the SMS to keep).<br>"
+            "The database is opened read-only."
+        )
+
+    def initAlgorithm(self, config=None):
+        self.addParameter(
+            QgsProcessingParameterFile(
+                "INPUT",
+                self.tr("MzS Tools project file (progetto_MS.qgz)"),
+                behavior=QgsProcessingParameterFile.File,
+                fileFilter="QGIS project (*.qgz *.qgs)",
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterString("SURVEY_TYPE", self.tr("Survey type (tipo_ind)"), defaultValue="SMS")
+        )
+        self.addParameter(
+            QgsProcessingParameterString(
+                "PARAMETER", self.tr("Parameter code (empty = all the parameters)"), optional=True
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterBoolean(
+                "COMMON_SCALE", self.tr("Common depth scale for all the charts"), defaultValue=False
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterNumber(
+                "IDENTICAL_TOLERANCE",
+                self.tr("Tolerance for identical stratigraphic columns (m)"),
+                type=NUM_DOUBLE,
+                defaultValue=0.0,
+                minValue=0.0,
+                maxValue=5.0,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterFolderDestination(
+                "COLUMNS_FOLDER",
+                self.tr("Folder for the PDF and PNG drawings of the stratigraphic columns"),
+                optional=True,
+                createByDefault=False,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterFileDestination("OUTPUT", self.tr("HTML report"), fileFilter="HTML (*.html)")
+        )
+        self.addOutput(QgsProcessingOutputNumber("SURVEYS", self.tr("Number of surveys")))
+        self.addOutput(QgsProcessingOutputNumber("ANOMALIES", self.tr("Number of anomalies")))
+
+    def processAlgorithm(self, parameters, context, feedback):
+        project_dir = Path(self.parameterAsFile(parameters, "INPUT", context)).resolve().parent
+        db_path = project_dir / "db" / "indagini.sqlite"
+        if not db_path.is_file():
+            raise QgsProcessingException(self.tr("Not an MzS Tools project (db/indagini.sqlite not found)."))
+
+        _version, parsed = read_project_version(project_dir)
+        if parsed < parse_version(__base_version__):
+            raise QgsProcessingException(
+                self.tr(
+                    "The project must be updated to the current MzS Tools version before creating the report: use "
+                    "the 'Update MzS Tools project' algorithm."
+                )
+            )
+
+        columns_folder = None
+        # some QGIS versions return a temporary path for an optional destination left unset
+        if parameters.get("COLUMNS_FOLDER"):
+            columns_folder = Path(self.parameterAsFileOutput(parameters, "COLUMNS_FOLDER", context))
+            columns_folder.mkdir(parents=True, exist_ok=True)
+
+        options = SurveyReportOptions(
+            survey_type=self.parameterAsString(parameters, "SURVEY_TYPE", context).strip(),
+            html_path=Path(self.parameterAsFileOutput(parameters, "OUTPUT", context)),
+            param_filter=self.parameterAsString(parameters, "PARAMETER", context).strip() or None,
+            common_scale=self.parameterAsBoolean(parameters, "COMMON_SCALE", context),
+            identical_tolerance=self.parameterAsDouble(parameters, "IDENTICAL_TOLERANCE", context),
+            columns_folder=columns_folder,
+        )
+
+        db = DatabaseManager(db_path)
+        if not db.connect():
+            raise QgsProcessingException(self.tr("Cannot connect to the project database."))
+        try:
+            result = generate_survey_report(db, options)
+        except SurveyReportError as e:
+            raise QgsProcessingException(format_note(e.note)) from e
+        finally:
+            db.disconnect()
+
+        for message in result.messages:
+            feedback.pushInfo(message)
+        if result.anomalies:
+            feedback.reportError(
+                self.tr("{0} anomalies found in the surveys (see the 'Checks' column of the report).").format(
+                    result.anomalies
+                ),
+                fatalError=False,
+            )
+
+        return {
+            "OUTPUT": str(result.html_path),
+            "COLUMNS_FOLDER": str(columns_folder) if columns_folder else "",
+            "SURVEYS": result.surveys,
+            "ANOMALIES": result.anomalies,
         }
 
 

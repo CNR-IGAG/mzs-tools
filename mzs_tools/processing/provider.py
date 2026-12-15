@@ -29,6 +29,7 @@ from .algorithms import (
     ExportProjectToStandardAlgorithm,
     ImportStandardProjectAlgorithm,
     ImportStandardProjectsInFolderAlgorithm,
+    SurveyReportAlgorithm,
     UpdateProjectAlgorithm,
     UpdateProjectsInFolderAlgorithm,
 )
@@ -52,6 +53,7 @@ class MzSToolsProvider(QgsProcessingProvider):
         self.addAlgorithm(ExportProjectToStandardAlgorithm())
         self.addAlgorithm(ExportProjectsInFolderToStandardAlgorithm())
         self.addAlgorithm(CleanPolygonsAlgorithm())
+        self.addAlgorithm(SurveyReportAlgorithm())
 
 
 class MzSToolsProcessingPlugin:

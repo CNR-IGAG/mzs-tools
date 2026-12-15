@@ -46,6 +46,9 @@ Gli strumenti richiamabili tramite la toolbar sono:
 .. |ico11| image:: ../img/ico_dashboard.png
   :height: 25
 
+.. |ico12| image:: ../img/ico_survey_report.png
+  :height: 25
+
 |ico1| **Strumenti per la gestione del progetto**: Questo menu contiene gli strumenti per la creazione di un nuovo
 progetto, per l'apertura di un progetto esistente, strumenti di gestione dei backup e degli allegati e per la modifica
 dei metadati del progetto.
@@ -58,6 +61,10 @@ dei metadati del progetto.
 
 |ico10| **Cruscotto dati delle indagini**: apre un pannello per consultare e modificare siti, indagini e parametri,
 con il log grafico delle indagini → :ref:`cruscotto-indagini`
+
+|ico12| **Report indagini**: crea un report HTML con le indagini di un tipo, le colonne stratigrafiche SMS per Tipo_z,
+i profili di Vs con la categoria di sottosuolo NTC 2018 e i disegni PDF e PNG delle colonne stratigrafiche →
+:ref:`report-indagini`
 
 |ico11| **Cruscotto del progetto** (sperimentale): apre un pannello con le statistiche del progetto, l'avanzamento
 degli elaborati e i controlli di conformità agli Standard MS → :ref:`cruscotto-progetto`

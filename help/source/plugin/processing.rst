@@ -3,13 +3,14 @@
 Algoritmi di Processing
 -----------------------
 
-A partire dalla versione **2.0.9**, MzS Tools aggiunge a QGIS un *provider* di Processing, che rende disponibili gli
+A partire dalla versione **2.1.0**, MzS Tools aggiunge a QGIS un *provider* di Processing, che rende disponibili gli
 strumenti del plugin come algoritmi del framework Processing di QGIS.
 
 Il provider contiene un gruppo iniziale di algoritmi pensati soprattutto per la **gestione di più progetti**:
 aggiornamento, creazione da progetti standard ed esportazione nella struttura standard di molti progetti in un'unica
-operazione, **senza doverli aprire in QGIS**, e un algoritmo per la **pulizia topologica** di layer poligonali. Altri
-strumenti di elaborazione verranno aggiunti al provider nelle prossime versioni del plugin.
+operazione, **senza doverli aprire in QGIS**, un algoritmo per la **pulizia topologica** di layer poligonali e un
+algoritmo per il **report delle indagini**. Altri strumenti di elaborazione verranno aggiunti al provider nelle
+prossime versioni del plugin.
 
 Gli algoritmi si trovano nel pannello **Strumenti di Processing** (menu **Processing → Strumenti**), nel gruppo
 **MzS Tools**:
@@ -29,6 +30,8 @@ Gli algoritmi si trovano nel pannello **Strumenti di Processing** (menu **Proces
        standard*
    * - Geometrie
      - *Pulizia topologica dei poligoni*
+   * - Indagini
+     - *Report indagini (tabelle, grafici e colonne stratigrafiche)*
 
 .. image:: ../img/processing_provider.png
     :align: center
@@ -133,6 +136,29 @@ modificate** (aree aggiunte e rimosse da ogni poligono e poligoni eliminati). Il
 riepilogo dell'elaborazione e il numero di elementi modificati ed eliminati per ogni layer. Gli elementi con geometria
 nulla, vuota o non poligonale non vengono elaborati: sono copiati invariati nei layer di output (con la geometria
 nulla se non poligonale) e il registro ne riporta il numero.
+
+.. _processing-report-indagini:
+
+Report indagini
+"""""""""""""""
+
+L'algoritmo *Report indagini (tabelle, grafici e colonne stratigrafiche)* (gruppo *Indagini*) crea lo stesso report
+dello strumento :ref:`report-indagini`, a partire dal file di un progetto MzS Tools (``progetto_MS.qgz``) che non
+deve essere aperto in QGIS. L'algoritmo può quindi essere eseguito in **modalità batch**, ad esempio per creare i
+report di più tipi di indagine o di più progetti in un'unica operazione.
+
+- Il **Tipo di indagine** (``tipo_ind``) va indicato con il codice, ad esempio ``SMS`` (valore predefinito), ``MASW``,
+  ``S``; se nel database non ci sono indagini del tipo indicato, il messaggio di errore riporta i tipi presenti.
+- Le opzioni *Codice del parametro*, *Scala di profondità comune a tutti i grafici* e *Tolleranza per le colonne
+  stratigrafiche identiche* corrispondono a quelle della finestra dello strumento.
+- Se si indica la **Cartella per i disegni PDF e PNG delle colonne stratigrafiche**, vi vengono salvati i disegni delle
+  colonne stratigrafiche SMS; se non indicata, i disegni non vengono creati.
+- Il **Report HTML** viene salvato sempre in formato ``.html``.
+- Il progetto deve essere aggiornato alla versione corrente di MzS Tools: è possibile aggiornarlo in precedenza con gli
+  algoritmi di aggiornamento.
+
+Oltre al report, l'algoritmo restituisce il numero di indagini e il numero di anomalie rilevate nei dati (vedi:
+:ref:`report-indagini`).
 
 Modelli e qgis_process
 """"""""""""""""""""""

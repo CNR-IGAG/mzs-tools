@@ -1,6 +1,10 @@
 SOURCES = mzs_tools.py \
           core/mzs_project_manager.py \
           core/polygon_cleaner.py \
+          core/survey_report/column_renderer.py \
+          core/survey_report/html_writer.py \
+          core/survey_report/report.py \
+          core/survey_report/texts.py \
           gui/dlg_clean_polygons.py \
           gui/dlg_create_project.py \
           gui/dlg_export_data.py \
@@ -12,6 +16,7 @@ SOURCES = mzs_tools.py \
           gui/dlg_metadata_edit.py \
           gui/dlg_merge_projects.py \
           gui/dlg_settings.py \
+          gui/dlg_survey_report.py \
           gui/dock_survey_dashboard.py \
           gui/dock_project_dashboard.py \
           gui/project_dashboard/charts.py \
@@ -22,11 +27,11 @@ SOURCES = mzs_tools.py \
           gui/survey_dashboard/repository.py \
           gui/survey_dashboard/schema.py \
           plugin_utils/dependency_manager.py \
+          plugin_utils/misc.py \
           tasks/access_db_connection.py \
           tasks/attachments_task_manager.py \
           tasks/attachments_task.py \
           tasks/clean_polygons_task.py \
-          tasks/common_functions.py \
           tasks/export_project_files_task.py \
           tasks/export_siti_lineari_task.py \
           tasks/export_siti_puntuali_task.py \
@@ -56,6 +61,7 @@ FORMS = gui/dlg_clean_polygons.ui \
         gui/dlg_metadata_edit.ui \
         gui/dlg_merge_projects.ui \
         gui/dlg_settings.ui \
+        gui/dlg_survey_report.ui \
         gui/dock_survey_dashboard.ui \
         gui/dock_project_dashboard.ui
 
