@@ -247,6 +247,13 @@ latex_elements = {
     # 'babel': '\\usepackage[italian]{babel}',
     # 'preamble': '\\usepackage{pdfpages}',
     "extrapackages": r"\usepackage{pdfpages}",  # New in version 2.3. - altrimenti usare 'preamble'
+    # pdflatex has no mapping for these characters (used in the survey report chapter)
+    "preamble": "\n".join(
+        [
+            r"\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}",
+            r"\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}",
+        ]
+    ),
     # "maketitle": f"\\input{{{cover.tex}}}"
     "maketitle": f"\\includepdf[pages={{1,2}}]{{{cover_path}}}\n\\sphinxmaketitle",
 }
