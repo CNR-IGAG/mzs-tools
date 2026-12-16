@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.1.0-beta1] - 2026-12-15
+## [2.1.0] - 2026-12-16
 
 - Updated "Carta di microzonazione sismica (FA)" layout group (#49) and "Carta delle indagini" layout group
 - Added new processing provider with initial project management and data processing algorithms:

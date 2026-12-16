@@ -3,7 +3,7 @@ Installazione
 
 Per installare MzS Tools è necessario selezionare, tramite il menu **plugin**, la voce **"Gestisci e installa plugin…"**.
 
-.. important:: Il plugin è compatibile esclusivamente con **QGIS versione 3.26** o successive. E\' consigliabile
+.. important:: Il plugin è compatibile esclusivamente con **QGIS versione 3.34** o successive. E\' consigliabile
   scaricare (ed aggiornare regolarmente) l'ultima versione **LTR** (*long term release*) disponibile sul
   `sito ufficiale <https://qgis.org/it/site/forusers/download.html>`_.
 

@@ -53,8 +53,8 @@ Per maggiori informazioni sulla CC BY 4.0, visita: `<https://creativecommons.org
 Changelog
 =========
 
-v2.1.0-beta1
-    - Aggiornati i gruppi di layout "Carta di microzonazione sismica (FA)" (#49) e "Carta delle indagini"
+v2.1.0
+    - Aggiornati i gruppi di layout "Carta di microzonazione sismica (FA)" e "Carta delle indagini"
     - Aggiunto un nuovo provider di processing con i primi algoritmi per la gestione dei progetti e l'elaborazione dei
       dati (utilizzabili anche in modalità batch e con ``qgis_process``):
 
