@@ -1,0 +1,37 @@
+name: "✅ Linter"
+
+on:
+  workflow_call:
+  push:
+    branches:
+      - master
+    paths:
+      - mzs_tools/**.py
+      - .github/workflows/linter.yml
+      - justfile
+
+  pull_request:
+    branches:
+      - master
+    paths:
+      - mzs_tools/**.py
+      - .github/workflows/linter.yml
+      - justfile
+
+jobs:
+  qt6-check:
+    name: PyQGIS 4 checker (Qt6)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v7
+
+      - name: Setup Just
+        uses: extractions/setup-just@v4
+
+      # same checker as the "Qt6 Check" of plugins.qgis.org
+      - name: Run PyQGIS 4 checker
+        run: just qt6-check

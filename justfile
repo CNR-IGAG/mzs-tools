@@ -128,6 +128,27 @@ docs-build-pdf:
 typecheck *PYRIGHT_ARGS:
     uv run --with pyright pyright {{ PYRIGHT_ARGS }}
 
+# Check Qt6 / QGIS 4 compatibility with the PyQGIS 4 checker image used by plugins.qgis.org (needs Docker)
+qt6-check:
+    #!/bin/bash
+    set -uo pipefail
+    # dry run: the plugin folder is mounted read-only; the checker exits 0 even when it finds issues
+    out=$(docker run --rm --pull always -w /workspace -v "$PWD/{{ PLUGIN_SLUG }}:/workspace/{{ PLUGIN_SLUG }}:ro" \
+        ghcr.io/qgis/pyqgis4-checker:main-ubuntu pyqt5_to_pyqt6.py --dry_run {{ PLUGIN_SLUG }} 2>&1) \
+        || { echo "$out"; exit 1; }
+    # issue lines: "<file>:<line>:<col> - <message>" (prefixed by "WARNING:root:" in some checker versions)
+    issues=$(sed -nE 's/^(WARNING:root:)?(.+\.py):([0-9]+):([0-9]+) - (.*)$/\2:\3:\4 - \5/p' <<<"$out")
+    if [ -z "$issues" ]; then
+        echo "No Qt6 compatibility issues found"
+        exit 0
+    fi
+    echo "$issues"
+    if [ -n "${GITHUB_ACTIONS:-}" ]; then
+        sed -E 's/^(.+):([0-9]+):([0-9]+) - (.*)$/::error file=\1,line=\2,col=\3::\4/' <<<"$issues"
+    fi
+    echo "Qt6 compatibility issues: $(wc -l <<<"$issues")"
+    exit 1
+
 # Sync the testing dependency group from uv.lock
 test-sync:
     uv sync --group testing
