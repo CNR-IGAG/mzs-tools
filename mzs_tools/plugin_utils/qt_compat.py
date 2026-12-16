@@ -444,14 +444,9 @@ __all__ = [
 try:
     from qgis.PyQt.QtWidgets import QDialog  # noqa: E402
 
-    if IS_PYQT6:
-        # In PyQt6, enum values are accessed through the enum type
-        DIALOG_ACCEPTED = QDialog.DialogCode.Accepted
-        DIALOG_REJECTED = QDialog.DialogCode.Rejected
-    else:
-        # In PyQt5, enum values are class attributes
-        DIALOG_ACCEPTED = QDialog.Accepted
-        DIALOG_REJECTED = QDialog.Rejected
+    # scoped enum access works in both PyQt5 and PyQt6
+    DIALOG_ACCEPTED = QDialog.DialogCode.Accepted
+    DIALOG_REJECTED = QDialog.DialogCode.Rejected
 
     __all__.extend(["DIALOG_ACCEPTED", "DIALOG_REJECTED"])
 except ImportError:

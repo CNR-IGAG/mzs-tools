@@ -19,15 +19,12 @@
 
 """Map tool to capture the location of a new site: one click for a point, two clicks for a line."""
 
-from qgis.core import Qgis, QgsPointXY, QgsWkbTypes
+from qgis.core import Qgis, QgsPointXY
 from qgis.gui import QgsMapCanvas, QgsMapMouseEvent, QgsMapToolEmitPoint, QgsRubberBand
 from qgis.PyQt.QtCore import Qt, pyqtSignal
 from qgis.PyQt.QtGui import QColor, QKeyEvent
 
-try:
-    _LINE_GEOMETRY = Qgis.GeometryType.Line
-except AttributeError:  # QGIS < 3.30
-    _LINE_GEOMETRY = QgsWkbTypes.LineGeometry
+_LINE_GEOMETRY = Qgis.GeometryType.Line
 
 
 class SiteCaptureTool(QgsMapToolEmitPoint):

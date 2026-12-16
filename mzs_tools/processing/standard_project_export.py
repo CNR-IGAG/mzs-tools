@@ -197,7 +197,7 @@ def export_project_to_standard(
                 error, error_msg = QgsVectorLayerExporter.exportLayer(
                     layer, str(path), "ogr", layer.crs(), False, {"driverName": "ESRI Shapefile"}
                 )
-                if error != QgsVectorLayerExporter.NoError:
+                if error != QgsVectorLayerExporter.ExportError.NoError:
                     logger.error(f"Error during export of {table_name}: {error_msg}")
                     failed.append(f"{table_name}: {error_msg}")
                     continue

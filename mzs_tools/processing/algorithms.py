@@ -90,18 +90,18 @@ from .task_runner import ProcessingCanceled
 try:
     SRC_POLYGON = Qgis.ProcessingSourceType.VectorPolygon
 except AttributeError:
-    SRC_POLYGON = QgsProcessing.TypeVectorPolygon
+    SRC_POLYGON = QgsProcessing.SourceType.TypeVectorPolygon
 
 try:
     NUM_DOUBLE = Qgis.ProcessingNumberParameterType.Double
 except AttributeError:
-    NUM_DOUBLE = QgsProcessingParameterNumber.Double
+    NUM_DOUBLE = QgsProcessingParameterNumber.Type.Double
 
 
 class _MzSToolsAlgorithmBase(QgsProcessingAlgorithm):
     def flags(self):
         # the algorithms write QGIS projects, layouts and images: they must run on the main thread
-        return super().flags() | QgsProcessingAlgorithm.FlagNoThreading
+        return super().flags() | QgsProcessingAlgorithm.Flag.FlagNoThreading
 
     def createInstance(self):
         return self.__class__()
@@ -170,7 +170,7 @@ class UpdateProjectAlgorithm(_MzSProjectUpdateAlgorithmBase):
             QgsProcessingParameterFile(
                 "INPUT",
                 self.tr("MzS Tools project file (progetto_MS.qgz)"),
-                behavior=QgsProcessingParameterFile.File,
+                behavior=QgsProcessingParameterFile.Behavior.File,
                 fileFilter="QGIS project (*.qgz *.qgs)",
             )
         )
@@ -223,7 +223,7 @@ class UpdateProjectsInFolderAlgorithm(_MzSProjectUpdateAlgorithmBase):
             QgsProcessingParameterFile(
                 "INPUT_FOLDER",
                 self.tr("Root folder to scan for MzS Tools projects"),
-                behavior=QgsProcessingParameterFile.Folder,
+                behavior=QgsProcessingParameterFile.Behavior.Folder,
             )
         )
         self._add_backup_parameter()
@@ -356,7 +356,7 @@ class ImportStandardProjectAlgorithm(_StandardProjectImportAlgorithmBase):
     def initAlgorithm(self, config=None):
         self.addParameter(
             QgsProcessingParameterFile(
-                "INPUT_FOLDER", self.tr("Standard project folder"), behavior=QgsProcessingParameterFile.Folder
+                "INPUT_FOLDER", self.tr("Standard project folder"), behavior=QgsProcessingParameterFile.Behavior.Folder
             )
         )
         self.addParameter(
@@ -371,7 +371,7 @@ class ImportStandardProjectAlgorithm(_StandardProjectImportAlgorithmBase):
             QgsProcessingParameterFile(
                 "CSV_FOLDER",
                 self.tr("Folder with the survey data CSV files (empty: 'CSV' subfolder of the standard project)"),
-                behavior=QgsProcessingParameterFile.Folder,
+                behavior=QgsProcessingParameterFile.Behavior.Folder,
                 optional=True,
             )
         )
@@ -435,7 +435,7 @@ class ImportStandardProjectsInFolderAlgorithm(_StandardProjectImportAlgorithmBas
             QgsProcessingParameterFile(
                 "INPUT_FOLDER",
                 self.tr("Root folder to scan for standard projects"),
-                behavior=QgsProcessingParameterFile.Folder,
+                behavior=QgsProcessingParameterFile.Behavior.Folder,
             )
         )
         self._add_common_parameters()
@@ -563,7 +563,7 @@ class ExportProjectToStandardAlgorithm(_StandardProjectExportAlgorithmBase):
             QgsProcessingParameterFile(
                 "INPUT",
                 self.tr("MzS Tools project file (progetto_MS.qgz)"),
-                behavior=QgsProcessingParameterFile.File,
+                behavior=QgsProcessingParameterFile.Behavior.File,
                 fileFilter="QGIS project (*.qgz *.qgs)",
             )
         )
@@ -620,7 +620,7 @@ class ExportProjectsInFolderToStandardAlgorithm(_StandardProjectExportAlgorithmB
             QgsProcessingParameterFile(
                 "INPUT_FOLDER",
                 self.tr("Root folder to scan for MzS Tools projects"),
-                behavior=QgsProcessingParameterFile.Folder,
+                behavior=QgsProcessingParameterFile.Behavior.Folder,
             )
         )
         self._add_common_parameters()
@@ -724,7 +724,7 @@ class SurveyReportAlgorithm(_MzSToolsAlgorithmBase):
             QgsProcessingParameterFile(
                 "INPUT",
                 self.tr("MzS Tools project file (progetto_MS.qgz)"),
-                behavior=QgsProcessingParameterFile.File,
+                behavior=QgsProcessingParameterFile.Behavior.File,
                 fileFilter="QGIS project (*.qgz *.qgs)",
             )
         )
