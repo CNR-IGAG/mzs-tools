@@ -358,7 +358,10 @@ def run_cmd(args, description="running a system command"):
         startupinfo.dwFlags |= STARTF_USESTDHANDLES | STARTF_USESHOWWINDOW
         startupinfo.wShowWindow = SW_HIDE
 
-    process = Popen(args, stdout=PIPE, stderr=STDOUT, startupinfo=startupinfo, universal_newlines=True, bufsize=1)
+    # argument list built by the plugin, no shell
+    process = Popen(  # nosec B603
+        args, stdout=PIPE, stderr=STDOUT, startupinfo=startupinfo, universal_newlines=True, bufsize=1
+    )
 
     full_output = ""
     while True:
@@ -403,9 +406,9 @@ def run_cmd(args, description="running a system command"):
                         progress_dlg.setLabelText(output)
                         MzSToolsLogger.log("COMMAND OUTPUT: " + output, log_level=4)
 
-        except Exception:
+        except Exception as e:
             # If reading fails, just continue
-            pass
+            MzSToolsLogger.log(f"Error reading command output: {e}", log_level=4)
 
         if progress_dlg.wasCanceled():
             process.kill()

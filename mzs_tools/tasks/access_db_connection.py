@@ -358,7 +358,10 @@ class AccessDbConnection:
                 try:
                     self.log(f"Trying Java executable: {java_exec}", log_level=4)
 
-                    result = subprocess.run([java_exec, "-version"], capture_output=True, text=True, timeout=5)
+                    # java executable found by the plugin, argument list without shell
+                    result = subprocess.run(  # nosec B603
+                        [java_exec, "-version"], capture_output=True, text=True, timeout=5
+                    )
 
                     # Check if command succeeded
                     if result.returncode == 0 or result.stderr:

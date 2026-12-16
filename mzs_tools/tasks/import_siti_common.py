@@ -576,7 +576,8 @@ class SurveyImportTask(QgsTask):
 
         When the survey gets a new ID the file is renamed after it. Returns None when the source is not found.
         """
-        assert self.documents_path is not None
+        if self.documents_path is None:
+            return None
         windows_path = PureWindowsPath(attachment_file_name)  # names coming from MDBs are Windows paths
         file_path = self.documents_path.joinpath(*windows_path.parts)
         if not file_path.is_file():

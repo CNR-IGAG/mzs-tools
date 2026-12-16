@@ -671,7 +671,8 @@ def vs_profiles(data: ReportInput, charts: list[ChartGroup]) -> tuple[list[VsRow
                     VsRow(tz, sid, stype, "layer", top=t, bottom=b, thickness=b - t, vs=v, h_over_vs=(b - t) / v)
                 )
             res = vs_eq(lst)
-            assert res is not None
+            if res is None:
+                continue
             notes: list[Note] = []
             if res.gaps:
                 notes.append(Note("profile_gaps", (", ".join(f"{a:.1f}-{b:.1f} m" for a, b in res.gaps),)))

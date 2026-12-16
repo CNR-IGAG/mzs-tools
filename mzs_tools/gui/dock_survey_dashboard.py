@@ -931,15 +931,12 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
         editor = self.editor
         if editor is None:
             return
-        is_draft = self._draft_table is not None
-        if is_draft:
-            table = self._draft_table
+        if self._draft_table is not None:
+            table, pkuid = self._draft_table, None
         elif self._current_ref is not None:
-            table = self._current_ref.table
+            table, pkuid = self._current_ref.table, self._current_ref.pkuid
         else:
             return
-        assert table is not None
-        pkuid = None if is_draft or self._current_ref is None else self._current_ref.pkuid
 
         values, parse_errors = editor.values()
         if parse_errors:
@@ -958,10 +955,9 @@ class DockSurveyDashboard(QgsDockWidget, FORM_CLASS):
 
         self._writing = True
         try:
-            if is_draft:
+            if pkuid is None:
                 saved_pkuid = self.repo.create_record(table, values)
             else:
-                assert pkuid is not None
                 self.repo.update_record(table, pkuid, values)
                 saved_pkuid = pkuid
         except LayerEditError as exc:

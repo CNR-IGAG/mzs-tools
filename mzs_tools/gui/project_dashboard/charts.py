@@ -48,7 +48,7 @@ STATUS_COLORS = {
     "error": "#d7191c",
     "warning": "#f39c12",
     "info": "#2c7bb6",
-    "pass": "#1a9641",
+    "pass": "#1a9641",  # check status, not a password # nosec B105
     "not_run": "#9e9e9e",
 }
 
