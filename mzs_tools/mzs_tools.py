@@ -50,6 +50,7 @@ from .gui.dlg_load_ogc_services import DlgLoadOgcServices
 from .gui.dlg_manage_attachments import DlgManageAttachments
 from .gui.dlg_merge_projects import DlgMergeProjects
 from .gui.dlg_metadata_edit import DlgMetadataEdit
+from .gui.dlg_ms3_planning import DlgMS3Planning
 from .gui.dlg_settings import PlgOptionsFactory
 from .gui.dlg_survey_report import DlgSurveyReport
 from .gui.dock_project_dashboard import DockProjectDashboard
@@ -82,6 +83,7 @@ class MzSTools:
         self.dlg_fix_layers = None
         self.dlg_clean_polygons = None
         self.dlg_survey_report = None
+        self.dlg_ms3_planning = None
         self.dlg_load_ogc_services = None
         self.dlg_merge_projects = None
         self.dlg_manage_attachments = None
@@ -351,6 +353,17 @@ class MzSTools:
             parent=self.iface.mainWindow(),
         )
 
+        ico_ms3_planning = DIR_PLUGIN_ROOT / "resources" / "icons" / "ico_ms3_planning.svg"
+        self.add_action(
+            str(ico_ms3_planning),
+            text=self.tr("MS3 survey planning"),
+            status_tip=self.tr(
+                "Control point analysis of the existing surveys and planning of the MS3 survey campaign (Porchia et al., 2026)"
+            ),
+            callback=self.on_ms3_planning_action,
+            parent=self.iface.mainWindow(),
+        )
+
         ico_dashboard = DIR_PLUGIN_ROOT / "resources" / "icons" / "ico_dashboard.svg"
         self.project_dashboard_action = self.add_action(
             str(ico_dashboard),
@@ -447,6 +460,7 @@ class MzSTools:
             "dlg_fix_layers",
             "dlg_clean_polygons",
             "dlg_survey_report",
+            "dlg_ms3_planning",
             "dlg_load_ogc_services",
             "dlg_merge_projects",
             "dlg_manage_attachments",
@@ -640,6 +654,15 @@ class MzSTools:
         self.dlg_survey_report.show()
         self.dlg_survey_report.raise_()
         self.dlg_survey_report.activateWindow()
+
+    @require_mzs_project
+    def on_ms3_planning_action(self):
+        if self.dlg_ms3_planning is None:
+            self.dlg_ms3_planning = DlgMS3Planning(self.iface.mainWindow())
+        self.dlg_ms3_planning.refresh()
+        self.dlg_ms3_planning.show()
+        self.dlg_ms3_planning.raise_()
+        self.dlg_ms3_planning.activateWindow()
 
     @require_mzs_project
     def on_check_project_action(self):
@@ -935,6 +958,9 @@ class MzSTools:
         # the survey report dialog reads the project database, which is gone with the project
         if self.dlg_survey_report is not None:
             self.dlg_survey_report.close()
+        # the MS3 planning dialog reads the project database, which is gone with the project
+        if self.dlg_ms3_planning is not None:
+            self.dlg_ms3_planning.close()
 
     def _remove_update_message(self):
         """Remove the message bar item with the "Update project" button, if it is still shown."""

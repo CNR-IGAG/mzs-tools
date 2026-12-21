@@ -11,6 +11,7 @@ Il plugin MzS Tools
    plugin/editing.rst
    plugin/cruscotto_progetto.rst
    plugin/report_indagini.rst
+   plugin/pianificazione_ms3.rst
    plugin/esportazione.rst
    plugin/layout_stampa.rst
    plugin/processing.rst
