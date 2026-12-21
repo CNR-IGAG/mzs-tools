@@ -258,6 +258,1116 @@
         <source>Cannot remove the incomplete project</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="337"/>
+        <source>{0} km</source>
+        <translation>{0} km</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="337"/>
+        <source>{0} m</source>
+        <translation>{0} m</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="388"/>
+        <source>Point</source>
+        <translation>Puntuale</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="388"/>
+        <source>Line</source>
+        <translation>Lineare</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="810"/>
+        <source>PC Type 2</source>
+        <translation>PC Tipo 2</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="810"/>
+        <source>PC Type 1</source>
+        <translation>PC Tipo 1</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="466"/>
+        <source>PC Type 3 · Tipo_z {0}</source>
+        <translation>PC Tipo 3 · Tipo_z {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="476"/>
+        <source>MOPS</source>
+        <translation>MOPS</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="476"/>
+        <source>unstable zones</source>
+        <translation>zone instabili</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="476"/>
+        <source>PC Type 3</source>
+        <translation>PC Tipo 3</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="476"/>
+        <source>surveys</source>
+        <translation>indagini</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="476"/>
+        <source>line surveys</source>
+        <translation>indagini lineari</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="492"/>
+        <source>PC Type {0} · {1} surveys · {2}</source>
+        <translation>PC Tipo {0} · {1} indagini · {2}</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="499"/>
+        <source>0 surveys</source>
+        <translation>0 indagini</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="519"/>
+        <source>0 = gap</source>
+        <translation>0 = lacuna</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="570"/>
+        <source>point surveys with site, quality and zone</source>
+        <translation>indagini puntuali con sito, qualità e zona</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="571"/>
+        <source>line surveys with site, quality and zone</source>
+        <translation>indagini lineari con sito, qualità e zona</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="572"/>
+        <source>Type 1 grid and Type 3 PCs</source>
+        <translation>PC Tipo 1 di maglia e Tipo 3</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="573"/>
+        <source>Type 2 grid and Type 3 PCs</source>
+        <translation>PC Tipo 2 di maglia e Tipo 3</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="574"/>
+        <source>Type 1 PCs with nXXX counts, id_indagini, quality</source>
+        <translation>PC Tipo 1 con conteggi nXXX, id_indagini, qualità</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="575"/>
+        <source>Type 2 PCs with nXXX counts, id_indagini, quality</source>
+        <translation>PC Tipo 2 con conteggi nXXX, id_indagini, qualità</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="576"/>
+        <source>table of counts per Tipo_z</source>
+        <translation>tabella dei conteggi per Tipo_z</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="577"/>
+        <source>table of counts per Tipo_i</source>
+        <translation>tabella dei conteggi per Tipo_i</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="578"/>
+        <source>MOPS dissolved by Tipo_z with counts</source>
+        <translation>MOPS dissolte per Tipo_z con conteggi</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="579"/>
+        <source>unstable zones dissolved by Tipo_i with counts</source>
+        <translation>zone instabili dissolte per Tipo_i con conteggi</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="484"/>
+        <source>High</source>
+        <translation>Alta</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="484"/>
+        <source>Medium</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="484"/>
+        <source>Low</source>
+        <translation>Bassa</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="618"/>
+        <source>half diagonal</source>
+        <translation>metà diagonale</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="618"/>
+        <source>half side</source>
+        <translation>metà lato</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="625"/>
+        <source>MS3 survey planning – {0}</source>
+        <translation>Pianificazione indagini MS3 – {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="625"/>
+        <source>project</source>
+        <translation>progetto</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="631"/>
+        <source>Report generated by MzS Tools on {0}</source>
+        <translation>Report generato da MzS Tools il {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="633"/>
+        <source>duration {0} s</source>
+        <translation>durata {0} s</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="638"/>
+        <source>surveys in the database</source>
+        <translation>indagini nella banca dati</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="638"/>
+        <source>surveys in the MS3 area</source>
+        <translation>indagini nell'area MS3</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="638"/>
+        <source>Type 1 PCs (with Type 3)</source>
+        <translation>PC Tipo 1 (con Tipo 3)</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="638"/>
+        <source>Type 1 PCs without surveys</source>
+        <translation>PC Tipo 1 senza indagini</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="638"/>
+        <source>Type 2 PCs (with Type 3)</source>
+        <translation>PC Tipo 2 (con Tipo 3)</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="638"/>
+        <source>Type 2 PCs without surveys</source>
+        <translation>PC Tipo 2 senza indagini</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="638"/>
+        <source>MOPS without {0} surveys</source>
+        <translation>MOPS senza indagini {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="652"/>
+        <source>{0}% of the Type 1 PCs and {1}% of the Type 2 PCs have at least one associated survey. PCs left without surveys and MOPS shown in red in the maps indicate where to recover existing data or plan new surveys.</source>
+        <translation>Il {0}% dei PC Tipo 1 e il {1}% dei PC Tipo 2 ha almeno un'indagine associata. I PC rimasti senza indagini e le MOPS in rosso nelle mappe indicano dove recuperare dati pregressi o programmare nuove indagini.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="664"/>
+        <source>Municipality</source>
+        <translation>Comune</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="664"/>
+        <source>MzS Tools database version</source>
+        <translation>Versione della banca dati MzS Tools</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="664"/>
+        <source>MS3 study area</source>
+        <translation>Area di studio MS3</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="664"/>
+        <source>{0} ({1}) – {2} km²</source>
+        <translation>{0} ({1}) – {2} km²</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="664"/>
+        <source>Zones</source>
+        <translation>Zone</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="664"/>
+        <source>({0} stable, {1} unstable)</source>
+        <translation>({0} stabili, {1} instabili)</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="664"/>
+        <source>Sites</source>
+        <translation>Siti</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="664"/>
+        <source>{0} point, {1} line</source>
+        <translation>{0} puntuali, {1} lineari</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="664"/>
+        <source>Surveys</source>
+        <translation>Indagini</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="664"/>
+        <source>Surveys discarded</source>
+        <translation>Indagini scartate</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="664"/>
+        <source>{0} without site, {1} without id</source>
+        <translation>{0} senza sito, {1} senza id</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="664"/>
+        <source>Coordinate reference system</source>
+        <translation>Sistema di riferimento</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="664"/>
+        <source>Results GeoPackage</source>
+        <translation>GeoPackage dei risultati</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="694"/>
+        <source>Each survey of the {0} and {1} tables receives the geometry of its site ({2} / {3}), the quality (worst class of {4} among its parameters) and the Level 1 zone it falls in (INSTAB prevails over STAB; ND if outside the zones).</source>
+        <translation>Ogni indagine delle tabelle {0} e {1} riceve la geometria del suo sito ({2} / {3}), la qualità (classe peggiore di {4} tra i suoi parametri) e la zona di Livello 1 in cui ricade (INSTAB prevale su STAB; ND se fuori dalle zone).</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="708"/>
+        <source>Surveys without {0}: considered of quality {1}.</source>
+        <translation>Indagini senza {0}: considerate di qualità {1}.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="714"/>
+        <source>Surveys without {0}: {1}.</source>
+        <translation>Indagini senza {0}: {1}.</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="484"/>
+        <source>excluded</source>
+        <translation>escluse</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="736"/>
+        <source>n.a.</source>
+        <translation>n.d.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="738"/>
+        <source>Surveys by type and quality (attend_mis)</source>
+        <translation>Indagini per tipo e qualità (attend_mis)</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="750"/>
+        <source>Two regular grids were built over the study area: cell size {0} m for Type 1 PCs and {1} m for Type 2 PCs. Each cell centre falling inside the area becomes a PC{2}.</source>
+        <translation>Sull'area di studio sono state costruite due griglie regolari: passo {0} m per i PC Tipo 1 e {1} m per i PC Tipo 2. Ogni centro di cella che ricade nell'area diventa un PC{2}.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="752"/>
+        <source>, except those in unstable zones</source>
+        <translation>, esclusi quelli nelle zone instabili</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="754"/>
+        <source>Each zone without a grid PC receives a Type 3 PC (point inside the polygon).</source>
+        <translation>Ogni zona senza PC di maglia riceve un PC Tipo 3 (punto interno al poligono).</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="765"/>
+        <source>Type 3 PCs are many more than grid PCs: the MOPS are fragmented into many small polygons compared to the {0} m cell size. Consider a finer grid or a merged zoning.</source>
+        <translation>I PC Tipo 3 sono molti più dei PC di maglia: le MOPS sono frammentate in tanti poligoni piccoli rispetto al passo di {0} m. Valuta un passo più fitto o una zonazione accorpata.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="779"/>
+        <source>has quality {0}</source>
+        <translation>ha qualità {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="779"/>
+        <source>or better</source>
+        <translation>o migliore</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="783"/>
+        <source>has any quality</source>
+        <translation>ha qualsiasi qualità</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="784"/>
+        <source>A survey is associated to a PC if: it is of a type of its family (Type 1: {0}; Type 2: {1}); it is closer to the PC than the search radius ({2} m for Type 1, {3} m for Type 2, {4} of the cell × {5}); it falls in the same zone as the PC; it {6}{7}.</source>
+        <translation>Un'indagine è associata a un PC se: è di un tipo della sua famiglia (Tipo 1: {0}; Tipo 2: {1}); dista dal PC meno del raggio di ricerca ({2} m per il Tipo 1, {3} m per il Tipo 2, {4} della cella × {5}); ricade nella stessa zona del PC; {6}{7}.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="786"/>
+        <source>it is not in an unstable zone</source>
+        <translation>non è in zona instabile</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="811"/>
+        <source>Number of PCs by number of associated surveys</source>
+        <translation>Numero di PC per numero di indagini associate</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="832"/>
+        <source>The ids of the surveys associated to the PCs are collected by zone type ({0} for MOPS, {1} for unstable zones), without double counting. Zones are clipped to the study area and dissolved by type. The map uses the field {2}.</source>
+        <translation>Gli identificativi delle indagini associate ai PC sono raccolti per tipo di zona ({0} per le MOPS, {1} per le zone instabili), senza doppi conteggi. Le zone sono ritagliate sull'area di studio e unite per tipo. La mappa usa il campo {2}.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="855"/>
+        <source>Associated surveys by MOPS and type</source>
+        <translation>Indagini associate per MOPS e per tipo</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="879"/>
+        <source>{0} MOPS have no associated {1} surveys: {2}.</source>
+        <translation>{0} MOPS non hanno indagini {1} associate: {2}.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="885"/>
+        <source>All the MOPS in the area have at least one associated {0} survey.</source>
+        <translation>Tutte le MOPS dell'area hanno almeno un'indagine {0} associata.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="890"/>
+        <source>Type 1 PCs without surveys: {0} (for boreholes, DH, MASW…) · Type 2 PCs without surveys: {1} (for HVSR). Each uncovered PC marks a neighbourhood where to look for existing data or place a new survey. The number is indicative: nearby PCs in the same zone can be covered by a single survey.</source>
+        <translation>PC Tipo 1 senza indagini: {0} (per sondaggi, DH, MASW…) · PC Tipo 2 senza indagini: {1} (per HVSR). Ogni PC scoperto indica un intorno in cui cercare dati pregressi o collocare una nuova indagine. Il numero è indicativo: PC vicini nella stessa zona possono essere coperti da una sola indagine.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="911"/>
+        <source>… and {0} more: see the table {1} (empty id_indagini).</source>
+        <translation>… e altri {0}: vedi la tabella {1} (id_indagini vuoto).</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="943"/>
+        <source>quality ≤ {0} ({1})</source>
+        <translation>qualità ≤ {0} ({1})</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="945"/>
+        <source>none</source>
+        <translation>nessuno</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="946"/>
+        <source>Study zones</source>
+        <translation>Zone di studio</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="946"/>
+        <source>Cell size Type 1 / Type 2 PCs</source>
+        <translation>Passo PC Tipo 1 / Tipo 2</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="946"/>
+        <source>PCs in unstable zones</source>
+        <translation>PC nelle zone instabili</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="946"/>
+        <source>Type 3 PCs</source>
+        <translation>PC Tipo 3</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="946"/>
+        <source>Types for Type 1 PCs</source>
+        <translation>Tipi per i PC Tipo 1</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="946"/>
+        <source>Types for Type 2 PCs</source>
+        <translation>Tipi per i PC Tipo 2</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="946"/>
+        <source>Quality filter</source>
+        <translation>Filtro qualità</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="946"/>
+        <source>Surveys without attend_mis</source>
+        <translation>Indagini senza attend_mis</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="946"/>
+        <source>Search radius</source>
+        <translation>Raggio di ricerca</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="946"/>
+        <source>Surveys in unstable zones</source>
+        <translation>Indagini in zone instabili</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="946"/>
+        <source>considered</source>
+        <translation>considerate</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="946"/>
+        <source>Symbology field</source>
+        <translation>Campo per la simbologia</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="235"/>
+        <source>The MS3 study area layer has no valid polygon</source>
+        <translation>Il layer dell'area di studio MS3 non contiene alcun poligono valido</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="474"/>
+        <source>=== MODULE 1 - Complete survey layers ===</source>
+        <translation>=== MODULO 1 - Layer completi delle indagini ===</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="479"/>
+        <source>Point surveys</source>
+        <translation>Indagini puntuali</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="479"/>
+        <source>Line surveys</source>
+        <translation>Indagini lineari</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="506"/>
+        <source>{0}: {1} surveys completed</source>
+        <translation>{0}: {1} indagini completate</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="507"/>
+        <source>{0}: zone assigned (STAB={1}, INSTAB={2}, ND={3})</source>
+        <translation>{0}: zona assegnata (STAB={1}, INSTAB={2}, ND={3})</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="513"/>
+        <source>{0}: {1} surveys without a matching site (discarded)</source>
+        <translation>{0}: {1} indagini senza sito corrispondente (scartate)</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="517"/>
+        <source>{0}: {1} surveys with a null site or survey id (discarded)</source>
+        <translation>{0}: {1} indagini con sito o id indagine nullo (scartate)</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="524"/>
+        <source>{0}: {1} surveys without attend_mis: excluded</source>
+        <translation>{0}: {1} indagini senza attend_mis: escluse</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="526"/>
+        <source>{0}: {1} surveys without attend_mis: quality {2}</source>
+        <translation>{0}: {1} indagini senza attend_mis: qualità {2}</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="544"/>
+        <source>A grid with step {0} m would have {1} cells: the step is too small or the area too large (check the CRS as well)</source>
+        <translation>Una griglia con passo {0} m avrebbe {1} celle: il passo è troppo piccolo o l'area troppo grande (controlla anche il sistema di riferimento)</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="596"/>
+        <source>{0}: {1} type 3 PC</source>
+        <translation>{0}: {1} PC di Tipo 3</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="598"/>
+        <source>{0} polygons fully covered by unstable zones excluded from type 3 PC</source>
+        <translation>{0} poligoni interamente coperti da zone instabili esclusi dai PC di Tipo 3</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="611"/>
+        <source>=== MODULE 2 - Control Point network ===</source>
+        <translation>=== MODULO 2 - Rete dei Punti di Controllo ===</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="613"/>
+        <source>The study CRS is geographic ({0}): grid steps and radii are in metres, use a projected CRS</source>
+        <translation>Il sistema di riferimento dello studio è geografico ({0}): passi della griglia e raggi sono in metri, usa un sistema di riferimento proiettato</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="619"/>
+        <source>Grid steps must be greater than 0</source>
+        <translation>I passi della griglia devono essere maggiori di 0</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="631"/>
+        <source>Clipped to the MS3 area: {0} stable zones, {1} unstable zones</source>
+        <translation>Ritagliato sull'area MS3: {0} zone stabili, {1} zone instabili</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="655"/>
+        <source>Grid {0} m: {1} cells, {2} valid type {3} PC ({4})</source>
+        <translation>Griglia {0} m: {1} celle, {2} PC di Tipo {3} validi ({4})</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="655"/>
+        <source>unstable zones included</source>
+        <translation>zone instabili incluse</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="655"/>
+        <source>outside unstable zones</source>
+        <translation>escluse le zone instabili</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="680"/>
+        <source>Type {0} PC, stable zones</source>
+        <translation>PC Tipo {0}, zone stabili</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="690"/>
+        <source>Type {0} PC, unstable zones</source>
+        <translation>PC Tipo {0}, zone instabili</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="695"/>
+        <source>Type {0} PC network: {1} points in total</source>
+        <translation>Rete dei PC di Tipo {0}: {1} punti in totale</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="733"/>
+        <source>Survey index: {0} surveys of the active types</source>
+        <translation>Indice delle indagini: {0} indagini dei tipi attivi</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="766"/>
+        <source>{0} PC processed, {1} with at least one associated survey (radius {2} m)</source>
+        <translation>{0} PC elaborati, {1} con almeno un'indagine associata (raggio {2} m)</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="783"/>
+        <source>Survey type {0} is not in the Standard MS survey types: check the configuration</source>
+        <translation>Il tipo di indagine {0} non è tra i tipi di indagini MS standard: controlla la configurazione</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="840"/>
+        <source>{0}: {1} polygons with a null zone value ignored</source>
+        <translation>{0}: {1} poligoni con valore di zona nullo ignorati</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="850"/>
+        <source>{0}: {1} zones dissolved by value</source>
+        <translation>{0}: {1} zone unite per valore</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="868"/>
+        <source>=== MODULE 4 - Synthesis ===</source>
+        <translation>=== MODULO 4 - Sintesi ===</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="871"/>
+        <source>No survey type is configured for the Control Points</source>
+        <translation>Nessun tipo di indagine configurato per i Punti di Controllo</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="880"/>
+        <source>Reference type {0} is not among the report types: using {1}</source>
+        <translation>Il tipo di riferimento {0} non è tra i tipi del report: uso {1}</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="889"/>
+        <source>Report: {0} stable zones and {1} unstable zones with associated surveys</source>
+        <translation>Report: {0} zone stabili e {1} zone instabili con indagini associate</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="896"/>
+        <source>Stable zones</source>
+        <translation>Zone stabili</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/model.py" line="897"/>
+        <source>Unstable zones</source>
+        <translation>Zone instabili</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/planning.py" line="74"/>
+        <source>=== READING THE DATABASE ===</source>
+        <translation>=== LETTURA DELLA BANCA DATI ===</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/planning.py" line="77"/>
+        <source>The database coordinate reference system ({0}) is geographic: grid steps and radii are in meters, a projected CRS is required</source>
+        <translation>Il sistema di riferimento della banca dati ({0}) è geografico: passi della griglia e raggi sono in metri, è necessario un sistema di riferimento proiettato</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/planning.py" line="84"/>
+        <source>No survey type selected for the control points</source>
+        <translation>Nessun tipo di indagine selezionato per i Punti di Controllo</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/planning.py" line="85"/>
+        <source>Zones: {0} ({1}), {2} ({3}); study area: {4} ({5})</source>
+        <translation>Zone: {0} ({1}), {2} ({3}); area di studio: {4} ({5})</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/planning.py" line="107"/>
+        <source>=== MODULE 3 - Survey association ===</source>
+        <translation>=== MODULO 3 - Associazione delle indagini ===</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/planning.py" line="154"/>
+        <source>=== WRITING THE GEOPACKAGE ===</source>
+        <translation>=== SCRITTURA DEL GEOPACKAGE ===</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/planning.py" line="156"/>
+        <source>GeoPackage: {0}</source>
+        <translation>GeoPackage: {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/planning.py" line="164"/>
+        <source>[OK] CSV exported: {0}</source>
+        <translation>[OK] CSV esportato: {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/planning.py" line="168"/>
+        <source>=== HTML REPORT ===</source>
+        <translation>=== REPORT HTML ===</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/planning.py" line="172"/>
+        <source>[OK] Report: {0}</source>
+        <translation>[OK] Report: {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/planning.py" line="176"/>
+        <source>=== COMPLETED in {0} s ===</source>
+        <translation>=== COMPLETATO in {0} s ===</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/project_layers.py" line="123"/>
+        <source>No data</source>
+        <translation>Nessun dato</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/project_layers.py" line="162"/>
+        <source>Control point type</source>
+        <translation>Tipo di punto di controllo</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/project_layers.py" line="166"/>
+        <source>Quality (attend_mis)</source>
+        <translation>Qualità (attend_mis)</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/reader.py" line="119"/>
+        <source>The coordinate reference system of the database cannot be determined</source>
+        <translation>Impossibile determinare il sistema di riferimento della banca dati</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/reader.py" line="316"/>
+        <source>{0} point surveys without a matching site (they will be ignored).</source>
+        <translation>{0} indagini puntuali senza sito corrispondente (verranno ignorate).</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/reader.py" line="318"/>
+        <source>{0} line surveys without a matching site (they will be ignored).</source>
+        <translation>{0} indagini lineari senza sito corrispondente (verranno ignorate).</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/reader.py" line="323"/>
+        <source>attend_mis is missing for {0} surveys out of {1}: choose in the Criteria tab how to treat them.</source>
+        <translation>attend_mis manca per {0} indagini su {1}: scegli nella scheda Criteri come trattarle.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/writer.py" line="249"/>
+        <source>Writing table {0} to the GeoPackage failed: {1}</source>
+        <translation>Scrittura della tabella {0} nel GeoPackage non riuscita: {1}</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/writer.py" line="280"/>
+        <source>[OK] {0}: {1} records</source>
+        <translation>[OK] {0}: {1} record</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="135"/>
+        <source>From the database to the GeoPackage</source>
+        <translation>Dalla banca dati al GeoPackage</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="149"/>
+        <source>MS3 area</source>
+        <translation>Area MS3</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="150"/>
+        <source>polygon layer</source>
+        <translation>layer poligonale</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="151"/>
+        <source>outside the database</source>
+        <translation>esterno alla banca dati</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="152"/>
+        <source>(file or project)</source>
+        <translation>(file o progetto)</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="155"/>
+        <source>Complete surveys</source>
+        <translation>Indagini complete</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="155"/>
+        <source>site + survey + quality + zone</source>
+        <translation>sito + indagine + qualità + zona</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="156"/>
+        <source>Control points</source>
+        <translation>Punti di Controllo</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="156"/>
+        <source>type 1, type 2 and type 3 PCs</source>
+        <translation>PC di Tipo 1, 2 e 3</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="157"/>
+        <source>Association</source>
+        <translation>Associazione</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="157"/>
+        <source>radius · type · zone · quality</source>
+        <translation>raggio · tipo · zona · qualità</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="158"/>
+        <source>Summary</source>
+        <translation>Sintesi</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="158"/>
+        <source>counts per zone and gaps</source>
+        <translation>conteggi per zona e lacune</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="202"/>
+        <source>10 tables + styles + parameters</source>
+        <translation>10 tabelle + stili + parametri</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="219"/>
+        <source>Grids, radii and type 3 PCs</source>
+        <translation>Maglie, raggi e PC Tipo 3</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="334"/>
+        <source>Type 1 PC · radius {0} m</source>
+        <translation>PC Tipo 1 · raggio {0} m</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="336"/>
+        <source>Type 2 PC · radius {0} m</source>
+        <translation>PC Tipo 2 · raggio {0} m</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="340"/>
+        <source>Type 3 PC · zone without grid PC</source>
+        <translation>PC Tipo 3 · zona senza PC di maglia</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="344"/>
+        <source>unstable zone · PCs included</source>
+        <translation>zona instabile · PC inclusi</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="344"/>
+        <source>unstable zone · PCs excluded (×)</source>
+        <translation>zona instabile · PC esclusi (×)</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="357"/>
+        <source>Control point families</source>
+        <translation>Famiglie di Punti di Controllo</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="383"/>
+        <source>no type</source>
+        <translation>nessun tipo</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="395"/>
+        <source>surveys of these types in the database</source>
+        <translation>indagini di questi tipi nella banca dati</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="407"/>
+        <source>Type 1 PC · wide grid</source>
+        <translation>PC Tipo 1 · maglia ampia</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="407"/>
+        <source>subsurface model: boreholes, DH, MASW</source>
+        <translation>modello di sottosuolo: sondaggi, DH, MASW</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="416"/>
+        <source>Type 2 PC · dense grid</source>
+        <translation>PC Tipo 2 · maglia fitta</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="416"/>
+        <source>lateral variations: HVSR measurements</source>
+        <translation>variazioni laterali: misure HVSR</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="425"/>
+        <source>Each PC only counts the surveys of the types of its family: the table checks update this figure.</source>
+        <translation>Ogni PC conta solo le indagini dei tipi della sua famiglia: le spunte della tabella aggiornano questa figura.</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="442"/>
+        <source>Which surveys are associated</source>
+        <translation>Quali indagini vengono associate</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="468"/>
+        <source>MOPS 2001</source>
+        <translation>MOPS 2001</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="469"/>
+        <source>MOPS 2002</source>
+        <translation>MOPS 2002</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="470"/>
+        <source>unstable</source>
+        <translation>instabile</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="481"/>
+        <source>same MOPS, high quality</source>
+        <translation>stessa MOPS, qualità alta</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="482"/>
+        <source>within the radius but different MOPS</source>
+        <translation>entro il raggio ma MOPS diversa</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="483"/>
+        <source>same MOPS but outside the radius</source>
+        <translation>stessa MOPS ma fuori dal raggio</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="484"/>
+        <source>attend_mis missing → {0}</source>
+        <translation>attend_mis assente → {0}</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="492"/>
+        <source>unstable zone</source>
+        <translation>zona instabile</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="492"/>
+        <source>unstable ≠ PC zone</source>
+        <translation>instabile ≠ zona del PC</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="513"/>
+        <source>A survey counts if it is within the radius, of the right type, in the same zone as the PC and of sufficient quality.</source>
+        <translation>Un'indagine conta se è entro il raggio, del tipo giusto, nella stessa zona del PC e di qualità sufficiente.</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="532"/>
+        <source>Zones colored by number of surveys</source>
+        <translation>Zone colorate per n. di indagini</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="573"/>
+        <source>Field n{0}: surveys associated per zone</source>
+        <translation>Campo n{0}: indagini associate per zona</translation>
+    </message>
+    <message>
+        <location filename="../gui/ms3_planning_figures.py" line="584"/>
+        <source>Red zones (0) have no surveys of the chosen type: there you need existing data or new surveys. The GeoPackage holds one style for each type (nS, nDH, nHVSR…) to choose in QGIS.</source>
+        <translation>Le zone rosse (0) non hanno indagini del tipo scelto: lì servono dati pregressi o nuove indagini. Nel GeoPackage c'è uno stile per ogni tipo (nS, nDH, nHVSR…) da scegliere in QGIS.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="110"/>
+        <source>No data.</source>
+        <translation>Nessun dato.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="112"/>
+        <source>Input data</source>
+        <translation>Dati di partenza</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="113"/>
+        <source>1 · Complete survey layers</source>
+        <translation>1 · Layer completi delle indagini</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="114"/>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="115"/>
+        <source>Family</source>
+        <translation>Famiglia</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="116"/>
+        <source>N.</source>
+        <translation>N.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="117"/>
+        <source>in the area</source>
+        <translation>nell'area</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="122"/>
+        <source>outside zones</source>
+        <translation>fuori zone</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="123"/>
+        <source>Used for</source>
+        <translation>Usato per</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="124"/>
+        <source>not used</source>
+        <translation>non usato</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="125"/>
+        <source>2 · Control Point network</source>
+        <translation>2 · Rete dei Punti di Controllo</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="126"/>
+        <source>Grid</source>
+        <translation>Maglia</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="127"/>
+        <source>Type 3</source>
+        <translation>Tipo 3</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="128"/>
+        <source>Total</source>
+        <translation>Totale</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="131"/>
+        <source>Control Points map</source>
+        <translation>Mappa dei Punti di Controllo</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="132"/>
+        <source>3 · Association of surveys to PCs</source>
+        <translation>3 · Associazione delle indagini ai PC</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="133"/>
+        <source>Surveys in the DB</source>
+        <translation>Indagini nella banca dati</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="134"/>
+        <source>Associated to at least one PC</source>
+        <translation>Associate ad almeno un PC</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="135"/>
+        <source>PC Type 1 – associated surveys</source>
+        <translation>PC Tipo 1 – indagini associate</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="136"/>
+        <source>PC Type 2 – associated surveys</source>
+        <translation>PC Tipo 2 – indagini associate</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="137"/>
+        <source>4 · Summary by zone</source>
+        <translation>4 · Sintesi per zona</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="139"/>
+        <source>Guidance for the survey campaign</source>
+        <translation>Indicazioni per la campagna di indagini</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="140"/>
+        <source>PC type</source>
+        <translation>Tipo PC</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="141"/>
+        <source>Zone</source>
+        <translation>Zona</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="142"/>
+        <source>GeoPackage contents</source>
+        <translation>Contenuto del GeoPackage</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="143"/>
+        <source>Table</source>
+        <translation>Tabella</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="144"/>
+        <source>Records</source>
+        <translation>Record</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="145"/>
+        <source>Content</source>
+        <translation>Contenuto</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="146"/>
+        <source>parameters used, date and version</source>
+        <translation>parametri usati, data e versione</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="147"/>
+        <source>styles: one for each nXXX field</source>
+        <translation>stili: uno per ciascun campo nXXX</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="148"/>
+        <source>Parameters used</source>
+        <translation>Parametri usati</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="149"/>
+        <source>Citation of the algorithms.</source>
+        <translation>Citazione degli algoritmi.</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="872"/>
+        <source>Zones map by {0}</source>
+        <translation>Mappa delle zone per {0}</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="900"/>
+        <source>Type {0} PCs without surveys ({1})</source>
+        <translation>PC Tipo {0} senza indagini ({1})</translation>
+    </message>
+    <message>
+        <location filename="../core/ms3_planning/html_report.py" line="150"/>
+        <source>Integrated in MzS Tools by G. Cosentino and F. Pennica.</source>
+        <translation>Integrato in MzS Tools da G. Cosentino e F. Pennica.</translation>
+    </message>
 </context>
 <context>
     <name>AttachmentsTaskManager</name>
@@ -290,117 +1400,117 @@
 <context>
     <name>CleanPolygonsAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="835"/>
+        <location filename="../processing/algorithms.py" line="1096"/>
         <source>Clean polygon topology</source>
         <translation>Pulizia topologica dei poligoni</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="838"/>
+        <location filename="../processing/algorithms.py" line="1099"/>
         <source>Geometry</source>
         <translation>Geometrie</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="844"/>
+        <location filename="../processing/algorithms.py" line="1105"/>
         <source>Repair the geometries of a polygon layer and remove duplicates and overlaps within the layer. Optionally a second layer (e.g. Instab with Stab) is cleaned together with the first one: overlaps between the two layers are removed too, the layer chosen as prevailing wins and the result is split back into the two layers. Within a layer (and between layers with no priority) the overlap rule decides which polygon wins: the smaller or the larger one. Small polygons are absorbed by the neighbour with the longest shared border and small gaps between polygons are filled. The input layers are not modified. A threshold of 0 disables the corresponding step; areas and tolerances are in the units of the working CRS. The optional simplification preserves the topology between polygons and requires QGIS 3.36 or later with GEOS 3.12 or later.</source>
         <translation>Ripara le geometrie di un layer poligonale e rimuove i duplicati e le sovrapposizioni all'interno del layer. Facoltativamente un secondo layer (ad es. Instab con Stab) viene elaborato insieme al primo: vengono rimosse anche le sovrapposizioni tra i due layer, prevale il layer scelto e il risultato viene nuovamente suddiviso nei due layer. All'interno di un layer (e tra layer senza priorità) la regola delle sovrapposizioni stabilisce quale poligono prevale: il più piccolo o il più grande. I poligoni piccoli vengono assorbiti dal poligono adiacente con il bordo in comune più lungo e i piccoli vuoti tra i poligoni vengono riempiti. I layer di input non vengono modificati. Una soglia pari a 0 disattiva il passaggio corrispondente; aree e tolleranze sono espresse nelle unità del SR di lavoro. La semplificazione facoltativa preserva la topologia tra i poligoni e richiede QGIS 3.36 o successivo con GEOS 3.12 o successivo.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="859"/>
+        <location filename="../processing/algorithms.py" line="1120"/>
         <source>Polygon layer</source>
         <translation>Layer poligonale</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="860"/>
+        <location filename="../processing/algorithms.py" line="1121"/>
         <source>Second polygon layer, cleaned together with the first one (e.g. Instab with Stab)</source>
         <translation>Secondo layer poligonale, elaborato insieme al primo (ad es. Instab con Stab)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="868"/>
+        <location filename="../processing/algorithms.py" line="1129"/>
         <source>Prevailing layer (ignored without a second layer)</source>
         <translation>Layer prevalente (ignorato senza un secondo layer)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="868"/>
+        <location filename="../processing/algorithms.py" line="1129"/>
         <source>First layer prevails</source>
         <translation>Prevale il primo layer</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="868"/>
+        <location filename="../processing/algorithms.py" line="1129"/>
         <source>Second layer prevails</source>
         <translation>Prevale il secondo layer</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="876"/>
+        <location filename="../processing/algorithms.py" line="1137"/>
         <source>Overlap rule</source>
         <translation>Regola per le sovrapposizioni</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="876"/>
+        <location filename="../processing/algorithms.py" line="1137"/>
         <source>Smaller polygon prevails</source>
         <translation>Prevale il poligono più piccolo</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="876"/>
+        <location filename="../processing/algorithms.py" line="1137"/>
         <source>Larger polygon prevails</source>
         <translation>Prevale il poligono più grande</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="884"/>
+        <location filename="../processing/algorithms.py" line="1145"/>
         <source>Working CRS, projected (empty = CRS of the first layer)</source>
         <translation>SR di lavoro, proiettato (vuoto = SR del primo layer)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="891"/>
+        <location filename="../processing/algorithms.py" line="1152"/>
         <source>Minimum polygon area (CRS units², 0 = disabled)</source>
         <translation>Area minima dei poligoni (unità del SR², 0 = disattivato)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="900"/>
+        <location filename="../processing/algorithms.py" line="1161"/>
         <source>Delete small polygons without neighbours</source>
         <translation>Elimina i poligoni piccoli senza poligoni adiacenti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="905"/>
+        <location filename="../processing/algorithms.py" line="1166"/>
         <source>Maximum area of the gaps to fill (CRS units², 0 = disabled)</source>
         <translation>Area massima dei vuoti da riempire (unità del SR², 0 = disattivato)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="914"/>
+        <location filename="../processing/algorithms.py" line="1175"/>
         <source>Topology-preserving simplification tolerance (CRS units, 0 = disabled)</source>
         <translation>Tolleranza della semplificazione con preservazione della topologia (unità del SR, 0 = disattivato)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="923"/>
+        <location filename="../processing/algorithms.py" line="1184"/>
         <source>Cleaned layer</source>
         <translation>Layer ripulito</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="924"/>
+        <location filename="../processing/algorithms.py" line="1185"/>
         <source>Cleaned second layer</source>
         <translation>Secondo layer ripulito</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="933"/>
+        <location filename="../processing/algorithms.py" line="1194"/>
         <source>Cleaned merge (LAYER_SRC field)</source>
         <translation>Unione ripulita (campo LAYER_SRC)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="942"/>
+        <location filename="../processing/algorithms.py" line="1203"/>
         <source>Changed areas</source>
         <translation>Aree modificate</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="995"/>
+        <location filename="../processing/algorithms.py" line="1256"/>
         <source>The output for the second layer is required when a second layer is given.</source>
         <translation>L'output del secondo layer è obbligatorio quando viene indicato un secondo layer.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="1010"/>
+        <location filename="../processing/algorithms.py" line="1271"/>
         <source>A projected CRS is required to compute areas: set the working CRS.</source>
         <translation>Per il calcolo delle aree è necessario un SR proiettato: imposta il SR di lavoro.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="1085"/>
+        <location filename="../processing/algorithms.py" line="1346"/>
         <source>{0}: {1} features modified, {2} deleted</source>
         <translation>{0}: {1} elementi modificati, {2} eliminati</translation>
     </message>
@@ -410,12 +1520,12 @@
         <translation type="obsolete">Ignorato elemento {1} di {0}: geometria vuota o non poligonale</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="1095"/>
+        <location filename="../processing/algorithms.py" line="1356"/>
         <source>{0} feature {1}: empty or non-polygonal geometry, not processed (attributes kept, non-polygonal geometry set to NULL)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="1102"/>
+        <location filename="../processing/algorithms.py" line="1363"/>
         <source>{0} features with NULL, empty or non-polygonal geometry were not processed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1206,6 +2316,689 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <location filename="../gui/dlg_load_ogc_services.py" line="81"/>
         <source>OGC services added to &apos;{}&apos; group</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DlgMS3Planning</name>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="205"/>
+        <source>MS3 survey planning</source>
+        <translation>Pianificazione indagini MS3</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="17"/>
+        <source>1 · Data</source>
+        <translation>1 · Dati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="48"/>
+        <source>Content</source>
+        <translation>Contenuto</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="57"/>
+        <source>MS3 study area (layer external to indagini.sqlite)</source>
+        <translation>Area di studio MS3 (layer esterno a indagini.sqlite)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="63"/>
+        <source>Layer:</source>
+        <translation>Layer:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="76"/>
+        <source>Open file…</source>
+        <translation>Apri file…</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="85"/>
+        <source>Area:</source>
+        <translation>Area:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="252"/>
+        <source>–</source>
+        <translation>–</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="102"/>
+        <source>Zones to use:</source>
+        <translation>Zone da usare:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="110"/>
+        <source>Level 1 – stab_l1 / instab_l1</source>
+        <translation>Livello 1 – stab_l1 / instab_l1</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="115"/>
+        <source>Level 2-3 – stab_l23 / instab_l23</source>
+        <translation>Livello 2-3 – stab_l23 / instab_l23</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="150"/>
+        <source>2 · Control points</source>
+        <translation>2 · Punti di Controllo</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="171"/>
+        <source>Control point network</source>
+        <translation>Rete dei Punti di Controllo</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="862"/>
+        <source>font-weight:bold;</source>
+        <translation>font-weight:bold;</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="181"/>
+        <source>Regular grids over the study area</source>
+        <translation>Maglie regolari sull'area di studio</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="187"/>
+        <source>Type 1 PC step (boreholes, DH, MASW…):</source>
+        <translation>Passo PC Tipo 1 (sondaggi, DH, MASW…):</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="223"/>
+        <source> m</source>
+        <translation> m</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="216"/>
+        <source>Type 2 PC step (HVSR):</source>
+        <translation>Passo PC Tipo 2 (HVSR):</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="245"/>
+        <source>Estimated grid PCs:</source>
+        <translation>PC di maglia stimati:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="262"/>
+        <source>Unstable zones and type 3 PCs</source>
+        <translation>Zone instabili e PC Tipo 3</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="268"/>
+        <source>Build PCs in unstable zones too</source>
+        <translation>Costruisci i PC anche nelle zone instabili</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="275"/>
+        <source>Off: PCs falling in an unstable zone are removed and type 3 PCs are created only for the MOPS. On: PCs in an unstable zone get Tipo_i and type 3 PCs cover the unstable zones too.</source>
+        <translation>Disattivato: i PC che cadono in zona instabile vengono tolti e i PC Tipo 3 sono creati solo per le MOPS. Attivo: ai PC in zona instabile è assegnato Tipo_i e i PC Tipo 3 coprono anche le zone instabili.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="842"/>
+        <source>color:#555;</source>
+        <translation>color:#555;</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="288"/>
+        <source>Add a type 3 PC in every zone without a grid PC</source>
+        <translation>Aggiungi un PC Tipo 3 in ogni zona senza PC di maglia</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="301"/>
+        <source>Choose the step according to the extent of the area and its geological complexity: small or very heterogeneous areas need denser grids. The search radius (tab 4) follows the step.</source>
+        <translation>Il passo va scelto in base all'estensione dell'area e alla complessità geologica: aree piccole o molto eterogenee richiedono maglie più fitte. Il raggio di ricerca (scheda 4) segue il passo.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="328"/>
+        <source>3 · Survey types</source>
+        <translation>3 · Tipi di indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="349"/>
+        <source>Survey types in the database</source>
+        <translation>Tipi di indagine presenti nella banca dati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="359"/>
+        <source>Check which PC family each type is associated with; an unchecked type is ignored. Quality = attend_mis (worst class among the parameters of the survey).</source>
+        <translation>Spunta a quale famiglia di PC associare ciascun tipo; un tipo non spuntato non viene considerato. Qualità = attend_mis (classe peggiore tra i parametri dell'indagine).</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="382"/>
+        <source>PC 1</source>
+        <translation>PC 1</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="387"/>
+        <source>PC 2</source>
+        <translation>PC 2</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="392"/>
+        <source>Code</source>
+        <translation>Codice</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="397"/>
+        <source>Description</source>
+        <translation>Descrizione</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="402"/>
+        <source>Fam.</source>
+        <translation>Fam.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="407"/>
+        <source>N.</source>
+        <translation>N.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="412"/>
+        <source>High</source>
+        <translation>Alta</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="417"/>
+        <source>Med./Low</source>
+        <translation>Med./Bassa</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="255"/>
+        <source>n.a.</source>
+        <translation>n.d.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="432"/>
+        <source>Also show the Standard types not present</source>
+        <translation>Mostra anche i tipi dello Standard non presenti</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="449"/>
+        <source>Defaults (Quick Guide)</source>
+        <translation>Predefiniti (Quick Guide)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="462"/>
+        <source>4 · Criteria</source>
+        <translation>4 · Criteri</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="483"/>
+        <source>Survey → PC association criteria</source>
+        <translation>Criteri di associazione indagini → PC</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="493"/>
+        <source>Quality (attend_mis)</source>
+        <translation>Qualità (attend_mis)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="501"/>
+        <source>Use only surveys with quality at least:</source>
+        <translation>Usa solo le indagini con qualità almeno:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="512"/>
+        <source>1 – High</source>
+        <translation>1 – Alta</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="517"/>
+        <source>2 – Medium</source>
+        <translation>2 – Media</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="522"/>
+        <source>3 – Low</source>
+        <translation>3 – Bassa</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="542"/>
+        <source>Surveys without attend_mis:</source>
+        <translation>Indagini senza attend_mis:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="550"/>
+        <source>as Low (3)</source>
+        <translation>come Bassa (3)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="555"/>
+        <source>as Medium (2)</source>
+        <translation>come Media (2)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="560"/>
+        <source>as High (1)</source>
+        <translation>come Alta (1)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="565"/>
+        <source>always exclude</source>
+        <translation>escludile sempre</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="586"/>
+        <source>Search radius around each PC</source>
+        <translation>Raggio di ricerca intorno a ogni PC</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="592"/>
+        <source>Radius:</source>
+        <translation>Raggio:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="601"/>
+        <source>half the cell diagonal</source>
+        <translation>metà diagonale della cella</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="611"/>
+        <source>half the side</source>
+        <translation>metà lato</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="630"/>
+        <source>Tolerance:</source>
+        <translation>Tolleranza:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="637"/>
+        <source> ×</source>
+        <translation> ×</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="659"/>
+        <source>Effective radius:</source>
+        <translation>Raggio effettivo:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="676"/>
+        <source>Geological coherence</source>
+        <translation>Coerenza geologica</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="682"/>
+        <source>Also consider surveys in unstable zones</source>
+        <translation>Considera anche le indagini in zone instabili</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="689"/>
+        <source>A survey counts for a PC only if it falls in the same type of zone (same Tipo_z, or same Tipo_i). PCs outside any zone have no constraints.</source>
+        <translation>Un'indagine conta per un PC solo se ricade nello stesso tipo di zona (stesso Tipo_z, o stesso Tipo_i). I PC fuori da ogni zona non hanno vincoli.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="719"/>
+        <source>5 · Output</source>
+        <translation>5 · Output</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="740"/>
+        <source>Results in a single GeoPackage</source>
+        <translation>Risultati in un unico GeoPackage</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="752"/>
+        <source>GeoPackage:</source>
+        <translation>GeoPackage:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="763"/>
+        <source>Type used to color the zones:</source>
+        <translation>Tipo per colorare le zone:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="776"/>
+        <source>Tables written</source>
+        <translation>Tabelle scritte</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="789"/>
+        <source>Save in the GeoPackage one style for each type (nS, nDH, nHVSR…)</source>
+        <translation>Salva nel GeoPackage uno stile per ogni tipo (nS, nDH, nHVSR…)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="799"/>
+        <source>Also export the reports as CSV next to the GeoPackage</source>
+        <translation>Esporta anche i report in CSV accanto al GeoPackage</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="806"/>
+        <source>Load the results into the project, in the group “MS3 – &lt;municipality&gt;”</source>
+        <translation>Carica i risultati nel progetto, nel gruppo «MS3 – &lt;comune&gt;»</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="816"/>
+        <source>Create the HTML report of the steps (tables, charts and maps)</source>
+        <translation>Crea il report HTML dei passaggi (tabelle, grafici e mappe)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="826"/>
+        <source>Open the report in the browser when finished</source>
+        <translation>Apri il report nel browser al termine</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="836"/>
+        <source>The GeoPackage also holds the ms3_parametri table with the parameters used, the plugin version and the date.</source>
+        <translation>Nel GeoPackage c'è anche la tabella ms3_parametri con i parametri usati, la versione del plugin e la data.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="853"/>
+        <source>6 · Run</source>
+        <translation>6 · Esecuzione</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="859"/>
+        <source>Run</source>
+        <translation>Esegui</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="879"/>
+        <source>The processing log will appear here.</source>
+        <translation>Il registro dell'elaborazione comparirà qui.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="888"/>
+        <source>■  Stop</source>
+        <translation>■  Interrompi</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="905"/>
+        <source>Open report</source>
+        <translation>Apri report</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="912"/>
+        <source>Open results folder</source>
+        <translation>Apri cartella dei risultati</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="922"/>
+        <source>Info</source>
+        <translation>Info</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="941"/>
+        <source>Load parameters…</source>
+        <translation>Carica parametri…</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="948"/>
+        <source>Save parameters…</source>
+        <translation>Salva parametri…</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="955"/>
+        <source>Reset to defaults</source>
+        <translation>Ripristina predefiniti</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="977"/>
+        <source>▶  Run</source>
+        <translation>▶  Esegui</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.ui" line="978"/>
+        <source>font-weight:bold; padding:4px 14px;</source>
+        <translation type="obsolete">font-weight:bold; padding:4px 14px;</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="191"/>
+        <source>Complete point surveys (module 1)</source>
+        <translation>Indagini puntuali complete (modulo 1)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="192"/>
+        <source>Complete line surveys (module 1)</source>
+        <translation>Indagini lineari complete (modulo 1)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="193"/>
+        <source>Type 1 + type 3 PCs (module 2)</source>
+        <translation>PC Tipo 1 + Tipo 3 (modulo 2)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="194"/>
+        <source>Type 2 + type 3 PCs (module 2)</source>
+        <translation>PC Tipo 2 + Tipo 3 (modulo 2)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="195"/>
+        <source>Type 1 PCs with associated surveys (module 3)</source>
+        <translation>PC Tipo 1 con indagini associate (modulo 3)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="196"/>
+        <source>Type 2 PCs with associated surveys (module 3)</source>
+        <translation>PC Tipo 2 con indagini associate (modulo 3)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="197"/>
+        <source>Report per MOPS – table (module 4)</source>
+        <translation>Report per MOPS – tabella (modulo 4)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="198"/>
+        <source>Report per unstable zone – table (module 4)</source>
+        <translation>Report per zona instabile – tabella (modulo 4)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="199"/>
+        <source>Stable zones with counts (module 4)</source>
+        <translation>Zone stabili con conteggi (modulo 4)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="200"/>
+        <source>Unstable zones with counts (module 4)</source>
+        <translation>Zone instabili con conteggi (modulo 4)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="246"/>
+        <source>The project database cannot be read</source>
+        <translation>Impossibile leggere la banca dati del progetto</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="255"/>
+        <source>&lt;b&gt;Municipality:&lt;/b&gt; {0} &amp;nbsp;·&amp;nbsp; &lt;b&gt;MzS Tools:&lt;/b&gt; v{1} &amp;nbsp;·&amp;nbsp; &lt;b&gt;CRS:&lt;/b&gt; {2}</source>
+        <translation>&lt;b&gt;Comune:&lt;/b&gt; {0} &amp;nbsp;·&amp;nbsp; &lt;b&gt;MzS Tools:&lt;/b&gt; v{1} &amp;nbsp;·&amp;nbsp; &lt;b&gt;CRS:&lt;/b&gt; {2}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="299"/>
+        <source>point sites</source>
+        <translation>siti puntuali</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="299"/>
+        <source>point surveys</source>
+        <translation>indagini puntuali</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="299"/>
+        <source>stable zones ({0}) · {1} types</source>
+        <translation>zone stabili ({0}) · {1} tipi</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="299"/>
+        <source>line sites</source>
+        <translation>siti lineari</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="299"/>
+        <source>line surveys</source>
+        <translation>indagini lineari</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="299"/>
+        <source>unstable zones ({0}) · {1} types</source>
+        <translation>zone instabili ({0}) · {1} tipi</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="312"/>
+        <source>No unstable zones in {0}: the options about unstable zones will have no effect.</source>
+        <translation>Nessuna zona instabile in {0}: le opzioni sulle zone instabili non avranno effetto.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="327"/>
+        <source>&lt;span style='color:#b9770e'&gt;⚠ {0} surveys out of {1} have no attend_mis: they are handled as chosen above.&lt;/span&gt;</source>
+        <translation>&lt;span style='color:#b9770e'&gt;⚠ {0} indagini su {1} non hanno attend_mis: sono trattate come scelto sopra.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="333"/>
+        <source>attend_mis is filled in for all the surveys.</source>
+        <translation>attend_mis compilato per tutte le indagini.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="349"/>
+        <source>MS3 study area</source>
+        <translation>Area di studio MS3</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="349"/>
+        <source>Vector files (*.gpkg *.shp *.geojson *.sqlite *.kml);;All files (*)</source>
+        <translation>File vettoriali (*.gpkg *.shp *.geojson *.sqlite *.kml);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="359"/>
+        <source>The file cannot be opened as a vector layer: {0}</source>
+        <translation>Impossibile aprire il file come layer vettoriale: {0}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="368"/>
+        <source>⚠ choose the polygon layer of the MS3 study area</source>
+        <translation>⚠ scegli il layer poligonale dell'area di studio MS3</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="382"/>
+        <source>{0} km² · {1} polygons · {2}</source>
+        <translation>{0} km² · {1} poligoni · {2}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="391"/>
+        <source>inside the area: &lt;b&gt;{0}&lt;/b&gt; point sites out of {1}, &lt;b&gt;{2}&lt;/b&gt; line sites out of {3}</source>
+        <translation>nell'area: &lt;b&gt;{0}&lt;/b&gt; siti puntuali su {1}, &lt;b&gt;{2}&lt;/b&gt; siti lineari su {3}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="467"/>
+        <source>total (nTOT)</source>
+        <translation>totale (nTOT)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="487"/>
+        <source>Type 1 PC: &lt;b&gt;{0} m&lt;/b&gt; &amp;nbsp;·&amp;nbsp; Type 2 PC: &lt;b&gt;{1} m&lt;/b&gt;</source>
+        <translation>PC Tipo 1: &lt;b&gt;{0} m&lt;/b&gt; &amp;nbsp;·&amp;nbsp; PC Tipo 2: &lt;b&gt;{1} m&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="493"/>
+        <source>≈ {0} type 1 · ≈ {1} type 2</source>
+        <translation>≈ {0} Tipo 1 · ≈ {1} Tipo 2</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="499"/>
+        <source>– (choose the study area in tab 1)</source>
+        <translation>– (scegli l'area di studio nella scheda 1)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="582"/>
+        <source>the file does not hold a parameter dictionary</source>
+        <translation>il file non contiene un dizionario di parametri</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="626"/>
+        <source>Save parameters</source>
+        <translation>Salva parametri</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="637"/>
+        <source>Cannot save the parameters: {0}</source>
+        <translation>Impossibile salvare i parametri: {0}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="641"/>
+        <source>Load parameters</source>
+        <translation>Carica parametri</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="649"/>
+        <source>Cannot load the parameters: {0}</source>
+        <translation>Impossibile caricare i parametri: {0}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="688"/>
+        <source>Stop requested…</source>
+        <translation>Interruzione richiesta…</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="701"/>
+        <source>Choose a polygon layer with the MS3 study area</source>
+        <translation>Scegli un layer poligonale con l'area di studio MS3</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="703"/>
+        <source>Select at least one survey type</source>
+        <translation>Seleziona almeno un tipo di indagine</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="705"/>
+        <source>Choose the output GeoPackage</source>
+        <translation>Scegli il GeoPackage di output</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="707"/>
+        <source>Select at least one table to write</source>
+        <translation>Seleziona almeno una tabella da scrivere</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="759"/>
+        <source>MS3 survey planning completed in {0} s. GeoPackage: {1}</source>
+        <translation>Pianificazione indagini MS3 completata in {0} s. GeoPackage: {1}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="783"/>
+        <source>MS3 survey planning failed: {0}</source>
+        <translation>Pianificazione indagini MS3 non riuscita: {0}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="785"/>
+        <source>Canceled: the GeoPackage may be incomplete</source>
+        <translation>Annullato: il GeoPackage potrebbe essere incompleto</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="206"/>
+        <source>GIS planning of the investigation campaigns for Level 3 Seismic Microzonation with the Control Point approach, starting from the indagini.sqlite survey database of MzS Tools.</source>
+        <translation>Pianificazione in ambiente GIS delle campagne di indagine per la Microzonazione Sismica di Livello 3 con l'approccio dei Punti di Controllo, a partire dalla banca dati indagini.sqlite di MzS Tools.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="209"/>
+        <source>Algorithms</source>
+        <translation>Algoritmi</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="210"/>
+        <source>The tool implements the workflow in four modules described in:</source>
+        <translation>Lo strumento implementa il flusso di lavoro in quattro moduli descritto in:</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="211"/>
+        <source>Authors of the algorithms: Attilio Porchia, Giuseppe Tortorici, Alberto D’Agostino, Edoardo Peronace, Gaetano Ortolano, Stefano Catalano – University of Catania (DBGES) and CNR-IGAG.</source>
+        <translation>Autori degli algoritmi: Attilio Porchia, Giuseppe Tortorici, Alberto D’Agostino, Edoardo Peronace, Gaetano Ortolano, Stefano Catalano – Università di Catania (DBGES) e CNR-IGAG.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="214"/>
+        <source>If you use the results, please cite the publication above.</source>
+        <translation>Se utilizzi i risultati, cita la pubblicazione sopra indicata.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="215"/>
+        <source>Integration in MzS Tools</source>
+        <translation>Integrazione in MzS Tools</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="217"/>
+        <source>References</source>
+        <translation>Riferimenti</translation>
+    </message>
+    <message>
+        <location filename="../gui/dlg_ms3_planning.py" line="216"/>
+        <source>Integrated in MzS Tools by G. Cosentino and F. Pennica.</source>
+        <translation>Integrato in MzS Tools da G. Cosentino e F. Pennica.</translation>
     </message>
 </context>
 <context>
@@ -2426,52 +4219,52 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation>Curve salvate</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="987"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="983"/>
         <source>Record saved</source>
         <translation>Record salvato</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="1005"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="1001"/>
         <source>Delete record</source>
         <translation>Elimina record</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="1005"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="1001"/>
         <source>Delete {}? {} related records will also be deleted.</source>
         <translation>Eliminare {}? Saranno eliminati anche {} record collegati.</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="1106"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="1102"/>
         <source>The site elevation and the top/bottom depths are needed to compute the elevations.</source>
         <translation>Per calcolare le quote servono la quota del sito e le profondità di top e bottom.</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="1187"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="1183"/>
         <source>Editing layer for table &apos;{}&apos; not found: use &apos;Replace/repair default MzS Tools project layers&apos;</source>
         <translation>Layer di editing per la tabella '{}' non trovato: usare 'Ripristina/sostituisci i layer di default del progetto MzS Tools'</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="1205"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="1201"/>
         <source>Click on the map to place the new site (right click or Esc to cancel)</source>
         <translation>Fare clic sulla mappa per posizionare il nuovo sito (clic destro o Esc per annullare)</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="1207"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="1203"/>
         <source>Click the two end points of the new line site on the map (right click or Esc to cancel)</source>
         <translation>Fare clic sui due estremi del nuovo sito lineare sulla mappa (clic destro o Esc per annullare)</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="1047"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="1043"/>
         <source>Unable to delete the file &apos;{}&apos;: {}</source>
         <translation>Impossibile eliminare il file '{}': {}</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="1020"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="1016"/>
         <source>Delete attached files</source>
         <translation>Elimina file allegati</translation>
     </message>
     <message>
-        <location filename="../gui/dock_survey_dashboard.py" line="1020"/>
+        <location filename="../gui/dock_survey_dashboard.py" line="1016"/>
         <source>Also delete the {} files attached to the deleted records?</source>
         <translation>Eliminare anche i {} file allegati ai record eliminati?</translation>
     </message>
@@ -2911,37 +4704,37 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>ExportProjectToStandardAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="549"/>
+        <location filename="../processing/algorithms.py" line="563"/>
         <source>Export MzS Tools project to standard project</source>
         <translation>Esporta progetto MzS Tools in progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="552"/>
+        <location filename="../processing/algorithms.py" line="566"/>
         <source>Export a MzS Tools project (progetto_MS.qgz) to the standard SM project structure. Use batch mode to export several projects.</source>
         <translation>Esporta un progetto MzS Tools (progetto_MS.qgz) nella struttura di progetto standard MS. Usa la modalità batch per esportare più progetti.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="562"/>
+        <location filename="../processing/algorithms.py" line="576"/>
         <source>MzS Tools project file (progetto_MS.qgz)</source>
         <translation>File del progetto MzS Tools (progetto_MS.qgz)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="571"/>
+        <location filename="../processing/algorithms.py" line="585"/>
         <source>Export status</source>
         <translation>Stato dell'esportazione</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="572"/>
+        <location filename="../processing/algorithms.py" line="586"/>
         <source>Exported standard project folder</source>
         <translation>Cartella del progetto standard esportato</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="573"/>
+        <location filename="../processing/algorithms.py" line="587"/>
         <source>ISTAT code</source>
         <translation>Codice ISTAT</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="574"/>
+        <location filename="../processing/algorithms.py" line="588"/>
         <source>Export log file</source>
         <translation>File di log dell'esportazione</translation>
     </message>
@@ -2949,57 +4742,57 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>ExportProjectsInFolderToStandardAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="606"/>
+        <location filename="../processing/algorithms.py" line="620"/>
         <source>Export MzS Tools projects in folder to standard projects</source>
         <translation>Esporta i progetti MzS Tools di una cartella in progetti standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="609"/>
+        <location filename="../processing/algorithms.py" line="623"/>
         <source>Recursively scan a folder for MzS Tools projects and export each of them to the standard SM project structure. Backup folders created by project updates are ignored.</source>
         <translation>Cerca ricorsivamente i progetti MzS Tools in una cartella ed esporta ciascuno di essi nella struttura di progetto standard MS. Le cartelle di backup create dagli aggiornamenti dei progetti vengono ignorate.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="619"/>
+        <location filename="../processing/algorithms.py" line="633"/>
         <source>Root folder to scan for MzS Tools projects</source>
         <translation>Cartella principale in cui cercare i progetti MzS Tools</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="627"/>
+        <location filename="../processing/algorithms.py" line="641"/>
         <source>Exported projects</source>
         <translation>Progetti esportati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="628"/>
+        <location filename="../processing/algorithms.py" line="642"/>
         <source>Skipped projects</source>
         <translation>Progetti saltati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="629"/>
+        <location filename="../processing/algorithms.py" line="643"/>
         <source>Failed projects</source>
         <translation>Progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="630"/>
+        <location filename="../processing/algorithms.py" line="644"/>
         <source>Exported standard project folders</source>
         <translation>Cartelle dei progetti standard esportati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="631"/>
+        <location filename="../processing/algorithms.py" line="645"/>
         <source>Failed project files</source>
         <translation>File dei progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="645"/>
+        <location filename="../processing/algorithms.py" line="659"/>
         <source>No MzS Tools projects found.</source>
         <translation>Nessun progetto MzS Tools trovato.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="675"/>
+        <location filename="../processing/algorithms.py" line="689"/>
         <source>Exported: {0}, skipped: {1}, failed: {2}</source>
         <translation>Esportati: {0}, saltati: {1}, non riusciti: {2}</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="660"/>
+        <location filename="../processing/algorithms.py" line="674"/>
         <source>Canceled while processing: {0}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3073,52 +4866,52 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>ImportStandardProjectAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="343"/>
+        <location filename="../processing/algorithms.py" line="357"/>
         <source>Create MzS Tools project from standard project</source>
         <translation>Crea progetto MzS Tools da progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="346"/>
+        <location filename="../processing/algorithms.py" line="360"/>
         <source>Create a new MzS Tools project from a standard SM project (shapefiles and CdI_Tabelle survey data). The ISTAT code is detected from the survey site IDs, unless set explicitly. Use batch mode to import several projects.</source>
         <translation>Crea un nuovo progetto MzS Tools a partire da un progetto standard MS (shapefile e dati delle indagini CdI_Tabelle). Il codice ISTAT viene individuato dagli identificativi dei siti di indagine, se non specificato esplicitamente. Usa la modalità batch per importare più progetti.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="357"/>
+        <location filename="../processing/algorithms.py" line="371"/>
         <source>Standard project folder</source>
         <translation>Cartella del progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="362"/>
+        <location filename="../processing/algorithms.py" line="376"/>
         <source>ISTAT code of the municipality (empty: detect from the survey sites)</source>
         <translation>Codice ISTAT del comune (vuoto: individuato dai siti di indagine)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="370"/>
+        <location filename="../processing/algorithms.py" line="384"/>
         <source>Folder with the survey data CSV files (empty: &apos;CSV&apos; subfolder of the standard project)</source>
         <translation>Cartella dei file CSV dei dati delle indagini (vuoto: sottocartella 'CSV' del progetto standard)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="379"/>
+        <location filename="../processing/algorithms.py" line="393"/>
         <source>Import status</source>
         <translation>Stato dell'importazione</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="380"/>
+        <location filename="../processing/algorithms.py" line="394"/>
         <source>New project folder</source>
         <translation>Cartella del nuovo progetto</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="381"/>
+        <location filename="../processing/algorithms.py" line="395"/>
         <source>ISTAT code</source>
         <translation>Codice ISTAT</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="382"/>
+        <location filename="../processing/algorithms.py" line="396"/>
         <source>Survey data source</source>
         <translation>Fonte dei dati delle indagini</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="383"/>
+        <location filename="../processing/algorithms.py" line="397"/>
         <source>Import log file</source>
         <translation>File di log dell'importazione</translation>
     </message>
@@ -3126,59 +4919,272 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>ImportStandardProjectsInFolderAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="419"/>
+        <location filename="../processing/algorithms.py" line="433"/>
         <source>Create MzS Tools projects from standard projects in folder</source>
         <translation>Crea progetti MzS Tools dai progetti standard di una cartella</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="422"/>
+        <location filename="../processing/algorithms.py" line="436"/>
         <source>Recursively scan a folder for standard SM projects (folders containing an &apos;Indagini&apos; subfolder) and create a new MzS Tools project from each of them. The ISTAT code is detected from the survey site IDs and the survey data CSV files are searched in the &apos;CSV&apos; subfolder of each standard project. The output folder and MzS Tools projects are not scanned.</source>
         <translation>Cerca ricorsivamente i progetti standard MS in una cartella (cartelle che contengono una sottocartella 'Indagini') e crea un nuovo progetto MzS Tools da ciascuno di essi. Il codice ISTAT viene individuato dagli identificativi dei siti di indagine e i file CSV dei dati delle indagini vengono cercati nella sottocartella 'CSV' di ciascun progetto standard. La cartella di output e i progetti MzS Tools non vengono esaminati.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="434"/>
+        <location filename="../processing/algorithms.py" line="448"/>
         <source>Root folder to scan for standard projects</source>
         <translation>Cartella principale in cui cercare i progetti standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="442"/>
+        <location filename="../processing/algorithms.py" line="456"/>
         <source>Created projects</source>
         <translation>Progetti creati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="443"/>
+        <location filename="../processing/algorithms.py" line="457"/>
         <source>Skipped projects</source>
         <translation>Progetti saltati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="444"/>
+        <location filename="../processing/algorithms.py" line="458"/>
         <source>Failed projects</source>
         <translation>Progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="445"/>
+        <location filename="../processing/algorithms.py" line="459"/>
         <source>New project folders</source>
         <translation>Cartelle dei nuovi progetti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="446"/>
+        <location filename="../processing/algorithms.py" line="460"/>
         <source>Failed standard project folders</source>
         <translation>Cartelle dei progetti standard non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="460"/>
+        <location filename="../processing/algorithms.py" line="474"/>
         <source>No standard projects found.</source>
         <translation>Nessun progetto standard trovato.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="494"/>
+        <location filename="../processing/algorithms.py" line="508"/>
         <source>Created: {0}, skipped: {1}, failed: {2}</source>
         <translation>Creati: {0}, saltati: {1}, non riusciti: {2}</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="479"/>
+        <location filename="../processing/algorithms.py" line="493"/>
         <source>Canceled while processing: {0}</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MS3SurveyPlanningAlgorithm</name>
+    <message>
+        <location filename="../processing/algorithms.py" line="848"/>
+        <source>MS3 survey planning (control points)</source>
+        <translation>Pianificazione indagini MS3 (punti di controllo)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="851"/>
+        <source>Surveys</source>
+        <translation>Indagini</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="857"/>
+        <source>Analyse the existing surveys of the project and locate the gaps for the Level 3 Seismic Microzonation (MS3) investigation campaign, with the Control Point (CP) approach of Porchia et al. (2026).&lt;br&gt;Module 1 completes the point and linear surveys with quality (worst attend_mis) and zone (stable, unstable or none). Module 2 builds the CP network on the MS3 study area: type 1 and type 2 grids (cell sizes in the units of the project CRS, which must be projected) and, optionally, a type 3 CP in each zone polygon without grid CPs. Module 3 associates to each CP the surveys of the chosen types within the search radius, of the same zone type and of sufficient quality. Module 4 summarizes the counts for each zone (MOPS and unstable zones).&lt;br&gt;The results are written to a GeoPackage (CP, associated CP, completed surveys, zone reports, ms3_parametri table and one style for each count field), optionally to CSV files and to an HTML report next to the GeoPackage. If the algorithm runs in the QGIS interface with the project open, the layers of the GeoPackage already loaded are removed from the project before it is rewritten.&lt;br&gt;The survey database is opened read-only.&lt;br&gt;Algorithms: Porchia, A., D&apos;Agostino, A., Tortorici, G., Peronace, E., Ortolano, G., Catalano, S. (2026), Python modules for GIS-based planning of Level 3 Seismic Microzonation investigation campaigns, https://doi.org/10.5281/zenodo.18214590</source>
+        <translation>Analizza le indagini esistenti del progetto e individua le lacune per la campagna di indagini di Microzonazione Sismica di Livello 3 (MS3), con l'approccio dei Punti di Controllo (PC) di Porchia et al. (2026).&lt;br&gt;Il modulo 1 completa le indagini puntuali e lineari con la qualità (attend_mis peggiore) e la zona (stabile, instabile o nessuna). Il modulo 2 costruisce la rete di PC sull'area di studio MS3: maglie di Tipo 1 e Tipo 2 (dimensioni delle celle nelle unità del CRS del progetto, che deve essere proiettato) e, facoltativamente, un PC Tipo 3 in ogni poligono di zona senza PC di maglia. Il modulo 3 associa a ogni PC le indagini dei tipi scelti entro il raggio di ricerca, dello stesso tipo di zona e di qualità sufficiente. Il modulo 4 riassume i conteggi per ogni zona (MOPS e zone instabili).&lt;br&gt;I risultati sono scritti in un GeoPackage (PC, PC associati, indagini complete, report per zona, tabella ms3_parametri e uno stile per ogni campo di conteggio), facoltativamente in file CSV e in un report HTML accanto al GeoPackage. Se l'algoritmo è eseguito nell'interfaccia di QGIS con il progetto aperto, i layer del GeoPackage già caricati vengono rimossi dal progetto prima che sia riscritto.&lt;br&gt;La banca dati delle indagini è aperta in sola lettura.&lt;br&gt;Algoritmi: Porchia, A., D'Agostino, A., Tortorici, G., Peronace, E., Ortolano, G., Catalano, S. (2026), Python modules for GIS-based planning of Level 3 Seismic Microzonation investigation campaigns, https://doi.org/10.5281/zenodo.18214590</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="877"/>
+        <source>MzS Tools project file (progetto_MS.qgz)</source>
+        <translation>File di progetto MzS Tools (progetto_MS.qgz)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="885"/>
+        <source>MS3 study area</source>
+        <translation>Area di studio MS3</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="886"/>
+        <source>Zones to use</source>
+        <translation>Zone da usare</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="886"/>
+        <source>Level 1 (stab_l1 / instab_l1)</source>
+        <translation>Livello 1 (stab_l1 / instab_l1)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="886"/>
+        <source>Level 2-3 (stab_l23 / instab_l23)</source>
+        <translation>Livello 2-3 (stab_l23 / instab_l23)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="897"/>
+        <source>Type 1 CP grid cell size</source>
+        <translation>Dimensione della cella della maglia dei PC Tipo 1</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="906"/>
+        <source>Type 2 CP grid cell size</source>
+        <translation>Dimensione della cella della maglia dei PC Tipo 2</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="915"/>
+        <source>Build the CPs also in the unstable zones</source>
+        <translation>Costruisci i PC anche nelle zone instabili</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="920"/>
+        <source>Add a type 3 CP in each zone polygon without grid CPs</source>
+        <translation>Aggiungi un PC Tipo 3 in ogni poligono di zona senza PC di maglia</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="925"/>
+        <source>Survey types (tipo_ind) of the type 1 CPs</source>
+        <translation>Tipi di indagine (tipo_ind) dei PC Tipo 1</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="930"/>
+        <source>Survey types (tipo_ind) of the type 2 CPs</source>
+        <translation>Tipi di indagine (tipo_ind) dei PC Tipo 2</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="935"/>
+        <source>Use only the surveys of at least the chosen quality</source>
+        <translation>Usa solo le indagini con almeno la qualità scelta</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="940"/>
+        <source>Minimum quality (attend_mis)</source>
+        <translation>Qualità minima (attend_mis)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="940"/>
+        <source>1 - High</source>
+        <translation>1 - Alta</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="940"/>
+        <source>2 - Medium</source>
+        <translation>2 - Media</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="940"/>
+        <source>3 - Low</source>
+        <translation>3 - Bassa</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="948"/>
+        <source>Surveys without attend_mis</source>
+        <translation>Indagini senza attend_mis</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="948"/>
+        <source>Treat as Low (3)</source>
+        <translation>Tratta come Bassa (3)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="948"/>
+        <source>Treat as Medium (2)</source>
+        <translation>Tratta come Media (2)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="948"/>
+        <source>Treat as High (1)</source>
+        <translation>Tratta come Alta (1)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="948"/>
+        <source>Always exclude</source>
+        <translation>Escludi sempre</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="961"/>
+        <source>Search radius</source>
+        <translation>Raggio di ricerca</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="961"/>
+        <source>Half cell diagonal</source>
+        <translation>Metà diagonale della cella</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="961"/>
+        <source>Half cell side</source>
+        <translation>Metà lato della cella</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="969"/>
+        <source>Radius tolerance (multiplier)</source>
+        <translation>Tolleranza del raggio (moltiplicatore)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="979"/>
+        <source>Consider also the surveys in the unstable zones</source>
+        <translation>Considera anche le indagini nelle zone instabili</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="984"/>
+        <source>Survey type used to colour the zones (TOT = total count)</source>
+        <translation>Tipo di indagine usato per colorare le zone (TOT = conteggio totale)</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="991"/>
+        <source>Also write the zone reports as CSV</source>
+        <translation>Scrivi anche i report per zona in CSV</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="994"/>
+        <source>Write the HTML report</source>
+        <translation>Scrivi il report HTML</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="997"/>
+        <source>GeoPackage</source>
+        <translation>GeoPackage</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="1000"/>
+        <source>HTML report</source>
+        <translation>Report HTML</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="1001"/>
+        <source>Number of type 1 associated CPs</source>
+        <translation>Numero di PC Tipo 1 associati</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="1002"/>
+        <source>Number of type 1 CPs without surveys</source>
+        <translation>Numero di PC Tipo 1 senza indagini</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="1003"/>
+        <source>Number of type 2 associated CPs</source>
+        <translation>Numero di PC Tipo 2 associati</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="1004"/>
+        <source>Number of type 2 CPs without surveys</source>
+        <translation>Numero di PC Tipo 2 senza indagini</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="1010"/>
+        <source>Not an MzS Tools project (db/indagini.sqlite not found).</source>
+        <translation>Non è un progetto MzS Tools (db/indagini.sqlite non trovato).</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="1014"/>
+        <source>The project must be updated to the current MzS Tools version before the survey planning: use the &apos;Update MzS Tools project&apos; algorithm.</source>
+        <translation>Il progetto deve essere aggiornato alla versione corrente di MzS Tools prima della pianificazione delle indagini: usa l'algoritmo 'Aggiorna progetto MzS Tools'.</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="1056"/>
+        <source>Cannot connect to the project database.</source>
+        <translation>Impossibile connettersi alla banca dati del progetto.</translation>
+    </message>
+    <message>
+        <location filename="../processing/algorithms.py" line="1071"/>
+        <source>Canceled</source>
+        <translation>Annullato</translation>
     </message>
 </context>
 <context>
@@ -3255,17 +5261,17 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
 <context>
     <name>MzSTools</name>
     <message>
-        <location filename="../mzs_tools.py" line="97"/>
+        <location filename="../mzs_tools.py" line="99"/>
         <source>&amp;MzS Tools</source>
         <translation>&amp;MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="178"/>
+        <location filename="../mzs_tools.py" line="180"/>
         <source>New project</source>
         <translation>Nuovo progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="320"/>
+        <location filename="../mzs_tools.py" line="322"/>
         <source>Import project folder from geodatabase</source>
         <translation>Importa dati da un progetto esistente</translation>
     </message>
@@ -3300,17 +5306,17 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Aiuto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="247"/>
+        <location filename="../mzs_tools.py" line="249"/>
         <source>Edit project metadata</source>
         <translation>Modifica i metadati del progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="376"/>
+        <location filename="../mzs_tools.py" line="389"/>
         <source>MzS Tools Settings</source>
         <translation>Impostazioni di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="807"/>
+        <location filename="../mzs_tools.py" line="830"/>
         <source>Warning</source>
         <translation>Attenzione</translation>
     </message>
@@ -3325,7 +5331,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Non è al momento possibile rinominare un layer richiesto dal plugin MzS Tools! Si prega di ritornare al nome precedente per evitare possibili problemi.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="397"/>
+        <location filename="../mzs_tools.py" line="410"/>
         <source>MzS Tools Help</source>
         <translation>Aiuto di MzS Tools</translation>
     </message>
@@ -3335,12 +5341,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">ATTENZIONE!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="524"/>
+        <location filename="../mzs_tools.py" line="538"/>
         <source>Close the current project before creating a new one.</source>
         <translation>Chiudi il progetto corrente prima di crearne uno nuovo.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="606"/>
+        <location filename="../mzs_tools.py" line="620"/>
         <source>Error during project creation</source>
         <translation>Errore durante la creazione del progetto</translation>
     </message>
@@ -3355,12 +5361,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Il progetto è stato creato correttamente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="952"/>
+        <location filename="../mzs_tools.py" line="978"/>
         <source>MzS Tools - Project Update</source>
         <translation>MzS Tools - Aggiornamento del progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="1060"/>
+        <location filename="../mzs_tools.py" line="1086"/>
         <source>MzS Tools</source>
         <translation></translation>
     </message>
@@ -3370,12 +5376,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation>Il tool deve essere utilizzato all'interno di un progetto di MS aperto!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="956"/>
+        <location filename="../mzs_tools.py" line="982"/>
         <source>Do you want to proceed?</source>
         <translation>Vuoi proseguire?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="969"/>
+        <location filename="../mzs_tools.py" line="995"/>
         <source>It is possible to cancel the update process and continue using the current project version, but it is highly recommended to proceed with the update to avoid possible issues.
 The QGIS project content (layers, styles, symbols, print layout) will be updated to the latest plugin version.
 The database will be updated if necessary but all data will be preserved.
@@ -3386,107 +5392,107 @@ Il database sarà aggiornato se necessario, ma tutti i dati verranno conservati.
 Il progetto corrente verrà salvato in una cartella di backup prima dell'aggiornamento.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="174"/>
+        <location filename="../mzs_tools.py" line="176"/>
         <source>Tools for managing MzS Tools project and database</source>
         <translation>Strumenti per la gestione del progetto e del database di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="178"/>
+        <location filename="../mzs_tools.py" line="180"/>
         <source>Create a new MzS Tools project for the provided municipality</source>
         <translation>Crea un nuovo progetto MzS Tools per il comune selezionato</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="189"/>
+        <location filename="../mzs_tools.py" line="191"/>
         <source>Open a &apos;Standard MS&apos; project</source>
         <translation>Apri un progetto basato su 'Standard MS'</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="189"/>
+        <location filename="../mzs_tools.py" line="191"/>
         <source>Open an existing &apos;Standard MS&apos; project and import the data in a new MzS Tools project</source>
         <translation>Apre un progetto esistente basato sugli 'Standard MS' ed importa i dati in un nuovo progetto MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="215"/>
+        <location filename="../mzs_tools.py" line="217"/>
         <source>Backup database</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="215"/>
+        <location filename="../mzs_tools.py" line="217"/>
         <source>Backup the current MzS Tools project database</source>
         <translation>Effettua un backup del database per il progetto corrente di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="225"/>
+        <location filename="../mzs_tools.py" line="227"/>
         <source>Backup project</source>
         <translation>Backup progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="225"/>
+        <location filename="../mzs_tools.py" line="227"/>
         <source>Backup the entire MzS Tools project</source>
         <translation>Effettua un backup dell'intero progetto di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="235"/>
+        <location filename="../mzs_tools.py" line="237"/>
         <source>Check file attachments</source>
         <translation>Controllo dei file allegati</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="235"/>
+        <location filename="../mzs_tools.py" line="237"/>
         <source>Check, collect and consolidate file attachments</source>
         <translation>Controlla, raccogli e sistema i file allegati</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="261"/>
+        <location filename="../mzs_tools.py" line="263"/>
         <source>Tools for managing MzS Tools QGIS layers</source>
         <translation>Strumenti per la gestione dei layer QGIS di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="264"/>
+        <location filename="../mzs_tools.py" line="266"/>
         <source>Check the integrity of the current MzS Tools QGIS project</source>
         <translation>Controlla l'integrità del progetto QGIS corrente di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="264"/>
+        <location filename="../mzs_tools.py" line="266"/>
         <source>Check the current MzS Tools QGIS project for common issues</source>
         <translation>Effettua un controllo del progetto QGIS corrente per individuare errori comuni</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="273"/>
+        <location filename="../mzs_tools.py" line="275"/>
         <source>Replace/repair default MzS Tools project layers</source>
         <translation>Ripristina/sostituisci i layer di default del progetto MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="273"/>
+        <location filename="../mzs_tools.py" line="275"/>
         <source>Replace or repair the default MzS Tools project layers to fix common issues</source>
         <translation>Ripristina o sostituisci i layer di default del progetto MzS Tools per risolvere problemi comuni</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="283"/>
+        <location filename="../mzs_tools.py" line="285"/>
         <source>Load default MzS Tools print layouts</source>
         <translation>Carica i layout di stampa di default di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="283"/>
+        <location filename="../mzs_tools.py" line="285"/>
         <source>Load the default MzS Tools print layouts, existing layouts will be preserved</source>
         <translation>Carica i layout di stampa di default di MzS Tools, i layout esistenti verranno conservati</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="305"/>
+        <location filename="../mzs_tools.py" line="307"/>
         <source>Load WMS/WFS services</source>
         <translation>Carica servizi WMS/WFS</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="305"/>
+        <location filename="../mzs_tools.py" line="307"/>
         <source>Load useful OGC services (such as regional CTR and MS services) in the current project</source>
         <translation>Carica servizi OGC utili (quali CTR regionali e servizi MS) nel progetto corrente</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="327"/>
+        <location filename="../mzs_tools.py" line="329"/>
         <source>Export data to Ms standard data structure</source>
         <translation>Esporta i dati in una struttura conforme agli Standard MS</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="541"/>
+        <location filename="../mzs_tools.py" line="555"/>
         <source>This tool allows to open an existing Seismic Microzonation project based on italian &apos;Standard MS&apos; by creating a new MzS Tools project for the provided municipality and then importing the data from the &apos;Standard MS&apos; project.
 
 The original project data format must be: 
@@ -3501,22 +5507,22 @@ Il formato dei dati del progetto originale deve essere:
 - Shapefiles (layer vettoriali quali 'Instab', 'Geotec', ecc.)</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="1011"/>
+        <location filename="../mzs_tools.py" line="1037"/>
         <source>MzS Tools - Project Issues</source>
         <translation>MzS Tools Problemi nel progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="650"/>
+        <location filename="../mzs_tools.py" line="673"/>
         <source>No issues found in the current project.</source>
         <translation>Nessun problema rilevato nel progetto corrente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="658"/>
+        <location filename="../mzs_tools.py" line="681"/>
         <source>MzS Tools - Load default print layouts</source>
         <translation>MzS Tools - Carica i layout di stampa di default</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="658"/>
+        <location filename="../mzs_tools.py" line="681"/>
         <source>Load the default MzS Tools print layouts. The existing layouts will be preserved.
 
 Do you want to proceed?</source>
@@ -3525,17 +5531,17 @@ Do you want to proceed?</source>
 Vuoi procedere?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="668"/>
+        <location filename="../mzs_tools.py" line="691"/>
         <source>Print layouts loaded.</source>
         <translation>Layout di stampa caricati.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="690"/>
+        <location filename="../mzs_tools.py" line="713"/>
         <source>Warning!</source>
         <translation>Attenzione!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="691"/>
+        <location filename="../mzs_tools.py" line="714"/>
         <source>The project already contains &apos;Indagini&apos; data (siti, indagini, parametri, curve).
 
 The imported data numeric IDs (and composite ID such as &apos;ID_SPU&apos;, &apos;ID_INDPU&apos;, etc.), will be different from the original data.
@@ -3548,17 +5554,17 @@ Gli ID numerici dei dati importati (e gli ID composti quali 'ID_SPU', 'ID_INDPU'
 Per conservare gli ID originali è necessario utilizzare un progetto vuoto, oppure eliminare tutti i dati delle indagini puntuali e lineari prima di procedere all'importazione.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="990"/>
+        <location filename="../mzs_tools.py" line="1016"/>
         <source>Project update cancelled! Most of the plugin functionality will be disabled until the project is updated. It is highly recommended to update the project to avoid possible issues.</source>
         <translation>Aggiornamento del progetto annullato! La maggior parte delle funzionalità del plugin verranno disabilitate. E' fortemente consigliato procedere all'aggiornamento per evitare possibili problemi.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="995"/>
+        <location filename="../mzs_tools.py" line="1021"/>
         <source>Update project</source>
         <translation>Aggiorna progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="1012"/>
+        <location filename="../mzs_tools.py" line="1038"/>
         <source>Some issues have been found in the current MzS Tools project.
 
 It is suggested to use the &apos;Replace/repair layers&apos; function in the MzS Tools toolbar to try to solve the issues.</source>
@@ -3567,62 +5573,62 @@ It is suggested to use the &apos;Replace/repair layers&apos; function in the MzS
 Utilizzare gli strumenti per la gestione dei layer nella toolbar di MzS Tools per provare a risolverli.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="953"/>
+        <location filename="../mzs_tools.py" line="979"/>
         <source>The project will be updated from version</source>
         <translation>Il progetto verrà aggiornato dalla versione</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="954"/>
+        <location filename="../mzs_tools.py" line="980"/>
         <source>to version</source>
         <translation>alla versione</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="787"/>
+        <location filename="../mzs_tools.py" line="810"/>
         <source>Select backup directory</source>
         <translation>Seleziona la cartella in cui effettuare il backup</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="820"/>
+        <location filename="../mzs_tools.py" line="843"/>
         <source>Project backup created in:</source>
         <translation>Backup del progetto creato in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="775"/>
+        <location filename="../mzs_tools.py" line="798"/>
         <source>Error during database backup:</source>
         <translation>Errore durante il backup del database:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="1046"/>
+        <location filename="../mzs_tools.py" line="1072"/>
         <source>MzS Tools error</source>
         <translation>Errore di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="782"/>
+        <location filename="../mzs_tools.py" line="805"/>
         <source>Database backup created in:</source>
         <translation>Backup del database creato in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="798"/>
+        <location filename="../mzs_tools.py" line="821"/>
         <source>The backup directory cannot be the same as the project directory. Select a different directory.</source>
         <translation>Il percorso del backup non può essere lo stesso di quello del progetto. Seleziona una cartella differente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="804"/>
+        <location filename="../mzs_tools.py" line="827"/>
         <source>The selected directory seems to contain an MzS Tools project. Select a different directory.</source>
         <translation>La cartella selezionata sembra contenere un progetto di MzS Tools. Seleziona una cartella differente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="813"/>
+        <location filename="../mzs_tools.py" line="836"/>
         <source>Error during project backup:</source>
         <translation>Errore durante il backup del progetto:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="584"/>
+        <location filename="../mzs_tools.py" line="598"/>
         <source>Project created successfully in:</source>
         <translation>Progetto creato correttamente in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="372"/>
+        <location filename="../mzs_tools.py" line="385"/>
         <source>Additional Tools and Plugin Info</source>
         <translation>Strumenti Aggiuntivi e Informazioni sul Plugin</translation>
     </message>
@@ -3637,7 +5643,7 @@ Utilizzare gli strumenti per la gestione dei layer nella toolbar di MzS Tools pe
         <translation type="obsolete">Controlla ed installa le librerie Python richieste per l'accesso ai database Access</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="1060"/>
+        <location filename="../mzs_tools.py" line="1086"/>
         <source>Python dependencies for Access database support are missing.
 
 You can install them using the &apos;Manage Python Dependencies&apos; tool.
@@ -3654,12 +5660,12 @@ Nota: Dovrai anche installare Java JRE sul tuo sistema per abilitare l'accesso a
 Sei sicuro di voler procedere?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="1039"/>
+        <location filename="../mzs_tools.py" line="1065"/>
         <source>An error occurred during project update.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="1044"/>
+        <location filename="../mzs_tools.py" line="1070"/>
         <source>You can can find a backup of the project in: </source>
         <translation type="unfinished"></translation>
     </message>
@@ -3678,22 +5684,22 @@ Do you want to reinstall them anyway?</source>
 Vuoi reinstallarle comunque?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="386"/>
+        <location filename="../mzs_tools.py" line="399"/>
         <source>Check Plugin Dependencies</source>
         <translation>Controllo Dipendenze Plugin</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="386"/>
+        <location filename="../mzs_tools.py" line="399"/>
         <source>Check Python dependencies and Java JVM for Access database support</source>
         <translation>Controlla l'installazione delle librerie Python e della JVM per l'accesso ai database Access</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="845"/>
+        <location filename="../mzs_tools.py" line="868"/>
         <source>Python dependencies</source>
         <translation>Dipendenze Python</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="849"/>
+        <location filename="../mzs_tools.py" line="872"/>
         <source>Connection to Access test database successful</source>
         <translation>Connessione al database Access riuscita</translation>
     </message>
@@ -3713,12 +5719,12 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="869"/>
+        <location filename="../mzs_tools.py" line="892"/>
         <source>MzS Tools - Dependency Manager</source>
         <translation>MzS Tools - Manager Dipendenze</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="862"/>
+        <location filename="../mzs_tools.py" line="885"/>
         <source>All dependencies are installed and the connection to Access database is successful.
 
 </source>
@@ -3727,7 +5733,7 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="869"/>
+        <location filename="../mzs_tools.py" line="892"/>
         <source>Some dependencies are missing or the connection to Access database failed.
 
 </source>
@@ -3736,12 +5742,12 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="847"/>
+        <location filename="../mzs_tools.py" line="870"/>
         <source>Java JRE v. 11 or later</source>
         <translation>Java JRE v. 11 o successiva</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="855"/>
+        <location filename="../mzs_tools.py" line="878"/>
         <source>
 
 Java JRE (v. 11 or later) was not detected.
@@ -3756,69 +5762,79 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="202"/>
+        <location filename="../mzs_tools.py" line="204"/>
         <source>Merge MzS Tools projects</source>
         <translation>Unisci progetti MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="202"/>
+        <location filename="../mzs_tools.py" line="204"/>
         <source>Create a new multi-municipality MzS Tools project by merging existing projects</source>
         <translation>Crea un nuovo progetto MzS Tools multi-comunale unendo progetti esistenti</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="764"/>
+        <location filename="../mzs_tools.py" line="787"/>
         <source>This tool is not available for multi-municipality projects.</source>
         <translation>Questo strumento non è disponibile per i progetti multi-comunali.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="960"/>
+        <location filename="../mzs_tools.py" line="986"/>
         <source>Changes to be applied:</source>
         <translation>Modifiche da applicare:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="962"/>
+        <location filename="../mzs_tools.py" line="988"/>
         <source>  Project version &lt; 2.0.0 will be completely cleared and rebuilt!</source>
         <translation>  Il progetto con versione &lt; 2.0.0 verrà completamente svuotato e ricostruito!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="334"/>
+        <location filename="../mzs_tools.py" line="336"/>
         <source>Survey data dashboard</source>
         <translation>Cruscotto dati delle indagini</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="334"/>
+        <location filename="../mzs_tools.py" line="336"/>
         <source>Browse and edit sites, surveys and parameters, with survey log graphs</source>
         <translation>Consulta e modifica siti, indagini e parametri, con i log grafici delle indagini</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="355"/>
+        <location filename="../mzs_tools.py" line="368"/>
         <source>Project dashboard</source>
         <translation>Cruscotto del progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="355"/>
+        <location filename="../mzs_tools.py" line="368"/>
         <source>Project statistics, charts, deliverables status and Standard MS 4.2 compliance checks</source>
         <translation>Statistiche e grafici del progetto, stato degli elaborati e controlli di conformità agli Standard MS 4.2</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="293"/>
+        <location filename="../mzs_tools.py" line="295"/>
         <source>Clean polygon topology</source>
         <translation>Pulizia topologica dei poligoni</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="293"/>
+        <location filename="../mzs_tools.py" line="295"/>
         <source>Remove overlaps, small polygons and small gaps in the Stab, Instab and Geotec layers</source>
         <translation>Rimuove sovrapposizioni, poligoni piccoli e piccoli vuoti nei layer Stab, Instab e Geotec</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="344"/>
+        <location filename="../mzs_tools.py" line="346"/>
         <source>Survey report</source>
         <translation>Report indagini</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="344"/>
+        <location filename="../mzs_tools.py" line="346"/>
         <source>HTML report of the surveys of a type, SMS stratigraphic columns per Tipo_z, Vs profiles and NTC 2018 subsoil category</source>
         <translation>Report HTML delle indagini di un tipo, colonne stratigrafiche SMS per Tipo_z, profili di Vs e categoria di sottosuolo NTC 2018</translation>
+    </message>
+    <message>
+        <location filename="../mzs_tools.py" line="357"/>
+        <source>MS3 survey planning</source>
+        <translation>Pianificazione indagini MS3</translation>
+    </message>
+    <message>
+        <location filename="../mzs_tools.py" line="357"/>
+        <source>Control point analysis of the existing surveys and planning of the MS3 survey campaign (Porchia et al., 2026)</source>
+        <translation>Analisi a Punti di Controllo delle indagini esistenti e pianificazione della campagna di indagini MS3 (Porchia et al., 2026)</translation>
     </message>
 </context>
 <context>
@@ -5234,82 +7250,82 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>SurveyReportAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="694"/>
+        <location filename="../processing/algorithms.py" line="708"/>
         <source>Survey report (tables, charts and stratigraphic columns)</source>
         <translation>Report indagini (tabelle, grafici e colonne stratigrafiche)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="697"/>
+        <location filename="../processing/algorithms.py" line="711"/>
         <source>Surveys</source>
         <translation>Indagini</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="723"/>
+        <location filename="../processing/algorithms.py" line="737"/>
         <source>MzS Tools project file (progetto_MS.qgz)</source>
         <translation>File di progetto MzS Tools (progetto_MS.qgz)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="731"/>
+        <location filename="../processing/algorithms.py" line="745"/>
         <source>Survey type (tipo_ind)</source>
         <translation>Tipo di indagine (tipo_ind)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="734"/>
+        <location filename="../processing/algorithms.py" line="748"/>
         <source>Parameter code (empty = all the parameters)</source>
         <translation>Codice del parametro (vuoto = tutti i parametri)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="739"/>
+        <location filename="../processing/algorithms.py" line="753"/>
         <source>Common depth scale for all the charts</source>
         <translation>Scala di profondita' comune a tutti i grafici</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="744"/>
+        <location filename="../processing/algorithms.py" line="758"/>
         <source>Tolerance for identical stratigraphic columns (m)</source>
         <translation>Tolleranza per le colonne stratigrafiche identiche (m)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="754"/>
+        <location filename="../processing/algorithms.py" line="768"/>
         <source>Folder for the PDF and PNG drawings of the stratigraphic columns</source>
         <translation>Cartella per i disegni PDF e PNG delle colonne stratigrafiche</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="762"/>
+        <location filename="../processing/algorithms.py" line="776"/>
         <source>HTML report</source>
         <translation>Report HTML</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="765"/>
+        <location filename="../processing/algorithms.py" line="779"/>
         <source>Number of surveys</source>
         <translation>Numero di indagini</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="766"/>
+        <location filename="../processing/algorithms.py" line="780"/>
         <source>Number of anomalies</source>
         <translation>Numero di anomalie</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="772"/>
+        <location filename="../processing/algorithms.py" line="786"/>
         <source>Not an MzS Tools project (db/indagini.sqlite not found).</source>
         <translation>Non è un progetto MzS Tools (db/indagini.sqlite non trovato).</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="776"/>
+        <location filename="../processing/algorithms.py" line="790"/>
         <source>The project must be updated to the current MzS Tools version before creating the report: use the &apos;Update MzS Tools project&apos; algorithm.</source>
         <translation>Il progetto deve essere aggiornato alla versione corrente di MzS Tools prima di creare il report: usa l'algoritmo 'Aggiorna progetto MzS Tools'.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="800"/>
+        <location filename="../processing/algorithms.py" line="814"/>
         <source>Cannot connect to the project database.</source>
         <translation>Impossibile connettersi al database del progetto.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="811"/>
+        <location filename="../processing/algorithms.py" line="825"/>
         <source>{0} anomalies found in the surveys (see the &apos;Checks&apos; column of the report).</source>
         <translation>{0} anomalie trovate nelle indagini (vedi la colonna 'Controlli' del report).</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="703"/>
+        <location filename="../processing/algorithms.py" line="717"/>
         <source>Read the surveys of the chosen tipo_ind (point and linear) from the survey database of the project and export them to a web page report (.html) with filterable tables and charts.&lt;br&gt;Report sections: Data (one record per parameter value), Survey summary, Charts and, for lithologies, Identical columns (surveys with the same sequence of layers and contacts within the chosen tolerance, from 0 to 5 m) and Lithology legend. For tipo_ind = SMS the &apos;SMS per Tipo_z&apos; section groups the surveys by the Tipo_z of stab_l1 and flags the surplus ones (only one SMS must remain for each Tipo_z: the one reaching the bedrock is kept and, if equal, the deepest one). The NTC 2018 section reports the equivalent shear wave velocity Vs,eq and the subsoil category of each Tipo_z: the E category applies when Vs,eq &lt; 360 m/s and the bedrock (Vs &gt;= 800 m/s) is within 30 m.&lt;br&gt;The chart depends on the data: lithology (parameter L) = coloured stratigraphic column; numeric parameters with depth (e.g. VS, SPT) = stepped value/depth profile; values without depth (e.g. FR of HVSR) = bars per survey. The &apos;Checks&apos; column reports gaps, overlaps and inconsistencies.&lt;br&gt;If a folder is chosen, the drawing of each stratigraphic column (with colours, patterns, Tipo_z and wavy base) is also saved as a vector PDF and a PNG (sms_stratigrafia_mops_NNNN.pdf/.png, with NNNN = Tipo_z: one file per Tipo_z, for the SMS to keep).&lt;br&gt;The database is opened read-only.</source>
         <translation>Legge le indagini del tipo_ind scelto (puntuali e lineari) dal database delle indagini del progetto e le esporta in un report in formato pagina web (.html), con tabelle filtrabili e grafici.&lt;br&gt;Sezioni del report: Dati (un record per valore di parametro), Riepilogo indagini, Grafici e, per le litologie, Colonne identiche (indagini con la stessa sequenza di strati e contatti entro la tolleranza scelta, da 0 a 5 m) e Legenda litologie. Per tipo_ind = SMS la sezione 'SMS per Tipo_z' raggruppa le indagini per Tipo_z di stab_l1 e indica quelle in eccesso (deve restare un solo SMS per Tipo_z: si mantiene quello che intercetta il substrato e, a parità, il più profondo). La sezione NTC 2018 riporta la velocità equivalente delle onde di taglio Vs,eq e la categoria di sottosuolo di ogni Tipo_z: la categoria E si applica quando Vs,eq &lt; 360 m/s e il substrato (Vs &gt;= 800 m/s) è entro 30 m.&lt;br&gt;Il grafico dipende dal dato: litologia (parametro L) = colonna stratigrafica colorata; parametri numerici con profondità (es. VS, SPT) = profilo a gradini valore/profondità; valori senza profondità (es. FR di HVSR) = barre per indagine. La colonna 'Controlli' segnala lacune, sovrapposizioni e incoerenze.&lt;br&gt;Se si indica una cartella, il disegno di ogni colonna stratigrafica (con colori, retini, Tipo_z e base ondulata) viene salvato anche in un PDF vettoriale e in un PNG (sms_stratigrafia_mops_NNNN.pdf/.png, con NNNN = Tipo_z: un file per Tipo_z, per l'SMS da mantenere).&lt;br&gt;Il database viene aperto in sola lettura.</translation>
     </message>
@@ -5693,42 +7709,42 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>UpdateProjectAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="156"/>
+        <location filename="../processing/algorithms.py" line="170"/>
         <source>Update MzS Tools project</source>
         <translation>Aggiorna progetto MzS Tools</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="159"/>
+        <location filename="../processing/algorithms.py" line="173"/>
         <source>Update a MzS Tools project (progetto_MS.qgz) to the current plugin version. Use batch mode to update several projects.</source>
         <translation>Aggiorna un progetto MzS Tools (progetto_MS.qgz) alla versione corrente del plugin. Usa la modalità batch per aggiornare più progetti.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="169"/>
+        <location filename="../processing/algorithms.py" line="183"/>
         <source>MzS Tools project file (progetto_MS.qgz)</source>
         <translation>File del progetto MzS Tools (progetto_MS.qgz)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="178"/>
+        <location filename="../processing/algorithms.py" line="192"/>
         <source>Update status</source>
         <translation>Stato dell'aggiornamento</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="179"/>
+        <location filename="../processing/algorithms.py" line="193"/>
         <source>Project version before the update</source>
         <translation>Versione del progetto prima dell'aggiornamento</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="180"/>
+        <location filename="../processing/algorithms.py" line="194"/>
         <source>Project version after the update</source>
         <translation>Versione del progetto dopo l'aggiornamento</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="181"/>
+        <location filename="../processing/algorithms.py" line="195"/>
         <source>Backup folder</source>
         <translation>Cartella di backup</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="182"/>
+        <location filename="../processing/algorithms.py" line="196"/>
         <source>Project folder</source>
         <translation type="unfinished">Cartella progetto</translation>
     </message>
@@ -5736,57 +7752,57 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>UpdateProjectsInFolderAlgorithm</name>
     <message>
-        <location filename="../processing/algorithms.py" line="209"/>
+        <location filename="../processing/algorithms.py" line="223"/>
         <source>Update MzS Tools projects in folder</source>
         <translation>Aggiorna i progetti MzS Tools di una cartella</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="212"/>
+        <location filename="../processing/algorithms.py" line="226"/>
         <source>Recursively scan a folder for MzS Tools projects and update each of them to the current plugin version. Backup folders created by previous updates are ignored.</source>
         <translation>Cerca ricorsivamente i progetti MzS Tools in una cartella e aggiorna ciascuno di essi alla versione corrente del plugin. Le cartelle di backup create dagli aggiornamenti precedenti vengono ignorate.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="222"/>
+        <location filename="../processing/algorithms.py" line="236"/>
         <source>Root folder to scan for MzS Tools projects</source>
         <translation>Cartella principale in cui cercare i progetti MzS Tools</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="230"/>
+        <location filename="../processing/algorithms.py" line="244"/>
         <source>Updated projects</source>
         <translation>Progetti aggiornati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="231"/>
+        <location filename="../processing/algorithms.py" line="245"/>
         <source>Projects already up to date</source>
         <translation>Progetti già aggiornati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="232"/>
+        <location filename="../processing/algorithms.py" line="246"/>
         <source>Skipped projects</source>
         <translation>Progetti saltati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="233"/>
+        <location filename="../processing/algorithms.py" line="247"/>
         <source>Failed projects</source>
         <translation>Progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="234"/>
+        <location filename="../processing/algorithms.py" line="248"/>
         <source>Failed project files</source>
         <translation>File dei progetti non riusciti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="247"/>
+        <location filename="../processing/algorithms.py" line="261"/>
         <source>No MzS Tools projects found.</source>
         <translation>Nessun progetto MzS Tools trovato.</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="267"/>
+        <location filename="../processing/algorithms.py" line="281"/>
         <source>Updated: {0}, already up to date: {1}, skipped: {2}, failed: {3}</source>
         <translation>Aggiornati: {0}, già aggiornati: {1}, saltati: {2}, non riusciti: {3}</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="235"/>
+        <location filename="../processing/algorithms.py" line="249"/>
         <source>Scanned folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5794,17 +7810,17 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>_MzSProjectUpdateAlgorithmBase</name>
     <message>
-        <location filename="../processing/algorithms.py" line="131"/>
+        <location filename="../processing/algorithms.py" line="145"/>
         <source>Project management</source>
         <translation>Gestione progetti</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="137"/>
+        <location filename="../processing/algorithms.py" line="151"/>
         <source>Create a backup copy of the project before updating</source>
         <translation>Crea una copia di backup del progetto prima dell'aggiornamento</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="144"/>
+        <location filename="../processing/algorithms.py" line="158"/>
         <source>Before updating, a backup folder named &lt;project&gt;_backup_v&lt;version&gt;_&lt;timestamp&gt; is created next to each project. Projects older than 2.0.0 are skipped and must be updated by opening them in QGIS. The project currently open in QGIS is skipped.</source>
         <translation>Prima dell'aggiornamento, accanto a ciascun progetto viene creata una cartella di backup denominata &lt;progetto&gt;_backup_v&lt;versione&gt;_&lt;data_ora&gt;. I progetti con versione precedente alla 2.0.0 vengono saltati e devono essere aggiornati aprendoli in QGIS. Il progetto attualmente aperto in QGIS viene saltato.</translation>
     </message>
@@ -5812,22 +7828,22 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>_StandardProjectExportAlgorithmBase</name>
     <message>
-        <location filename="../processing/algorithms.py" line="510"/>
+        <location filename="../processing/algorithms.py" line="524"/>
         <source>Standard project export</source>
         <translation>Esportazione in progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="516"/>
+        <location filename="../processing/algorithms.py" line="530"/>
         <source>Output folder for the exported standard projects</source>
         <translation>Cartella di output per i progetti standard esportati</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="517"/>
+        <location filename="../processing/algorithms.py" line="531"/>
         <source>Survey data output format</source>
         <translation>Formato di output dei dati delle indagini</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="534"/>
+        <location filename="../processing/algorithms.py" line="548"/>
         <source>The project is exported in a folder named &lt;ISTAT code&gt;_&lt;Comune&gt;_S42_Shapefile inside the output folder (a timestamp is appended if the folder already exists), with the shapefiles, the CdI_Tabelle survey database and the attachments required by the SM Standards. Projects that must be updated to the current MzS Tools version are skipped. Exporting survey data to the Access database (CdI_Tabelle.mdb) requires Java and the MzS Tools Python dependencies. The export log is saved in the Allegati/log folder of each project.</source>
         <translation>Il progetto viene esportato in una cartella denominata &lt;codice ISTAT&gt;_&lt;Comune&gt;_S42_Shapefile all'interno della cartella di output (se la cartella esiste già viene aggiunta data e ora al nome), con gli shapefile, il database delle indagini CdI_Tabelle e gli allegati richiesti dagli Standard MS. I progetti che devono essere aggiornati alla versione corrente di MzS Tools vengono saltati. L'esportazione dei dati delle indagini nel database Access (CdI_Tabelle.mdb) richiede Java e le dipendenze Python di MzS Tools. Il log dell'esportazione viene salvato nella cartella Allegati/log di ciascun progetto.</translation>
     </message>
@@ -5835,42 +7851,42 @@ Consulta il manuale del plugin per ulteriori informazioni.
 <context>
     <name>_StandardProjectImportAlgorithmBase</name>
     <message>
-        <location filename="../processing/algorithms.py" line="288"/>
+        <location filename="../processing/algorithms.py" line="302"/>
         <source>Standard project import</source>
         <translation>Importazione da progetto standard</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="294"/>
+        <location filename="../processing/algorithms.py" line="308"/>
         <source>Output folder for the new MzS Tools projects</source>
         <translation>Cartella di output per i nuovi progetti MzS Tools</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="295"/>
+        <location filename="../processing/algorithms.py" line="309"/>
         <source>Survey data source</source>
         <translation>Fonte dei dati delle indagini</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="295"/>
+        <location filename="../processing/algorithms.py" line="309"/>
         <source>Auto (SQLite, then Access, then CSV)</source>
         <translation>Automatica (SQLite, poi Access, poi CSV)</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="308"/>
+        <location filename="../processing/algorithms.py" line="322"/>
         <source>Access database password</source>
         <translation>Password del database Access</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="313"/>
+        <location filename="../processing/algorithms.py" line="327"/>
         <source>Study author</source>
         <translation>Autore dello studio</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="316"/>
+        <location filename="../processing/algorithms.py" line="330"/>
         <source>Author email</source>
         <translation>Email dell'autore</translation>
     </message>
     <message>
-        <location filename="../processing/algorithms.py" line="329"/>
+        <location filename="../processing/algorithms.py" line="343"/>
         <source>The new project is named &lt;ISTAT code&gt;_&lt;Comune&gt;: if a folder with that name already exists in the output folder, the standard project is skipped. All the shapefiles and survey sites found are imported. Importing survey data from the Access database (CdI_Tabelle.mdb) requires Java and the MzS Tools Python dependencies. If the data import fails, the created project is kept and the import log is saved in its Allegati/log folder.</source>
         <translation>Il nuovo progetto viene denominato &lt;codice ISTAT&gt;_&lt;Comune&gt;: se nella cartella di output esiste già una cartella con questo nome, il progetto standard viene saltato. Vengono importati tutti gli shapefile e i siti di indagine trovati. L'importazione dei dati delle indagini dal database Access (CdI_Tabelle.mdb) richiede Java e le dipendenze Python di MzS Tools. Se l'importazione dei dati non riesce, il progetto creato viene mantenuto e il log dell'importazione viene salvato nella sua cartella Allegati/log.</translation>
     </message>

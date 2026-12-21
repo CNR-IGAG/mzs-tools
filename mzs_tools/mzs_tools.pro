@@ -1,5 +1,11 @@
 SOURCES = mzs_tools.py \
           core/mzs_project_manager.py \
+          core/ms3_planning/html_report.py \
+          core/ms3_planning/model.py \
+          core/ms3_planning/planning.py \
+          core/ms3_planning/project_layers.py \
+          core/ms3_planning/reader.py \
+          core/ms3_planning/writer.py \
           core/polygon_cleaner.py \
           core/survey_report/column_renderer.py \
           core/survey_report/html_writer.py \
@@ -14,11 +20,13 @@ SOURCES = mzs_tools.py \
           gui/dlg_load_ogc_services.py \
           gui/dlg_manage_attachments.py \
           gui/dlg_metadata_edit.py \
+          gui/dlg_ms3_planning.py \
           gui/dlg_merge_projects.py \
           gui/dlg_settings.py \
           gui/dlg_survey_report.py \
           gui/dock_survey_dashboard.py \
           gui/dock_project_dashboard.py \
+          gui/ms3_planning_figures.py \
           gui/project_dashboard/charts.py \
           gui/project_dashboard/checks.py \
           gui/project_dashboard/geometry_checks.py \
@@ -42,6 +50,7 @@ SOURCES = mzs_tools.py \
           tasks/export_data_task_manager.py \
           tasks/merge_projects_task.py \
           tasks/merge_projects_task_manager.py \
+          tasks/ms3_planning_task.py \
           tasks/standard_project.py \
           processing/algorithms.py \
           processing/feedback_log.py \
@@ -59,6 +68,7 @@ FORMS = gui/dlg_clean_polygons.ui \
         gui/dlg_load_ogc_services.ui \
         gui/dlg_manage_attachments.ui \
         gui/dlg_metadata_edit.ui \
+        gui/dlg_ms3_planning.ui \
         gui/dlg_merge_projects.ui \
         gui/dlg_settings.ui \
         gui/dlg_survey_report.ui \

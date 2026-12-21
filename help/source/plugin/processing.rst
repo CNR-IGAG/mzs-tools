@@ -9,7 +9,7 @@ strumenti del plugin come algoritmi del framework Processing di QGIS.
 Il provider contiene un gruppo iniziale di algoritmi pensati soprattutto per la **gestione di più progetti**:
 aggiornamento, creazione da progetti standard ed esportazione nella struttura standard di molti progetti in un'unica
 operazione, **senza doverli aprire in QGIS**, un algoritmo per la **pulizia topologica** di layer poligonali e un
-algoritmo per il **report delle indagini**. Altri strumenti di elaborazione verranno aggiunti al provider nelle
+algoritmo per il **report delle indagini** e un algoritmo per la **pianificazione delle indagini MS3**. Altri strumenti di elaborazione verranno aggiunti al provider nelle
 prossime versioni del plugin.
 
 Gli algoritmi si trovano nel pannello **Strumenti di Processing** (menu **Processing → Strumenti**), nel gruppo
@@ -31,7 +31,7 @@ Gli algoritmi si trovano nel pannello **Strumenti di Processing** (menu **Proces
    * - Geometrie
      - *Pulizia topologica dei poligoni*
    * - Indagini
-     - *Report indagini (tabelle, grafici e colonne stratigrafiche)*
+     - *Report indagini (tabelle, grafici e colonne stratigrafiche)*, *Pianificazione indagini MS3 (punti di controllo)*
 
 .. image:: ../img/processing_provider.png
     :align: center
@@ -159,6 +159,32 @@ report di più tipi di indagine o di più progetti in un'unica operazione.
 
 Oltre al report, l'algoritmo restituisce il numero di indagini e il numero di anomalie rilevate nei dati (vedi:
 :ref:`report-indagini`).
+
+.. _processing-pianificazione-ms3:
+
+Pianificazione indagini MS3 con Processing
+""""""""""""""""""""""""""""""""""""""""""
+
+L'algoritmo *Pianificazione indagini MS3 (punti di controllo)* (gruppo *Indagini*) esegue la stessa elaborazione dello
+strumento :ref:`pianificazione-ms3`, a partire dal file di un progetto MzS Tools (``progetto_MS.qgz``) che non deve
+essere aperto in QGIS, e può quindi essere utilizzato anche in **modalità batch**.
+
+- L'**Area di studio MS3** è un qualsiasi layer poligonale, anche con un sistema di riferimento diverso da quello del
+  database, che deve essere proiettato (passi e raggi sono in metri).
+- I **tipi di indagine** dei PC Tipo 1 e Tipo 2 si indicano con i codici ``tipo_ind`` separati da virgola o spazio (ad
+  esempio ``S,SS,SC,DH,MASW`` e ``HVSR``); il **tipo per colorare le zone** può essere un codice oppure ``TOT`` per il
+  conteggio totale.
+- Le altre opzioni (zone di Livello 1 o 2-3, passi delle maglie, PC Tipo 3, PC e indagini in zona instabile, filtro e
+  gestione della qualità, raggio e tolleranza) corrispondono a quelle della finestra dello strumento.
+- Il **GeoPackage** dei risultati è sempre scritto con gli stili salvati nel database; il **report HTML** e i file
+  **CSV** sono facoltativi. Se il GeoPackage esiste già, le sue tabelle del plugin vengono sostituite; nell'interfaccia
+  di QGIS i layer già caricati dallo stesso file vengono prima rimossi dal progetto aperto. L'algoritmo non carica i
+  risultati nel progetto.
+- Il progetto deve essere aggiornato alla versione corrente di MzS Tools: è possibile aggiornarlo in precedenza con gli
+  algoritmi di aggiornamento.
+
+Oltre ai file, l'algoritmo restituisce il numero di PC associati di Tipo 1 e di Tipo 2 e quanti di essi sono rimasti
+senza indagini.
 
 Modelli e qgis_process
 """"""""""""""""""""""

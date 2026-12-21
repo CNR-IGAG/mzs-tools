@@ -49,6 +49,9 @@ Gli strumenti richiamabili tramite la toolbar sono:
 .. |ico12| image:: ../img/ico_survey_report.png
   :height: 25
 
+.. |ico13| image:: ../img/ico_ms3_planning.png
+  :height: 25
+
 |ico1| **Strumenti per la gestione del progetto**: Questo menu contiene gli strumenti per la creazione di un nuovo
 progetto, per l'apertura di un progetto esistente, strumenti di gestione dei backup e degli allegati e per la modifica
 dei metadati del progetto.
@@ -65,6 +68,9 @@ con il log grafico delle indagini → :ref:`cruscotto-indagini`
 |ico12| **Report indagini**: crea un report HTML con le indagini di un tipo, le colonne stratigrafiche SMS per Tipo_z,
 i profili di Vs con la categoria di sottosuolo NTC 2018 e i disegni PDF e PNG delle colonne stratigrafiche →
 :ref:`report-indagini`
+
+|ico13| **Pianificazione indagini MS3**: individua le lacune del database delle indagini con la rete di Punti di
+Controllo e crea un GeoPackage con i conteggi per PC e per zona e un report HTML → :ref:`pianificazione-ms3`
 
 |ico11| **Cruscotto del progetto** (sperimentale): apre un pannello con le statistiche del progetto, l'avanzamento
 degli elaborati e i controlli di conformità agli Standard MS → :ref:`cruscotto-progetto`

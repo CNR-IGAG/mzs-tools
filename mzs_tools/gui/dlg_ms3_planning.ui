@@ -1,0 +1,1010 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DlgMS3Planning</class>
+ <widget class="QDialog" name="DlgMS3Planning">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1180</width><height>780</height></rect></property>
+  <property name="windowTitle">
+   <string>MS3 survey planning</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QTabWidget" name="tabs">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="tab_data">
+      <attribute name="title">
+       <string>1 · Data</string>
+      </attribute>
+      <layout class="QHBoxLayout" name="hl_data">
+       <item>
+        <widget class="QWidget" name="w_data">
+         <layout class="QVBoxLayout" name="vl_w_data">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_db_info">
+            <property name="text">
+             <string/>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grp_content">
+            <property name="title">
+             <string>Content</string>
+            </property>
+            <layout class="QGridLayout" name="grid_cards">
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grp_area">
+            <property name="title">
+             <string>MS3 study area (layer external to indagini.sqlite)</string>
+            </property>
+            <layout class="QFormLayout" name="form_area">
+             <item row="0" column="0">
+              <widget class="QLabel" name="lbl_form_form_area_0">
+               <property name="text">
+                <string>Layer:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <layout class="QHBoxLayout" name="hl_area">
+               <item>
+                <widget class="QgsMapLayerComboBox" name="cmb_area">
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btn_area_file">
+                 <property name="text">
+                  <string>Open file…</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="lbl_form_form_area_1">
+               <property name="text">
+                <string>Area:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QLabel" name="lbl_area">
+               <property name="text">
+                <string>–</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="lbl_form_form_area_2">
+               <property name="text">
+                <string>Zones to use:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QComboBox" name="cmb_zone_level">
+               <item>
+                <property name="text">
+                 <string>Level 1 – stab_l1 / instab_l1</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Level 2-3 – stab_l23 / instab_l23</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_warnings">
+            <property name="text">
+             <string/>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer_data">
+            <property name="orientation">
+             <enum>Qt::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size><width>20</width><height>20</height></size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_pc">
+      <attribute name="title">
+       <string>2 · Control points</string>
+      </attribute>
+      <layout class="QHBoxLayout" name="hl_pc">
+       <item>
+        <widget class="QWidget" name="w_pc">
+         <layout class="QVBoxLayout" name="vl_w_pc">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_pc_title">
+            <property name="text">
+             <string>Control point network</string>
+            </property>
+            <property name="styleSheet">
+             <string>font-weight:bold;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grp_grid">
+            <property name="title">
+             <string>Regular grids over the study area</string>
+            </property>
+            <layout class="QFormLayout" name="form_grid">
+             <item row="0" column="0">
+              <widget class="QLabel" name="lbl_form_form_grid_0">
+               <property name="text">
+                <string>Type 1 PC step (boreholes, DH, MASW…):</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QDoubleSpinBox" name="spin_cell1">
+               <property name="suffix">
+                <string> m</string>
+               </property>
+               <property name="decimals">
+                <number>0</number>
+               </property>
+               <property name="minimum">
+                <double>50</double>
+               </property>
+               <property name="maximum">
+                <double>10000</double>
+               </property>
+               <property name="singleStep">
+                <double>50</double>
+               </property>
+               <property name="value">
+                <double>1000</double>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="lbl_form_form_grid_1">
+               <property name="text">
+                <string>Type 2 PC step (HVSR):</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QDoubleSpinBox" name="spin_cell2">
+               <property name="suffix">
+                <string> m</string>
+               </property>
+               <property name="decimals">
+                <number>0</number>
+               </property>
+               <property name="minimum">
+                <double>25</double>
+               </property>
+               <property name="maximum">
+                <double>10000</double>
+               </property>
+               <property name="singleStep">
+                <double>25</double>
+               </property>
+               <property name="value">
+                <double>500</double>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="lbl_form_form_grid_2">
+               <property name="text">
+                <string>Estimated grid PCs:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QLabel" name="lbl_pc_estimate">
+               <property name="text">
+                <string>–</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grp_type3">
+            <property name="title">
+             <string>Unstable zones and type 3 PCs</string>
+            </property>
+            <layout class="QVBoxLayout" name="vl_type3">
+             <item>
+              <widget class="QCheckBox" name="chk_pc_instab">
+               <property name="text">
+                <string>Build PCs in unstable zones too</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lbl_note_instab">
+               <property name="text">
+                <string>Off: PCs falling in an unstable zone are removed and type 3 PCs are created only for the MOPS. On: PCs in an unstable zone get Tipo_i and type 3 PCs cover the unstable zones too.</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+               <property name="styleSheet">
+                <string>color:#555;</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="chk_type3">
+               <property name="text">
+                <string>Add a type 3 PC in every zone without a grid PC</string>
+               </property>
+               <property name="checked">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_note_grid">
+            <property name="text">
+             <string>Choose the step according to the extent of the area and its geological complexity: small or very heterogeneous areas need denser grids. The search radius (tab 4) follows the step.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="styleSheet">
+             <string>color:#555;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer_pc">
+            <property name="orientation">
+             <enum>Qt::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size><width>20</width><height>20</height></size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_types">
+      <attribute name="title">
+       <string>3 · Survey types</string>
+      </attribute>
+      <layout class="QHBoxLayout" name="hl_types">
+       <item>
+        <widget class="QWidget" name="w_types">
+         <layout class="QVBoxLayout" name="vl_w_types">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_types_title">
+            <property name="text">
+             <string>Survey types in the database</string>
+            </property>
+            <property name="styleSheet">
+             <string>font-weight:bold;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_types_note">
+            <property name="text">
+             <string>Check which PC family each type is associated with; an unchecked type is ignored. Quality = attend_mis (worst class among the parameters of the survey).</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="styleSheet">
+             <string>color:#555;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="table_types">
+            <property name="alternatingRowColors">
+             <bool>true</bool>
+            </property>
+            <property name="selectionMode">
+             <enum>QAbstractItemView::NoSelection</enum>
+            </property>
+            <attribute name="verticalHeaderVisible">
+             <bool>false</bool>
+            </attribute>
+            <column>
+             <property name="text">
+              <string>PC 1</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>PC 2</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Code</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Description</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Fam.</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>N.</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>High</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Med./Low</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>n.a.</string>
+             </property>
+            </column>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="hl_types_buttons">
+            <item>
+             <widget class="QCheckBox" name="chk_all_standard_types">
+              <property name="text">
+               <string>Also show the Standard types not present</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="spacer_types_buttons">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size><width>40</width><height>20</height></size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_default_types">
+              <property name="text">
+               <string>Defaults (Quick Guide)</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_criteria">
+      <attribute name="title">
+       <string>4 · Criteria</string>
+      </attribute>
+      <layout class="QHBoxLayout" name="hl_criteria">
+       <item>
+        <widget class="QWidget" name="w_criteria">
+         <layout class="QVBoxLayout" name="vl_w_criteria">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_criteria_title">
+            <property name="text">
+             <string>Survey → PC association criteria</string>
+            </property>
+            <property name="styleSheet">
+             <string>font-weight:bold;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grp_quality">
+            <property name="title">
+             <string>Quality (attend_mis)</string>
+            </property>
+            <layout class="QFormLayout" name="form_quality">
+             <item row="0" column="0" colspan="2">
+              <layout class="QHBoxLayout" name="hl_quality">
+               <item>
+                <widget class="QCheckBox" name="chk_filter_quality">
+                 <property name="text">
+                  <string>Use only surveys with quality at least:</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="cmb_min_quality">
+                 <item>
+                  <property name="text">
+                   <string>1 – High</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>2 – Medium</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>3 – Low</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_quality">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size><width>40</width><height>20</height></size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="lbl_form_form_quality_1">
+               <property name="text">
+                <string>Surveys without attend_mis:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QComboBox" name="cmb_missing_quality">
+               <item>
+                <property name="text">
+                 <string>as Low (3)</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>as Medium (2)</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>as High (1)</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>always exclude</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item row="2" column="0" colspan="2">
+              <widget class="QLabel" name="lbl_missing_quality">
+               <property name="text">
+                <string/>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grp_radius">
+            <property name="title">
+             <string>Search radius around each PC</string>
+            </property>
+            <layout class="QFormLayout" name="form_radius">
+             <item row="0" column="0">
+              <widget class="QLabel" name="lbl_form_form_radius_0">
+               <property name="text">
+                <string>Radius:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <layout class="QHBoxLayout" name="hl_radius">
+               <item>
+                <widget class="QRadioButton" name="rb_diagonal">
+                 <property name="text">
+                  <string>half the cell diagonal</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QRadioButton" name="rb_half_side">
+                 <property name="text">
+                  <string>half the side</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_radius">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size><width>40</width><height>20</height></size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="lbl_form_form_radius_1">
+               <property name="text">
+                <string>Tolerance:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QDoubleSpinBox" name="spin_tolerance">
+               <property name="suffix">
+                <string> ×</string>
+               </property>
+               <property name="decimals">
+                <number>2</number>
+               </property>
+               <property name="minimum">
+                <double>1.0</double>
+               </property>
+               <property name="maximum">
+                <double>2.0</double>
+               </property>
+               <property name="singleStep">
+                <double>0.01</double>
+               </property>
+               <property name="value">
+                <double>1.05</double>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="lbl_form_form_radius_2">
+               <property name="text">
+                <string>Effective radius:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QLabel" name="lbl_radius">
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grp_coherence">
+            <property name="title">
+             <string>Geological coherence</string>
+            </property>
+            <layout class="QVBoxLayout" name="vl_coherence">
+             <item>
+              <widget class="QCheckBox" name="chk_surveys_instab">
+               <property name="text">
+                <string>Also consider surveys in unstable zones</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lbl_note_coherence">
+               <property name="text">
+                <string>A survey counts for a PC only if it falls in the same type of zone (same Tipo_z, or same Tipo_i). PCs outside any zone have no constraints.</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+               <property name="styleSheet">
+                <string>color:#555;</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer_criteria">
+            <property name="orientation">
+             <enum>Qt::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size><width>20</width><height>20</height></size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_output">
+      <attribute name="title">
+       <string>5 · Output</string>
+      </attribute>
+      <layout class="QHBoxLayout" name="hl_output">
+       <item>
+        <widget class="QWidget" name="w_output">
+         <layout class="QVBoxLayout" name="vl_w_output">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_output_title">
+            <property name="text">
+             <string>Results in a single GeoPackage</string>
+            </property>
+            <property name="styleSheet">
+             <string>font-weight:bold;</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QFormLayout" name="form_output">
+            <item row="0" column="0">
+             <widget class="QLabel" name="lbl_form_form_output_0">
+              <property name="text">
+               <string>GeoPackage:</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QgsFileWidget" name="file_gpkg">
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="lbl_form_form_output_1">
+              <property name="text">
+               <string>Type used to color the zones:</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QComboBox" name="cmb_reference_type">
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grp_tables">
+            <property name="title">
+             <string>Tables written</string>
+            </property>
+            <layout class="QVBoxLayout" name="vl_tables">
+             <item>
+              <widget class="QListWidget" name="list_tables">
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="chk_save_styles">
+            <property name="text">
+             <string>Save in the GeoPackage one style for each type (nS, nDH, nHVSR…)</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="chk_csv">
+            <property name="text">
+             <string>Also export the reports as CSV next to the GeoPackage</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="chk_load">
+            <property name="text">
+             <string>Load the results into the project, in the group “MS3 – &lt;municipality&gt;”</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="chk_report">
+            <property name="text">
+             <string>Create the HTML report of the steps (tables, charts and maps)</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="chk_open_report">
+            <property name="text">
+             <string>Open the report in the browser when finished</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_note_output">
+            <property name="text">
+             <string>The GeoPackage also holds the ms3_parametri table with the parameters used, the plugin version and the date.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="styleSheet">
+             <string>color:#555;</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_run">
+      <attribute name="title">
+       <string>6 · Run</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_run">
+       <item>
+        <widget class="QLabel" name="lbl_run_title">
+         <property name="text">
+          <string>Run</string>
+         </property>
+         <property name="styleSheet">
+          <string>font-weight:bold;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QProgressBar" name="progress_bar">
+         <property name="value">
+          <number>0</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPlainTextEdit" name="txt_log">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+         <property name="placeholderText">
+          <string>The processing log will appear here.</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="hl_run_buttons">
+         <item>
+          <widget class="QPushButton" name="btn_stop">
+           <property name="text">
+            <string>■  Stop</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spacer_run">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size><width>40</width><height>20</height></size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_open_report">
+           <property name="text">
+            <string>Open report</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_open_folder">
+           <property name="text">
+            <string>Open results folder</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_info">
+      <attribute name="title">
+       <string>Info</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_info">
+       <item>
+        <widget class="QTextBrowser" name="txt_info">
+         <property name="openExternalLinks">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="hl_bottom">
+     <item>
+      <widget class="QPushButton" name="btn_load_params">
+       <property name="text">
+        <string>Load parameters…</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_save_params">
+       <property name="text">
+        <string>Save parameters…</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_reset_params">
+       <property name="text">
+        <string>Reset to defaults</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="spacer_bottom">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size><width>40</width><height>20</height></size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_run">
+       <property name="font">
+        <font>
+         <bold>true</bold>
+        </font>
+       </property>
+       <property name="text">
+        <string>▶  Run</string>
+       </property>
+       <property name="default">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDialogButtonBox" name="button_box">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="standardButtons">
+        <set>QDialogButtonBox::Close</set>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget><class>QgsFileWidget</class><extends>QWidget</extends><header>qgsfilewidget.h</header></customwidget>
+  <customwidget><class>QgsMapLayerComboBox</class><extends>QComboBox</extends><header>qgsmaplayercombobox.h</header></customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

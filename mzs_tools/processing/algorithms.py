@@ -30,6 +30,7 @@ from qgis.core import (
     QgsProcessing,
     QgsProcessingAlgorithm,
     QgsProcessingException,
+    QgsProcessingOutputFile,
     QgsProcessingOutputFolder,
     QgsProcessingOutputNumber,
     QgsProcessingOutputString,
@@ -48,6 +49,19 @@ from qgis.PyQt.QtCore import QCoreApplication
 
 from ..__about__ import __base_version__
 from ..core.db_manager import DatabaseManager
+from ..core.ms3_planning.model import (
+    TOTAL_REFERENCE,
+    PlanningArea,
+    PlanningCanceled,
+    PlanningError,
+    PlanningOutputOptions,
+    PlanningParams,
+    parse_types,
+    union_area,
+)
+from ..core.ms3_planning.planning import run_planning
+from ..core.ms3_planning.project_layers import remove_gpkg_layers, style_and_save
+from ..core.ms3_planning.reader import read_crs
 from ..core.polygon_cleaner import (
     CleanerCanceled,
     CleanerError,
@@ -820,6 +834,253 @@ class SurveyReportAlgorithm(_MzSToolsAlgorithmBase):
             "COLUMNS_FOLDER": str(columns_folder) if columns_folder else "",
             "SURVEYS": result.surveys,
             "ANOMALIES": result.anomalies,
+        }
+
+
+class MS3SurveyPlanningAlgorithm(_MzSToolsAlgorithmBase):
+    ZONE_LEVELS = ("l1", "l23")
+    MISSING_QUALITY_VALUES = (3, 2, 1, None)
+
+    def name(self):
+        return "ms3_survey_planning"
+
+    def displayName(self):
+        return self.tr("MS3 survey planning (control points)")
+
+    def group(self):
+        return self.tr("Surveys")
+
+    def groupId(self):
+        return "surveys"
+
+    def shortHelpString(self):
+        return self.tr(
+            "Analyse the existing surveys of the project and locate the gaps for the Level 3 Seismic Microzonation "
+            "(MS3) investigation campaign, with the Control Point (CP) approach of Porchia et al. (2026).<br>"
+            "Module 1 completes the point and linear surveys with quality (worst attend_mis) and zone (stable, "
+            "unstable or none). Module 2 builds the CP network on the MS3 study area: type 1 and type 2 grids "
+            "(cell sizes in the units of the project CRS, which must be projected) and, optionally, a type 3 CP in "
+            "each zone polygon without grid CPs. Module 3 associates to each CP the surveys of the chosen types "
+            "within the search radius, of the same zone type and of sufficient quality. Module 4 summarizes the "
+            "counts for each zone (MOPS and unstable zones).<br>"
+            "The results are written to a GeoPackage (CP, associated CP, completed surveys, zone reports, "
+            "ms3_parametri table and one style for each count field), optionally to CSV files and to an HTML report "
+            "next to the GeoPackage. If the algorithm runs in the QGIS interface with the project open, the "
+            "layers of the GeoPackage already loaded are removed from the project before it is rewritten.<br>"
+            "The survey database is opened read-only.<br>"
+            "Algorithms: Porchia, A., D'Agostino, A., Tortorici, G., Peronace, E., Ortolano, G., Catalano, S. "
+            "(2026), Python modules for GIS-based planning of Level 3 Seismic Microzonation investigation "
+            "campaigns, https://doi.org/10.5281/zenodo.18214590"
+        )
+
+    def initAlgorithm(self, config=None):
+        self.addParameter(
+            QgsProcessingParameterFile(
+                "INPUT",
+                self.tr("MzS Tools project file (progetto_MS.qgz)"),
+                behavior=QgsProcessingParameterFile.Behavior.File,
+                fileFilter="QGIS project (*.qgz *.qgs)",
+            )
+        )
+        self.addParameter(QgsProcessingParameterFeatureSource("AREA", self.tr("MS3 study area"), [SRC_POLYGON]))
+        self.addParameter(
+            QgsProcessingParameterEnum(
+                "ZONE_LEVEL",
+                self.tr("Zones to use"),
+                options=[
+                    self.tr("Level 1 (stab_l1 / instab_l1)"),
+                    self.tr("Level 2-3 (stab_l23 / instab_l23)"),
+                ],
+                defaultValue=0,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterNumber(
+                "CELL1",
+                self.tr("Type 1 CP grid cell size"),
+                type=NUM_DOUBLE,
+                defaultValue=1000.0,
+                minValue=1.0,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterNumber(
+                "CELL2",
+                self.tr("Type 2 CP grid cell size"),
+                type=NUM_DOUBLE,
+                defaultValue=500.0,
+                minValue=1.0,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterBoolean(
+                "PC_IN_INSTAB", self.tr("Build the CPs also in the unstable zones"), defaultValue=False
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterBoolean(
+                "TYPE3", self.tr("Add a type 3 CP in each zone polygon without grid CPs"), defaultValue=True
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterString(
+                "TYPES_PC1", self.tr("Survey types (tipo_ind) of the type 1 CPs"), defaultValue="S,SS,SC,DH,MASW"
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterString(
+                "TYPES_PC2", self.tr("Survey types (tipo_ind) of the type 2 CPs"), defaultValue="HVSR"
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterBoolean(
+                "FILTER_QUALITY", self.tr("Use only the surveys of at least the chosen quality"), defaultValue=True
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterEnum(
+                "MIN_QUALITY",
+                self.tr("Minimum quality (attend_mis)"),
+                options=[self.tr("1 - High"), self.tr("2 - Medium"), self.tr("3 - Low")],
+                defaultValue=0,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterEnum(
+                "MISSING_QUALITY",
+                self.tr("Surveys without attend_mis"),
+                options=[
+                    self.tr("Treat as Low (3)"),
+                    self.tr("Treat as Medium (2)"),
+                    self.tr("Treat as High (1)"),
+                    self.tr("Always exclude"),
+                ],
+                defaultValue=0,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterEnum(
+                "RADIUS",
+                self.tr("Search radius"),
+                options=[self.tr("Half cell diagonal"), self.tr("Half cell side")],
+                defaultValue=0,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterNumber(
+                "TOLERANCE",
+                self.tr("Radius tolerance (multiplier)"),
+                type=NUM_DOUBLE,
+                defaultValue=1.05,
+                minValue=1.0,
+                maxValue=2.0,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterBoolean(
+                "SURVEYS_IN_INSTAB", self.tr("Consider also the surveys in the unstable zones"), defaultValue=False
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterString(
+                "REFERENCE_TYPE",
+                self.tr("Survey type used to colour the zones (TOT = total count)"),
+                defaultValue="S",
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterBoolean("CSV", self.tr("Also write the zone reports as CSV"), defaultValue=False)
+        )
+        self.addParameter(
+            QgsProcessingParameterBoolean("HTML_REPORT", self.tr("Write the HTML report"), defaultValue=True)
+        )
+        self.addParameter(
+            QgsProcessingParameterFileDestination("OUTPUT", self.tr("GeoPackage"), fileFilter="GeoPackage (*.gpkg)")
+        )
+        self.addOutput(QgsProcessingOutputFile("REPORT", self.tr("HTML report")))
+        self.addOutput(QgsProcessingOutputNumber("PC1", self.tr("Number of type 1 associated CPs")))
+        self.addOutput(QgsProcessingOutputNumber("PC1_UNCOVERED", self.tr("Number of type 1 CPs without surveys")))
+        self.addOutput(QgsProcessingOutputNumber("PC2", self.tr("Number of type 2 associated CPs")))
+        self.addOutput(QgsProcessingOutputNumber("PC2_UNCOVERED", self.tr("Number of type 2 CPs without surveys")))
+
+    def processAlgorithm(self, parameters, context, feedback):
+        project_dir = Path(self.parameterAsFile(parameters, "INPUT", context)).resolve().parent
+        db_path = project_dir / "db" / "indagini.sqlite"
+        if not db_path.is_file():
+            raise QgsProcessingException(self.tr("Not an MzS Tools project (db/indagini.sqlite not found)."))
+
+        _version, parsed = read_project_version(project_dir)
+        if parsed < parse_version(__base_version__):
+            raise QgsProcessingException(
+                self.tr(
+                    "The project must be updated to the current MzS Tools version before the survey planning: use "
+                    "the 'Update MzS Tools project' algorithm."
+                )
+            )
+
+        source = self.parameterAsSource(parameters, "AREA", context)
+        if source is None:
+            raise QgsProcessingException(self.invalidSourceError(parameters, "AREA"))
+
+        params = PlanningParams(
+            zone_level=self.ZONE_LEVELS[self.parameterAsEnum(parameters, "ZONE_LEVEL", context)],
+            cell1=self.parameterAsDouble(parameters, "CELL1", context),
+            cell2=self.parameterAsDouble(parameters, "CELL2", context),
+            pc_in_instab=self.parameterAsBoolean(parameters, "PC_IN_INSTAB", context),
+            add_type3=self.parameterAsBoolean(parameters, "TYPE3", context),
+            types_pc1=parse_types(self.parameterAsString(parameters, "TYPES_PC1", context)),
+            types_pc2=parse_types(self.parameterAsString(parameters, "TYPES_PC2", context)),
+            filter_quality=self.parameterAsBoolean(parameters, "FILTER_QUALITY", context),
+            min_quality=self.parameterAsEnum(parameters, "MIN_QUALITY", context) + 1,
+            missing_quality=self.MISSING_QUALITY_VALUES[self.parameterAsEnum(parameters, "MISSING_QUALITY", context)],
+            use_diagonal=self.parameterAsEnum(parameters, "RADIUS", context) == 0,
+            tolerance=self.parameterAsDouble(parameters, "TOLERANCE", context),
+            surveys_in_instab=self.parameterAsBoolean(parameters, "SURVEYS_IN_INSTAB", context),
+            reference_type=self.parameterAsString(parameters, "REFERENCE_TYPE", context).strip().upper()
+            or TOTAL_REFERENCE,
+        )
+        output = PlanningOutputOptions(
+            gpkg_path=Path(self.parameterAsFileOutput(parameters, "OUTPUT", context)),
+            csv=self.parameterAsBoolean(parameters, "CSV", context),
+            html_report=self.parameterAsBoolean(parameters, "HTML_REPORT", context),
+        )
+
+        def log(message: str, level: int):
+            if level:
+                feedback.reportError(message, False)
+            else:
+                feedback.pushInfo(message)
+
+        db = DatabaseManager(db_path)
+        if not db.connect():
+            raise QgsProcessingException(self.tr("Cannot connect to the project database."))
+        try:
+            crs = read_crs(db)
+            transform = None
+            if source.sourceCrs() != crs:
+                transform = QgsCoordinateTransform(source.sourceCrs(), crs, context.transformContext())
+            geom = union_area((f.geometry() for f in source.getFeatures()), transform)
+            area = PlanningArea(geom, source.sourceName(), source.sourceName())
+
+            if context.project() is not None and output.gpkg_path.exists():
+                remove_gpkg_layers(context.project(), output.gpkg_path)
+
+            result = run_planning(db, area, params, output, feedback, log)
+            style_and_save(result.gpkg_path, result.tables_written, result.types, result.style_field, True)
+        except PlanningCanceled as e:
+            raise QgsProcessingException(self.tr("Canceled")) from e
+        except PlanningError as e:
+            raise QgsProcessingException(str(e)) from e
+        finally:
+            db.disconnect()
+
+        return {
+            "OUTPUT": str(result.gpkg_path),
+            "REPORT": str(result.report_path) if result.report_path else "",
+            "PC1": len(result.assoc1),
+            "PC1_UNCOVERED": sum(1 for a in result.assoc1 if a.total == 0),
+            "PC2": len(result.assoc2),
+            "PC2_UNCOVERED": sum(1 for a in result.assoc2 if a.total == 0),
         }
 
 
