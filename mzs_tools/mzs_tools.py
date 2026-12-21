@@ -17,7 +17,6 @@
 # along with MzS Tools.  If not, see <https://www.gnu.org/licenses/>.
 # -----------------------------------------------------------------------------
 
-import json
 import traceback
 from functools import partial
 from pathlib import Path
@@ -90,6 +89,7 @@ class MzSTools:
         self.merge_task_manager = None
         # message bar item with the "Update project" button, shown when the user postpones the update
         self.update_message = None
+        self.issues_message = None
         self.provider = None
 
         self.actions = []
@@ -105,11 +105,11 @@ class MzSTools:
         self.update_dialog_timer.setSingleShot(True)
         self.update_dialog_timer.setInterval(2000)
         self.update_dialog_timer.timeout.connect(self._on_update_dialog_timeout)
-        # the project issues are reported once the project has been loaded, not inside the projectRead handler
-        self.issues_dialog_timer = QTimer()
-        self.issues_dialog_timer.setSingleShot(True)
-        self.issues_dialog_timer.setInterval(0)
-        self.issues_dialog_timer.timeout.connect(self._on_issues_dialog_timeout)
+        # the project issues are reported once the project has been loaded
+        self.issues_report_timer = QTimer()
+        self.issues_report_timer.setSingleShot(True)
+        self.issues_report_timer.setInterval(0)
+        self.issues_report_timer.timeout.connect(self._on_issues_report_timeout)
 
         # create the project manager instance (initialized by check_project() in initGui)
         self.prj_manager = MzSProjectManager.instance()
@@ -436,7 +436,7 @@ class MzSTools:
 
     def unload(self):
         self.update_dialog_timer.stop()
-        self.issues_dialog_timer.stop()
+        self.issues_report_timer.stop()
 
         # cancel the background tasks still running: they must not outlive the plugin
         task_managers = (
@@ -472,6 +472,7 @@ class MzSTools:
                 setattr(self, dialog_attr, None)
 
         self._remove_update_message()
+        self._remove_issues_message()
 
         if self.provider:
             QgsApplication.processingRegistry().removeProvider(self.provider)
@@ -666,15 +667,11 @@ class MzSTools:
 
     @require_mzs_project
     def on_check_project_action(self):
-        self.prj_manager.check_project_structure()
-        if self.prj_manager.project_issues:
-            self.report_project_issues()
+        if self.prj_manager.check_project_structure():
+            self._log_project_issues()
+            self.show_project_issues()
         else:
-            QMessageBox.information(
-                self.iface.mainWindow(),
-                self.tr("MzS Tools - Project Issues"),
-                self.tr("No issues found in the current project."),
-            )
+            self.log(self.tr("No issues found in the project structure."), log_level=3, push=True)
 
     @require_mzs_project
     def on_load_default_print_layouts_action(self):
@@ -942,8 +939,8 @@ class MzSTools:
             self.update_dialog_timer.start()
             return
 
-        # deferred: a modal dialog must not run inside the projectRead handler, while QGIS is loading the project
-        self.issues_dialog_timer.start()
+        # deferred: the issues are reported once the projectRead handler has returned
+        self.issues_report_timer.start()
         self.prj_manager.connect_editing_signals()
 
     def _on_project_cleared(self):
@@ -952,9 +949,10 @@ class MzSTools:
         check_project() enables them again once a project has been read.
         """
         self.update_dialog_timer.stop()
-        self.issues_dialog_timer.stop()
+        self.issues_report_timer.stop()
         self.enable_plugin_actions(False)
         self._remove_update_message()
+        self._remove_issues_message()
         # the survey report dialog reads the project database, which is gone with the project
         if self.dlg_survey_report is not None:
             self.dlg_survey_report.close()
@@ -1028,24 +1026,37 @@ class MzSTools:
                 button_connect=self.update_current_project,
             )
 
+    def _remove_issues_message(self):
+        """Remove the message bar item with the "Show issues" button, if it is still shown."""
+        remove_message_bar_item(self.iface.messageBar(), self.issues_message)
+        self.issues_message = None
+
+    def _log_project_issues(self) -> None:
+        lines = "\n".join(f"- [{i.check_id} {i.code}] {i.message}" for i in self.prj_manager.project_issues)
+        self.log(f"Project structure issues:\n{lines}", log_level=1)
+
     def report_project_issues(self):
-        if not self.prj_manager.project_issues:
+        issues = self.prj_manager.project_issues
+        if not issues:
             return
-        formatted_issues = json.dumps(self.prj_manager.project_issues, indent=4)
-        msg_box = QMessageBox()
-        msg_box.setIcon(QMessageBox.Icon.Warning)
-        msg_box.setWindowTitle(self.tr("MzS Tools - Project Issues"))
-        msg_box.setText(
-            self.tr(
-                "Some issues have been found in the current MzS Tools project.\n\n"
-                "It is suggested to use the 'Replace/repair layers' function in the MzS Tools toolbar to try to solve the issues."
-            )
+        self._remove_issues_message()
+        self._log_project_issues()
+        self.issues_message = self.log(
+            self.tr("Issues found in the project structure: {0}").format(len(issues)),
+            log_level=1,
+            push=True,
+            duration=0,
+            button=True,
+            button_text=self.tr("Show issues"),
+            button_connect=self.show_project_issues,
         )
-        # msg_box.setInformativeText(self.tr("Do you want to proceed?"))
-        msg_box.setDetailedText(formatted_issues)
-        msg_box.setStandardButtons(QMessageBox.StandardButton.Ok)
-        msg_box.setDefaultButton(QMessageBox.StandardButton.Ok)
-        msg_box.exec()
+
+    def show_project_issues(self):
+        """Open the project dashboard on its project structure checks."""
+        self._remove_issues_message()
+        self._show_project_dashboard()
+        if self.dock_project_dashboard is not None:
+            self.dock_project_dashboard.show_check_category("project")
 
     def update_current_project(self):
         if not self.prj_manager.is_mzs_project or not self.prj_manager.project_updateable:
@@ -1076,7 +1087,7 @@ class MzSTools:
     def _on_update_dialog_timeout(self):
         self.show_project_update_dialog()
 
-    def _on_issues_dialog_timeout(self):
+    def _on_issues_report_timeout(self):
         self.report_project_issues()
 
     def _show_missing_dependencies_dialog(self) -> bool:

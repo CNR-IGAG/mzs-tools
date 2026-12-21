@@ -19,6 +19,7 @@
 
 import pytest
 
+from mzs_tools.gui.project_dashboard.checks import ProjectChecker, get_check_definitions
 from mzs_tools.gui.project_dashboard.html_report import HtmlReportBuilder
 from mzs_tools.gui.project_dashboard.stats_model import (
     CheckDef,
@@ -43,6 +44,14 @@ pytestmark = pytest.mark.unit
 def _result(check_id, status, severity="error", category="zones", items=None):
     definition = CheckDef(check_id, category, severity, "all", check_id, "desc", "ref")
     return CheckResult(definition, status, items or [])
+
+
+def test_every_sql_check_has_a_method():
+    for definition in get_check_definitions().values():
+        if not definition.geometric:
+            assert callable(getattr(ProjectChecker, f"_check_{definition.check_id.lower()}", None)), (
+                definition.check_id
+            )
 
 
 def test_instab_family():

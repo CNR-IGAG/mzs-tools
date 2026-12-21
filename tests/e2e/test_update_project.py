@@ -331,7 +331,7 @@ def test_update_project_from_2_0_5(plugin, qgis_iface, prj_manager, base_project
         layer_id = prj_manager.find_layer_by_table_name_role(table_name, "editing")
         assert layer_id is not None, f"a single editing layer of {table_name} is expected"
         assert project.mapLayer(layer_id).providerType() == "ogr", table_name
-    assert prj_manager._check_default_project_relations()
+    assert prj_manager.check_project_structure() == []
 
     # Verify update history and SQL scripts
     sql_scripts_applied = verify_update_history(prj_manager, project_version, check_history_table_before=False)

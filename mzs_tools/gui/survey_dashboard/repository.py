@@ -39,6 +39,7 @@ from qgis.core import (
 )
 from qgis.PyQt.QtCore import QCoreApplication
 
+from ...plugin_utils.misc import project_file_path
 from .log_model import (
     GRAIN_SIZE_TYPES,
     LITHOLOGY_PARAM_TYPES,
@@ -197,7 +198,7 @@ class SurveyRepository:
         text = "" if _is_null(value) else str(value).strip()
         if project_path is None or not text:
             return None
-        path = (project_path / text).resolve()
+        path = project_file_path(project_path, text).resolve()
         return path if path.is_relative_to(project_path.resolve()) else None
 
     def count_file_references(self, value: str, exclude: set[tuple[str, int]]) -> int:
@@ -402,7 +403,7 @@ class SurveyRepository:
             return issues
         doc_ind = survey.get("doc_ind")
         project_path = self.prj_manager.project_path
-        if doc_ind and project_path is not None and not (project_path / doc_ind).exists():
+        if doc_ind and project_path is not None and not project_file_path(project_path, str(doc_ind)).exists():
             issues.append(LogIssue("missing_file", "warning"))
         if self.param_type_options(kind, survey.get("tipo_ind")):
             param_table = _PARAM_TABLES[kind]
@@ -671,7 +672,11 @@ class SurveyRepository:
             value = feat.attribute(idx)
             if field_spec.kind == "file":
                 project_path = self.prj_manager.project_path
-                if not _is_null(value) and project_path is not None and not (project_path / str(value)).exists():
+                if (
+                    not _is_null(value)
+                    and project_path is not None
+                    and not project_file_path(project_path, str(value)).exists()
+                ):
                     soft.setdefault(name, []).append(self.tr("File not found"))
                 continue
             if field_spec.kind == "readonly":

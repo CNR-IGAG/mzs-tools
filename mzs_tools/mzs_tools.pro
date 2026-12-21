@@ -1,5 +1,6 @@
 SOURCES = mzs_tools.py \
           core/mzs_project_manager.py \
+          core/project_structure.py \
           core/ms3_planning/html_report.py \
           core/ms3_planning/model.py \
           core/ms3_planning/planning.py \

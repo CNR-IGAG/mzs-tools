@@ -153,10 +153,8 @@ def update_project_file(project_file: Path, backup: bool, feedback: QgsProcessin
             raise QgsProcessingException(msg) from e
 
         # re-read versione.txt and report any remaining issue
-        manager.check_project_structure()
-        for issue_type, issues in (manager.project_issues or {}).items():
-            for issue in issues:
-                feedback.pushWarning(f"{issue_type}: {issue}")
+        for issue in manager.check_project_structure():
+            feedback.pushWarning(issue.message)
 
         to_version = manager.project_version or ""
         return ProjectUpdateResult(

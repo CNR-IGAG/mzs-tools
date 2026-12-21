@@ -42,6 +42,7 @@ from qgis.PyQt.QtWidgets import (
 )
 
 from ...core.mzs_project_manager import MzSProjectManager
+from ...plugin_utils.misc import project_file_path
 from .log_model import LITHOLOGY_PARAM_TYPES, parse_float
 from .repository import SurveyRepository
 from .schema import DATE_DISPLAY_FORMAT, DATE_STORAGE_FORMAT, ID_PLACEHOLDER, FieldSpec, TableSpec
@@ -556,7 +557,7 @@ class RecordEditor(QWidget):
         value = self._file_edits[name].text().strip()
         if project_path is None or not value:
             return
-        QDesktopServices.openUrl(QUrl.fromLocalFile(str(project_path / value)))
+        QDesktopServices.openUrl(QUrl.fromLocalFile(str(project_file_path(project_path, value))))
 
     def _choose_file(self, name: str) -> None:
         project_path = self._project_path()

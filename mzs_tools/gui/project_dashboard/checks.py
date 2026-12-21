@@ -24,7 +24,9 @@ from typing import TYPE_CHECKING
 from qgis.PyQt.QtCore import QCoreApplication
 
 from ...core.db_manager import DatabaseError, DatabaseManager
+from ...core.project_structure import ProjectIssue
 from ...plugin_utils.logging import MzSToolsLogger
+from ...plugin_utils.misc import project_file_path
 from .stats_model import (
     AMPLIFICATION_FIELDS,
     COVER_SOIL_CODES,
@@ -114,12 +116,39 @@ def get_check_definitions() -> dict[str, CheckDef]:
     # pylupdate5 skips translate() calls split with a trailing comma: keep each call on one line
     definitions = [
         CheckDef(
-            "PRJ_STRUCTURE",
+            "PRJ_VERSION",
             "project",
             "error",
             "all",
-            QCoreApplication.translate("ProjectChecks", "Project layers, relations and municipality data"),
-            QCoreApplication.translate("ProjectChecks", "The project must contain the standard MzS Tools layers, relations and municipality data."),
+            QCoreApplication.translate("ProjectChecks", "Project version"),
+            QCoreApplication.translate("ProjectChecks", "The project version file (progetto/versione.txt) must contain a valid version, not newer than the installed MzS Tools."),
+            "MzS Tools",
+        ),
+        CheckDef(
+            "PRJ_DB",
+            "project",
+            "error",
+            "all",
+            QCoreApplication.translate("ProjectChecks", "Project database"),
+            QCoreApplication.translate("ProjectChecks", "The project database must be readable and contain the standard tables and the project municipality data."),
+            "MzS Tools",
+        ),
+        CheckDef(
+            "PRJ_LAYERS",
+            "project",
+            "error",
+            "all",
+            QCoreApplication.translate("ProjectChecks", "Project layers"),
+            QCoreApplication.translate("ProjectChecks", "The project must contain one valid layer for each standard table, reading the project database, with its value lists."),
+            "MzS Tools",
+        ),
+        CheckDef(
+            "PRJ_RELATIONS",
+            "project",
+            "error",
+            "all",
+            QCoreApplication.translate("ProjectChecks", "Project relations"),
+            QCoreApplication.translate("ProjectChecks", "The project must contain the standard relations between sites, surveys, parameters, curves and HVSR records."),
             "MzS Tools",
         ),
         CheckDef(
@@ -532,6 +561,7 @@ class ProjectChecker:
     def __init__(self, prj_manager: "MzSProjectManager", definitions: dict[str, CheckDef]):
         self.prj_manager = prj_manager
         self.definitions = definitions
+        self._structure_issues: list[ProjectIssue] = []
 
     @property
     def db(self) -> "DatabaseManager":
@@ -542,6 +572,7 @@ class ProjectChecker:
 
     def run_sql_checks(self) -> list[CheckResult]:
         """Run every non-geometric check; one result per definition, in catalog order."""
+        self._structure_issues = self.prj_manager.check_project_structure()
         results: list[CheckResult] = []
         for definition in self.definitions.values():
             if definition.geometric:
@@ -573,15 +604,19 @@ class ProjectChecker:
 
     # -------------------------------------------------------------- helpers
 
+    def _require_table(self, table: str) -> None:
+        if not self.db.table_exists(table):
+            raise _NotRun(QCoreApplication.translate("ProjectChecks", "Table not found: {}").format(table))
+
     def _count(self, table: str) -> int:
-        return self.db.get_row_count(table) if self.db.table_exists(table) else 0
+        self._require_table(table)
+        return self.db.get_row_count(table)
 
     def _select(
         self, table: str, where: str, label_sql: str | None = None, extra_sql: str = "NULL"
     ) -> list[tuple[str, str | None, int | None, object]]:
         """Return (label, locate table, locate pkuid, extra) of the rows of a table matching a WHERE clause."""
-        if not self.db.table_exists(table):
-            return []
+        self._require_table(table)
         join, locate_table = SITE_JOINS.get(table, ("", table))
         locate_pk = "s.pkuid" if join else "t.pkuid"
         if label_sql is None:
@@ -605,13 +640,20 @@ class ProjectChecker:
 
     # -------------------------------------------------------------- project
 
-    def _check_prj_structure(self) -> list[CheckItem]:
-        items = []
-        for issue_type, issues in (self.prj_manager.project_issues or {}).items():
-            for issue in issues:
-                first_line = (issue.splitlines() or [""])[0]
-                items.append(CheckItem(f"{issue_type}: {first_line}"))
-        return items
+    def _structure_items(self, check_id: str) -> list[CheckItem]:
+        return [CheckItem(i.message) for i in self._structure_issues if i.check_id == check_id]
+
+    def _check_prj_version(self) -> list[CheckItem]:
+        return self._structure_items("PRJ_VERSION")
+
+    def _check_prj_db(self) -> list[CheckItem]:
+        return self._structure_items("PRJ_DB")
+
+    def _check_prj_layers(self) -> list[CheckItem]:
+        return self._structure_items("PRJ_LAYERS")
+
+    def _check_prj_relations(self) -> list[CheckItem]:
+        return self._structure_items("PRJ_RELATIONS")
 
     # -------------------------------------------------------------- surveys
 
@@ -642,12 +684,12 @@ class ProjectChecker:
             ("curve", "id_parpu", "parametri_puntuali"),
             ("hvsr", "id_indpu", "indagini_puntuali"),
         ):
-            if self.db.table_exists(table):
-                rows = self.db.execute_query(
-                    f"SELECT '{table} #' || pkuid FROM {table} c "  # nosec B608
-                    f"WHERE NOT EXISTS (SELECT 1 FROM {parent_table} p WHERE p.{child_id} = c.{child_id})"
-                )
-                items += [CheckItem(row[0]) for row in rows]
+            self._require_table(table)
+            rows = self.db.execute_query(
+                f"SELECT '{table} #' || pkuid FROM {table} c "  # nosec B608
+                f"WHERE NOT EXISTS (SELECT 1 FROM {parent_table} p WHERE p.{child_id} = c.{child_id})"
+            )
+            items += [CheckItem(row[0]) for row in rows]
         return items
 
     def _check_ind_codes(self) -> list[CheckItem]:
@@ -724,12 +766,14 @@ class ProjectChecker:
 
     def _check_ind_doc_not_found(self) -> list[CheckItem]:
         project_path = self.prj_manager.project_path
+        if project_path is None:
+            raise _NotRun(QCoreApplication.translate("ProjectChecks", "Project folder not set"))
         items: list[CheckItem] = []
         for table in _SURVEY_TABLES:
             for label, tbl, pk, doc in self._select(
                 table, "COALESCE(trim(t.doc_ind), '') <> ''", extra_sql="t.doc_ind"
             ):
-                if not (project_path / str(doc).strip()).exists():  # type: ignore[operator]
+                if not project_file_path(project_path, str(doc)).exists():
                     items.append(CheckItem(f"{label}: {doc}", tbl, pk))
         return items
 
@@ -838,10 +882,12 @@ class ProjectChecker:
 
     def _check_ms3_spectra(self) -> list[CheckItem]:
         project_path = self.prj_manager.project_path
+        if project_path is None:
+            raise _NotRun(QCoreApplication.translate("ProjectChecks", "Project folder not set"))
         items: list[CheckItem] = []
         for label, tbl, pk, spettri in self._select("stab_l23", _L23_AMPLIFICATION, extra_sql="t.SPETTRI"):
             value = str(spettri or "").strip()
-            if not value or not (project_path / value).exists():  # type: ignore[operator]
+            if not value or not project_file_path(project_path, value).exists():
                 missing = QCoreApplication.translate("ProjectChecks", "missing")
                 items.append(CheckItem(f"{label}: {value or missing}", tbl, pk))
         return items

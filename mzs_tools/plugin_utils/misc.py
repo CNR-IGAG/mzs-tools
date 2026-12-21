@@ -288,6 +288,12 @@ def save_map_image_direct(image_path, layers, extent, crs, width=1280, height=10
         MzSToolsLogger.log(f"Failed to save map image to {image_path}", log_level=1)
 
 
+def project_file_path(project_path: Path, stored_path: str) -> Path:
+    """Absolute path of a file path stored in the project database: relative to the project folder, with forward
+    or Windows separators."""
+    return project_path / stored_path.strip().replace("\\", "/")
+
+
 def get_subdir_path(root_dir_path, subdir_name):
     """case insensitive recursive search for a subdirectory in the provided path"""
     subdir_name = subdir_name.lower()

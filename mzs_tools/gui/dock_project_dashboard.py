@@ -33,6 +33,7 @@ from qgis.PyQt import uic
 from qgis.PyQt.QtCore import QCoreApplication, Qt, QTimer, QUrl
 from qgis.PyQt.QtGui import QDesktopServices
 from qgis.PyQt.QtWidgets import (
+    QAbstractItemView,
     QFileDialog,
     QFrame,
     QGridLayout,
@@ -85,6 +86,7 @@ FORM_CLASS, _ = uic.loadUiType(Path(__file__).parent / f"{Path(__file__).stem}.u
 
 ROLE_ID = Qt.ItemDataRole.UserRole  # check id (check nodes) or CheckItem (item nodes), column 0
 ROLE_STATUS = Qt.ItemDataRole.UserRole + 1  # status of the check (check nodes), column 0
+ROLE_CATEGORY = Qt.ItemDataRole.UserRole + 2  # category of the check (category nodes), column 0
 
 MAX_TREE_ITEMS = 200  # items listed under each check
 MAX_TOP_ROWS = 10  # rows of the "most frequent" charts, before the "Other" row
@@ -967,6 +969,7 @@ class DockProjectDashboard(QgsDockWidget, FORM_CLASS):
                 if parent is None:
                     parent = QTreeWidgetItem(tree, [category_label(definition.category)])
                     parent.setFont(0, bold)
+                    parent.setData(0, ROLE_CATEGORY, definition.category)
                     categories[definition.category] = parent
                 parent.addChild(self._check_node(result))
             tree.expandAll()
@@ -977,6 +980,19 @@ class DockProjectDashboard(QgsDockWidget, FORM_CLASS):
         finally:
             tree.setUpdatesEnabled(True)
         self._apply_check_filter()
+
+    def show_check_category(self, category: str) -> None:
+        """Refresh the dashboard and show the checks of a category in the compliance tab."""
+        self.refresh()
+        self.tabs.setCurrentWidget(self.tab_compliance)
+        tree = self.checks_tree
+        for i in range(tree.topLevelItemCount()):
+            item = tree.topLevelItem(i)
+            if item.data(0, ROLE_CATEGORY) == category:
+                item.setExpanded(True)
+                tree.setCurrentItem(item)
+                tree.scrollToItem(item, QAbstractItemView.ScrollHint.PositionAtTop)
+                return
 
     def _check_node(self, result: CheckResult) -> QTreeWidgetItem:
         definition = result.definition
@@ -1084,6 +1100,11 @@ class DockProjectDashboard(QgsDockWidget, FORM_CLASS):
         if task.exception:
             self.log(f"Geometric checks failed: {task.exception}", log_level=2)
             self._push(Qgis.MessageLevel.Critical, self.tr("Geometric checks failed: {}").format(task.exception))
+        else:
+            self._push(Qgis.MessageLevel.Info, self.tr("Geometric checks cancelled"))
+            if self._geometry_results is not None:
+                self._geometry_outdated = True
+                self.geometry_status_label.setText(self._geometry_status_text())
         self._restore_geometry_ui()
 
     def _cancel_geometry_task(self) -> None:

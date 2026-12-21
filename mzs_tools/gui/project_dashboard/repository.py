@@ -23,6 +23,7 @@ from datetime import datetime
 from typing import TYPE_CHECKING
 
 from ...__about__ import __version__
+from ...plugin_utils.misc import project_file_path
 from .checks import META_REQUIRED_FIELDS
 from .stats_model import ProjectStats, ZoneArea, year_histogram
 
@@ -158,7 +159,7 @@ class ProjectStatsRepository:
         unknown = sum(1 for d in dates if d is None or str(d).startswith("1900-01-01"))
         docs = self._survey_docs()
         project_path = self.prj_manager.project_path
-        found = sum(1 for doc in docs if project_path is not None and (project_path / doc).exists())
+        found = sum(1 for doc in docs if project_path is not None and project_file_path(project_path, doc).exists())
 
         with_params = 0
         expecting_params = 0

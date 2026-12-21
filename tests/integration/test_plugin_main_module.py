@@ -23,6 +23,7 @@ from unittest.mock import Mock
 import pytest
 from qgis.PyQt.QtWidgets import QFileDialog, QMessageBox
 
+from mzs_tools.core.project_structure import ProjectIssue
 from mzs_tools.gui.dlg_create_project import DlgCreateProject
 from mzs_tools.gui.dlg_metadata_edit import DlgMetadataEdit
 
@@ -489,25 +490,19 @@ def test_on_check_project_action(plugin, qgis_iface, monkeypatch):
     # Set up for MzS project loaded
     monkeypatch.setattr(plugin_instance.prj_manager, "is_mzs_project", True)
 
-    # Test with no project issues - should show information message
-    plugin_instance.prj_manager.project_issues = []
-
-    # Mock check_project_structure to do nothing (avoid actual implementation)
-    monkeypatch.setattr(plugin_instance.prj_manager, "check_project_structure", lambda: None)
-    mock_info = Mock()
-    monkeypatch.setattr(QMessageBox, "information", mock_info)
-
+    # No issues: a push message is logged
+    monkeypatch.setattr(plugin_instance.prj_manager, "check_project_structure", lambda: [])
+    mock_log = Mock()
+    monkeypatch.setattr(plugin_instance, "log", mock_log)
     plugin_instance.on_check_project_action()
-    # Verify information message was shown when no issues
-    mock_info.assert_called_once()
+    mock_log.assert_called_once()
+    assert mock_log.call_args.kwargs == {"log_level": 3, "push": True}
 
-    # Test with project issues - should call report_project_issues
-    plugin_instance.prj_manager.project_issues = ["Issue 1", "Issue 2"]
-
-    monkeypatch.setattr(plugin_instance.prj_manager, "check_project_structure", lambda: None)
-    mock_report = Mock()
-    monkeypatch.setattr(plugin_instance, "report_project_issues", mock_report)
-
+    # Issues: the dashboard is shown on the structure checks
+    issues = [ProjectIssue("PRJ_LAYERS", "layer_missing", "x")]
+    plugin_instance.prj_manager.project_issues = issues
+    monkeypatch.setattr(plugin_instance.prj_manager, "check_project_structure", lambda: issues)
+    mock_show = Mock()
+    monkeypatch.setattr(plugin_instance, "show_project_issues", mock_show)
     plugin_instance.on_check_project_action()
-    # Verify report_project_issues was called when there are issues
-    mock_report.assert_called_once()
+    mock_show.assert_called_once()

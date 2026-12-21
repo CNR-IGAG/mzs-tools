@@ -74,6 +74,7 @@ from .constants import (
     get_incremental_migration_flags,
     is_version_older,
 )
+from .project_structure import ProjectIssue, ProjectStructureChecker
 
 # Properly typed iface for better type checking
 iface: QgisInterface = cast(QgisInterface, _iface)
@@ -117,8 +118,7 @@ class MzSProjectManager:
         self.comune_data: ComuneData | None = None
         self.comuni_progetto: list[ComuneData] = []
         self.project_metadata = None
-        self.required_layer_registry = {}
-        self.project_issues = None
+        self.project_issues: list[ProjectIssue] = []
 
         self.is_mzs_project: bool = False
         # True when managing a project not loaded in QGIS (e.g. from processing algorithms):
@@ -231,8 +231,7 @@ class MzSProjectManager:
         self.comune_data = None
         self.comuni_progetto = []
         self.project_metadata = None
-        self.required_layer_registry = {}
-        self.project_issues = None
+        self.project_issues = []
 
     def _on_project_cleared(self) -> None:
         """Release the project when it is closed or replaced by another one (``QgsProject.cleared``).
@@ -269,72 +268,28 @@ class MzSProjectManager:
                 signal.disconnect(slot)
         self.cleanup_db_connection()
 
-    def _add_project_issue(
-        self,
-        issue_type: str,
-        issue: str,
-        trace: str | None = None,
-        log: bool = True,
-    ) -> None:
-        """Store a project issue in the internal registry.
+    def check_project_structure(self) -> list[ProjectIssue]:
+        """Read the project version and municipalities, then check the project structure.
 
-        Args:
-            issue_type: Category of the issue (e.g. "project", "layers", "db").
-            issue: Human readable description of the issue.
-            tb: Optional traceback or extra diagnostic information appended on a new line.
-            log: If True the issue is logged immediately.
+        Tables, layers and relations are not checked in projects to be updated: the update rebuilds them.
         """
-        # Lazily initialize the issues dictionary if it is not yet available
-        if self.project_issues is None:
-            self.project_issues = {}
-
-        issues_list = self.project_issues.setdefault(issue_type, [])
-        if trace:
-            issue = f"{issue}\n{trace}"
-        issues_list.append(issue)
-        if log:
-            self.log(f"Project issue found: {issue_type} - {issue}", log_level=2)
-
-    def check_project_structure(self):
-        # init project issues dict
-        self.project_issues = {}
-
-        # check project version
-        if self.project_path is None:
-            self._add_project_issue("project", "Project path is not set")
-            return
-
-        version_file_path = self.project_path / "progetto" / "versione.txt"
-        try:
-            with version_file_path.open("r") as f:
-                self.project_version = f.read().strip()
-        except Exception as e:
-            self._add_project_issue("project", f"Error reading project version file: {e}")
-
-        try:
-            self.project_updateable = bool(
-                self.project_version and is_version_older(self.project_version, __base_version__)
-            )
-        except InvalidVersion:
-            self._add_project_issue("project", f"Invalid project version: '{self.project_version}'")
-            self.project_updateable = False
+        checker = ProjectStructureChecker(self)
+        self.project_version, self.project_updateable, issues = checker.check_version()
         if self.project_updateable:
             self.log(
                 f"MzS Project is version {self.project_version} and should be updated to version {__base_version__}",
                 log_level=1,
             )
-
-        # get comune data from db
-        self.comuni_progetto = self.get_project_comuni_data()
+        self.comuni_progetto, comuni_issues = checker.load_comuni()
         self.comune_data = self.comuni_progetto[0] if self.comuni_progetto else None
-        if not self.comune_data:
-            self._add_project_issue("db", "Error reading comune data from project db")
-
-        # check required layers
-        self.required_layer_registry = self._build_required_layers_registry()
-
-        # check relations
-        self._check_default_project_relations()
+        issues += comuni_issues
+        if not self.project_updateable:
+            issues += checker.check_tables()
+            editing_layers, layer_issues = checker.check_layers()
+            issues += layer_issues + checker.check_relations(editing_layers)
+        self.project_issues = issues
+        self.log(f"Project structure check: {len(issues)} issue(s)", log_level=4)
+        return issues
 
     def _disconnect_layers_added(self) -> None:
         with contextlib.suppress(RuntimeError, TypeError):
@@ -491,68 +446,6 @@ class MzSProjectManager:
             with contextlib.suppress(RuntimeError, TypeError):
                 layer.editingStopped.disconnect(stop_slot)
         self.editing_signals_connected_layers.clear()
-
-    def _build_required_layers_registry(self):
-        table_layer_map = {}
-        # search the editing layers
-        for table_name, layer_data in DEFAULT_EDITING_LAYERS.items():
-            if layer_data["role"] == "editing" and layer_data["type"] not in ["group", "service_group"]:
-                # layer_id = self.find_layer_by_table_name_role(table_name, "editing")
-                layers = self.find_layers_by_table_name(table_name)
-                valid_layers = [
-                    layer for layer in layers if layer and layer.customProperty("mzs_tools/layer_role") == "editing"
-                ]
-
-                if not valid_layers:
-                    msg = f"No 'editing' layers found for table '{table_name}'"
-                    self._add_project_issue("layers", msg)
-                elif len(valid_layers) > 1:
-                    msg = f"Multiple 'editing' layers found for table '{table_name}'"
-                    self._add_project_issue("layers", msg)
-                else:
-                    table_layer_map[table_name] = valid_layers[0].id()
-
-        # search the lookup tables
-        for table_name in DEFAULT_TABLE_LAYERS_NAMES:
-            # layer_id = self.find_layer_by_table_name_role(table_name, "editing")
-            layers = self.find_layers_by_table_name(table_name)
-            valid_layers = [
-                layer for layer in layers if layer and layer.customProperty("mzs_tools/layer_role") == "editing"
-            ]
-            if not valid_layers:
-                msg = f"No 'editing' layers found for lookup table '{table_name}'"
-                self._add_project_issue("layers", msg)
-            elif len(valid_layers) > 1:
-                msg = f"Multiple 'editing' layers found for lookup table '{table_name}'"
-                self._add_project_issue("layers", msg)
-            else:
-                table_layer_map[table_name] = valid_layers[0].id()
-
-        # search the base layers (comuni, comune_progetto)
-        for table_name, layer_data in DEFAULT_BASE_LAYERS.items():
-            if layer_data["role"] == "base" and layer_data["type"] not in ["group", "service_group"]:
-                layer_id = self.find_layer_by_table_name_role(table_name, "base")
-                if layer_id:
-                    table_layer_map[table_name] = layer_id
-
-        return table_layer_map
-
-    # def _set_form_ui_file(self, layer: QgsVectorLayer, table_name: str):
-    #     form_config = layer.editFormConfig()
-    #     current_ui_path = form_config.uiForm()
-    #     if not current_ui_path:
-    #         return False
-    #     # check if the file exists
-    #     current_ui_path = Path(current_ui_path)
-    #     if not current_ui_path.exists():
-    #         ui_path = DIR_PLUGIN_ROOT / "editing" / f"{table_name}.ui"
-    #         self.log(
-    #             f"UI form file '{current_ui_path}' for layer {layer.name()} does not exist. Setting new file: '{ui_path}'",
-    #             log_level=1,
-    #         )
-    #         form_config.setUiForm(str(ui_path.absolute()))
-    #         layer.setEditFormConfig(form_config)
-    #     return True
 
     @staticmethod
     def set_project_layer_capabilities(
@@ -803,51 +696,6 @@ class MzSProjectManager:
         )
         layer.setEditorWidgetSetup(layer.fields().indexOf(field_name), setup)
 
-    def _check_default_project_relations(self):
-        rel_manager = self.current_project.relationManager()
-        relations_ok = True
-        for relation_name, relation_data in DEFAULT_RELATIONS.items():
-            rels = rel_manager.relationsByName(relation_name)
-            if not rels:
-                # self.log(f"Error: relation '{relation_name}' not found", log_level=2)
-                self._add_project_issue("project", f"Relation '{relation_name}' not found")
-                relations_ok = False
-                continue
-            if not rels[0].isValid():
-                # self.log(f"Error: relation '{relation_name}' is not valid: {rels[0].validationError()}", log_level=2)
-                self._add_project_issue(
-                    "project", f"Relation '{relation_name}' is not valid: {rels[0].validationError()}"
-                )
-                relations_ok = False
-                continue
-
-            parent_layers = self.find_layers_by_table_name(relation_data["parent"])
-            if not parent_layers:
-                self._add_project_issue("project", f"Parent layer not found for relation '{relation_name}'")
-                relations_ok = False
-                continue
-            child_layers = self.find_layers_by_table_name(relation_data["child"])
-            if not child_layers:
-                self._add_project_issue("project", f"Child layer not found for relation '{relation_name}'")
-                relations_ok = False
-                continue
-            parent_layer_ids = [
-                layer.id() for layer in parent_layers if layer.customProperty("mzs_tools/layer_role") == "editing"
-            ]
-            if rels[0].referencedLayerId() not in parent_layer_ids:
-                self._add_project_issue("project", f"Relation '{relation_name}' parent layer is not set correctly")
-                relations_ok = False
-                continue
-            child_layer_ids = [
-                layer.id() for layer in child_layers if layer.customProperty("mzs_tools/layer_role") == "editing"
-            ]
-            if rels[0].referencingLayerId() not in child_layer_ids:
-                self._add_project_issue("project", f"Relation '{relation_name}' child layer is not set correctly")
-                relations_ok = False
-                continue
-
-        return relations_ok
-
     def _add_default_project_relations(self):
         rel_manager = self.current_project.relationManager()
 
@@ -856,7 +704,7 @@ class MzSProjectManager:
             child_layer_id = self.find_layer_by_table_name_role(relation_data["child"], "editing")
             if not parent_layer_id or not child_layer_id:
                 msg = f"Error adding relations: parent or child layer not found for relation '{relation_name}'"
-                self._add_project_issue("project", msg)
+                self.log(msg, log_level=2)
                 continue
 
             # without a context the layers are resolved in QgsProject.instance(), not in a detached project
@@ -869,7 +717,7 @@ class MzSProjectManager:
 
             if not rel.isValid():
                 msg = f"Error creating relation '{relation_name}': {rel.validationError()}"
-                self._add_project_issue("project", msg)
+                self.log(msg, log_level=2)
                 continue
 
             rel_manager.addRelation(rel)

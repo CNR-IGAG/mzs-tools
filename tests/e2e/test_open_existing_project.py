@@ -51,7 +51,7 @@ def test_open_existing_project_current(plugin, qgis_iface, prj_manager, base_pro
     # check_project() -> init_manager() -> check_project_structure()
     # this verifies that required layers, relations, etc. are present
     # the final report should be empty for a valid updated project
-    assert prj_manager.project_issues == {}
+    assert prj_manager.project_issues == []
 
     # Optionally, verify specific layers or data in the project
     layers = project.mapLayers().values()
@@ -63,15 +63,15 @@ def test_open_existing_project_current(plugin, qgis_iface, prj_manager, base_pro
 
 
 @pytest.mark.parametrize(
-    "project_fixture, expected_version, expect_issues",
+    "project_fixture, expected_version",
     [
-        pytest.param("base_project_path_2_0_5", "2.0.5", False, id="base_project_path_2_0_5"),
-        pytest.param("base_project_path_2_0_0", "2.0.0", False, id="base_project_path_2_0_0"),
-        pytest.param("base_project_path_0_7", "0.7", True, id="base_project_path_0_7"),
+        pytest.param("base_project_path_2_0_5", "2.0.5", id="base_project_path_2_0_5"),
+        pytest.param("base_project_path_2_0_0", "2.0.0", id="base_project_path_2_0_0"),
+        pytest.param("base_project_path_0_7", "0.7", id="base_project_path_0_7"),
     ],
 )
 def test_open_existing_project_requires_update(
-    project_fixture, expected_version, expect_issues, request, plugin, qgis_iface, prj_manager, monkeypatch, qtbot
+    project_fixture, expected_version, request, plugin, qgis_iface, prj_manager, monkeypatch, qtbot
 ):
     """
     Test opening an existing QGIS project created with an older version of the plugin.
@@ -98,12 +98,8 @@ def test_open_existing_project_requires_update(
     assert prj_manager.project_updateable is True
     assert prj_manager.project_version == expected_version
 
-    if expect_issues:
-        # opening an outdated < 2.0.0 project should report multiple issues
-        assert prj_manager.project_issues != {}
-    else:
-        # an outdated 2.x project should not have issues
-        assert prj_manager.project_issues == {}
+    # layers and relations are not checked in projects to be updated: the update rebuilds them
+    assert prj_manager.project_issues == []
     # Verify that the update dialog was shown; a QTimer.singleShot is used to delay the dialog call
     # after opening the project, so we need to wait for it
     qtbot.waitUntil(lambda: plugin_instance.show_project_update_dialog.called, timeout=5000)
@@ -136,7 +132,7 @@ def test_open_existing_project_with_issues(
     if layer_to_remove:
         project.removeMapLayer(layer_to_remove.id())
 
-    # the issues dialog is shown after check_project() returns
+    # the issues are reported after check_project() returns
     monkeypatch.setattr(plugin_instance, "report_project_issues", Mock())
 
     # manually run check_project as qgis_iface lacks projectRead signal
@@ -149,15 +145,9 @@ def test_open_existing_project_with_issues(
 
     # check_project() -> init_manager() -> check_project_structure()
     # this verifies that required layers, relations, etc. are present
-    # check the issues dict is not empty
-    assert prj_manager.project_issues != {}
-    # expect specific issues about missing layers/relations
-    assert len(prj_manager.project_issues.get("layers", [])) > 0
-    assert len(prj_manager.project_issues.get("project", [])) > 0
-    assert "sito_puntuale" in prj_manager.project_issues.get("layers", [])[0], "Missing layer issue not detected!"
-    assert "siti_indagini_puntuali" in prj_manager.project_issues.get("project", [])[0], (
-        "Missing relation issue not detected!"
-    )
+    # the relation and the value lists depending on the removed layer are not reported
+    assert [(i.check_id, i.code) for i in prj_manager.project_issues] == [("PRJ_LAYERS", "layer_missing")]
+    assert "sito_puntuale" in prj_manager.project_issues[0].message
 
     # Optionally, verify specific layers or data in the project
     layers = project.mapLayers().values()

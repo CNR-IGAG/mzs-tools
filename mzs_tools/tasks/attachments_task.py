@@ -26,6 +26,7 @@ from qgis.core import QgsTask
 from qgis.utils import spatialite_connect
 
 from ..core.mzs_project_manager import MzSProjectManager
+from ..plugin_utils.misc import project_file_path
 
 
 def project_relative_posix(path: PurePath, project_path: PurePath) -> str:
@@ -175,8 +176,7 @@ class AttachmentsTask(QgsTask):
         self.logger.debug(f"Checking attachment {file_path} for {table_name} {id_value}...")
 
         # Get full path to the file (stored paths may use Windows separators)
-        file_full_path = self.project_path / str(file_path).replace("\\", "/")
-        file_full_path = file_full_path.resolve()
+        file_full_path = project_file_path(self.project_path, str(file_path)).resolve()
 
         # Check if the file exists
         if not file_full_path.exists():

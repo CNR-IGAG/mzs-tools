@@ -25,7 +25,6 @@ from collections.abc import Callable
 from qgis.core import (
     QgsFeatureRequest,
     QgsGeometry,
-    QgsProject,
     QgsSpatialIndex,
     QgsTask,
     QgsVectorLayer,
@@ -65,10 +64,15 @@ def _usable(geom: QgsGeometry) -> bool:
     return not (geom.isNull() or geom.isEmpty()) and geom.isGeosValid()
 
 
-def find_invalid(features: FeatureGeoms) -> list[tuple[int, str]]:
-    """Return (pkuid, "empty" | "invalid") for the empty or invalid geometries."""
+def find_invalid(features: FeatureGeoms, is_canceled: Callable[[], bool] = lambda: False) -> list[tuple[int, str]]:
+    """Return (pkuid, "empty" | "invalid") for the empty or invalid geometries.
+
+    Stops and returns the partial list when ``is_canceled()`` is true.
+    """
     result = []
     for pk, geom in features:
+        if is_canceled():
+            return result
         if geom.isNull() or geom.isEmpty():
             result.append((pk, "empty"))
         elif not geom.isGeosValid():
@@ -112,12 +116,19 @@ def find_overlaps(
     return result
 
 
-def find_outside(features: FeatureGeoms, area: QgsGeometry) -> list[int]:
-    """Return the pkuids of features not intersecting ``area``; empty geometries count as outside."""
+def find_outside(
+    features: FeatureGeoms, area: QgsGeometry, is_canceled: Callable[[], bool] = lambda: False
+) -> list[int]:
+    """Return the pkuids of features not intersecting ``area``; empty geometries count as outside.
+
+    Stops and returns the partial list when ``is_canceled()`` is true.
+    """
     engine = QgsGeometry.createGeometryEngine(area.constGet())
     engine.prepareGeometry()
     result = []
     for pk, geom in features:
+        if is_canceled():
+            return result
         if geom.isNull() or geom.isEmpty() or not engine.intersects(geom.constGet()):
             result.append(pk)
     return result
@@ -128,8 +139,12 @@ def find_zones_without_sms(
     sms_points: list[QgsGeometry],
     code_min: int = 2001,
     code_max: int = 2099,
+    is_canceled: Callable[[], bool] = lambda: False,
 ) -> list[tuple[int, int]]:
-    """Return (code, smallest pkuid) for each zone code in range with no SMS point inside its polygons."""
+    """Return (code, smallest pkuid) for each zone code in range with no SMS point inside its polygons.
+
+    Stops and returns the partial list when ``is_canceled()`` is true.
+    """
     by_code: dict[int, list[tuple[int, QgsGeometry]]] = defaultdict(list)
     for pk, code, geom in zones:
         if code is not None and code_min <= code <= code_max:
@@ -137,6 +152,8 @@ def find_zones_without_sms(
 
     result = []
     for code in sorted(by_code):
+        if is_canceled():
+            return result
         polygons = by_code[code]
         satisfied = any(
             not (geom.isNull() or geom.isEmpty()) and point.intersects(geom)
@@ -149,11 +166,19 @@ def find_zones_without_sms(
 
 
 def find_outside_coverage(
-    features: FeatureGeoms, coverage: QgsGeometry, tolerance: float = COVERAGE_TOLERANCE_M2
+    features: FeatureGeoms,
+    coverage: QgsGeometry,
+    tolerance: float = COVERAGE_TOLERANCE_M2,
+    is_canceled: Callable[[], bool] = lambda: False,
 ) -> list[tuple[int, float]]:
-    """Return (pkuid, area outside ``coverage``) for features sticking out of it by more than ``tolerance``."""
+    """Return (pkuid, area outside ``coverage``) for features sticking out of it by more than ``tolerance``.
+
+    Stops and returns the partial list when ``is_canceled()`` is true.
+    """
     result = []
     for pk, geom in features:
+        if is_canceled():
+            return result
         if geom.isNull() or geom.isEmpty():
             continue
         area = geom.difference(coverage).area()
@@ -202,11 +227,11 @@ class GeometryChecksTask(QgsTask):
             for done, (check_id, check) in enumerate(checks, start=1):
                 if self.isCanceled():
                     return False
-                items, not_run = check()
+                issues, notes = check()
                 if self.isCanceled():
                     return False
-                status = "not_run" if not_run else ("fail" if items else "pass")
-                self.results.append(CheckResult(self.definitions[check_id], status, items))
+                status = "fail" if issues else ("not_run" if notes else "pass")
+                self.results.append(CheckResult(self.definitions[check_id], status, issues + notes))
                 self.setProgress(100 * done / self.CHECK_COUNT)
         except Exception as e:
             self.exception = e
@@ -240,100 +265,120 @@ class GeometryChecksTask(QgsTask):
         features = self._load(table)
         return None if features is None else [(pk, geom) for pk, geom, _label in features]
 
-    def _not_found(self, layer_name: str) -> tuple[list[CheckItem], bool]:
-        return [CheckItem(self.tr("Layer not found: {}").format(layer_name))], True
+    def _not_found(self, table: str) -> list[CheckItem]:
+        return [CheckItem(self.tr("Layer not found: {}").format(table))]
 
-    # checks: each returns (items, not_run)
+    # checks: each returns (issues, notes); the notes explain what could not be evaluated
 
-    def _check_invalid(self) -> tuple[list[CheckItem], bool]:
-        items = []
+    def _check_invalid(self) -> tuple[list[CheckItem], list[CheckItem]]:
+        issues: list[CheckItem] = []
+        notes: list[CheckItem] = []
         for table in GEOMETRY_TABLES:
             features = self._geoms(table)
             if features is None:
+                notes += self._not_found(table)
                 continue
-            for pk, kind in find_invalid(features):
+            for pk, kind in find_invalid(features, is_canceled=self.isCanceled):
                 reason = self.tr("empty geometry") if kind == "empty" else self.tr("invalid geometry")
-                items.append(CheckItem(f"{table} #{pk}: {reason}", table, pk))
-        return items, False
+                issues.append(CheckItem(f"{table} #{pk}: {reason}", table, pk))
+        return issues, notes
 
-    def _check_overlap_self(self) -> tuple[list[CheckItem], bool]:
-        items = []
+    def _check_overlap_self(self) -> tuple[list[CheckItem], list[CheckItem]]:
+        issues: list[CheckItem] = []
+        notes: list[CheckItem] = []
         for table in NO_SELF_OVERLAPS_TABLES:
             features = self._geoms(table)
             if features is None:
+                notes += self._not_found(table)
                 continue
             for a, b, area in find_overlaps(features, is_canceled=self.isCanceled):
-                items.append(CheckItem(f"{table} #{a} ↔ #{b}: {area:.2f} m²", table, a))
-        return items, False
+                issues.append(CheckItem(f"{table} #{a} ↔ #{b}: {area:.2f} m²", table, a))
+        return issues, notes
 
-    def _check_overlap_stab_instab(self) -> tuple[list[CheckItem], bool]:
-        items = []
+    def _check_overlap_stab_instab(self) -> tuple[list[CheckItem], list[CheckItem]]:
+        issues: list[CheckItem] = []
+        notes: list[CheckItem] = []
         for instab_table, stab_table in NO_OVERLAPS_LAYER_GROUPS:
             instab = self._geoms(instab_table)
             stab = self._geoms(stab_table)
             if instab is None or stab is None:
+                for table, features in ((instab_table, instab), (stab_table, stab)):
+                    if features is None:
+                        notes += self._not_found(table)
                 continue
             for a, b, area in find_overlaps(stab, instab, is_canceled=self.isCanceled):
-                items.append(CheckItem(f"{stab_table} #{a} ↔ {instab_table} #{b}: {area:.2f} m²", stab_table, a))
-        return items, False
+                issues.append(CheckItem(f"{stab_table} #{a} ↔ {instab_table} #{b}: {area:.2f} m²", stab_table, a))
+        return issues, notes
 
-    def _check_sites_outside(self) -> tuple[list[CheckItem], bool]:
+    def _check_sites_outside(self) -> tuple[list[CheckItem], list[CheckItem]]:
         comune = self._geoms("comune_progetto")
         if comune is None:
-            return self._not_found("comune_progetto")
+            return [], self._not_found("comune_progetto")
         coverage = QgsGeometry.unaryUnion([geom for _pk, geom in comune if not (geom.isNull() or geom.isEmpty())])
         if coverage.isNull() or coverage.isEmpty():
-            return [CheckItem(self.tr("No municipality geometry"))], True
+            return [], [CheckItem(self.tr("No municipality geometry"))]
 
-        items = []
+        issues: list[CheckItem] = []
+        notes: list[CheckItem] = []
         for table in ("sito_puntuale", "sito_lineare"):
             features = self._load(table)
             if features is None:
+                notes += self._not_found(table)
                 continue
             labels = {pk: label for pk, _geom, label in features}
-            for pk in find_outside([(pk, geom) for pk, geom, _label in features], coverage):
-                items.append(CheckItem(labels[pk] or f"{table} #{pk}", table, pk))
-        return items, False
+            geoms = [(pk, geom) for pk, geom, _label in features]
+            for pk in find_outside(geoms, coverage, is_canceled=self.isCanceled):
+                issues.append(CheckItem(labels[pk] or f"{table} #{pk}", table, pk))
+        return issues, notes
 
-    def _check_sms_zones(self) -> tuple[list[CheckItem], bool]:
+    def _check_sms_zones(self) -> tuple[list[CheckItem], list[CheckItem]]:
         zones = self._load("stab_l1")
         sites = self._load("sito_puntuale")
         if zones is None:
-            return self._not_found("stab_l1")
+            return [], self._not_found("stab_l1")
         if sites is None:
-            return self._not_found("sito_puntuale")
+            return [], self._not_found("sito_puntuale")
 
         sms_points = [geom for _pk, geom, label in sites if label in self.sms_site_ids]
         zone_list = [(pk, self._zone_codes.get(pk), geom) for pk, geom, _label in zones]
-        items = [
+        issues = [
             CheckItem(self.tr("Zone {}: no SMS survey inside its polygons").format(code), "stab_l1", pk)
-            for code, pk in find_zones_without_sms(zone_list, sms_points)
+            for code, pk in find_zones_without_sms(zone_list, sms_points, is_canceled=self.isCanceled)
         ]
-        return items, False
+        return issues, []
 
-    def _check_l23_outside_l1(self) -> tuple[list[CheckItem], bool]:
+    def _check_l23_outside_l1(self) -> tuple[list[CheckItem], list[CheckItem]]:
         level1 = []
+        notes: list[CheckItem] = []
         for table in ("stab_l1", "instab_l1"):
-            level1.extend(geom for _pk, geom in (self._geoms(table) or []) if not (geom.isNull() or geom.isEmpty()))
+            geoms = self._geoms(table)
+            if geoms is None:
+                notes += self._not_found(table)
+                continue
+            level1.extend(geom for _pk, geom in geoms if not (geom.isNull() or geom.isEmpty()))
+        if notes:
+            # the coverage would be incomplete
+            return [], notes
         coverage = QgsGeometry.unaryUnion(level1) if level1 else QgsGeometry()
         if coverage.isNull() or coverage.isEmpty():
-            return [CheckItem(self.tr("No level 1 zones"))], True
+            return [], [CheckItem(self.tr("No level 1 zones"))]
 
-        items = []
+        issues: list[CheckItem] = []
         for table in ("stab_l23", "instab_l23"):
             features = self._geoms(table)
             if features is None:
+                notes += self._not_found(table)
                 continue
-            for pk, area in find_outside_coverage(features, coverage):
-                items.append(CheckItem(f"{table} #{pk}: {area:.1f} m²", table, pk))
-        return items, False
+            for pk, area in find_outside_coverage(features, coverage, is_canceled=self.isCanceled):
+                issues.append(CheckItem(f"{table} #{pk}: {area:.1f} m²", table, pk))
+        return issues, notes
 
 
 def create_geometry_checks_task(
     prj_manager, definitions: dict[str, CheckDef], sms_site_ids: set[str]
 ) -> GeometryChecksTask:
     """Build the task on the main thread, snapshotting the project layers as thread-safe feature sources."""
-    project = QgsProject.instance()
+    project = prj_manager.current_project
     sources: dict[str, tuple[QgsVectorLayerFeatureSource, str | None]] = {}
 
     wanted = [(table, "editing") for table in GEOMETRY_TABLES] + [("comune_progetto", "base")]

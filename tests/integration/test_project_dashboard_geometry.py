@@ -73,6 +73,23 @@ def test_find_overlaps_stops_when_canceled():
     assert find_overlaps(features, is_canceled=lambda: True) == []
 
 
+def test_find_functions_stop_when_canceled():
+    bowtie = QgsGeometry.fromWkt("POLYGON((0 0, 10 10, 10 0, 0 10, 0 0))")
+    assert find_invalid([(1, bowtie)]) == [(1, "invalid")]
+    assert find_invalid([(1, bowtie)], is_canceled=lambda: True) == []
+
+    assert find_outside([(1, point(20, 20))], square(0, 0, 10, 10)) == [1]
+    assert find_outside([(1, point(20, 20))], square(0, 0, 10, 10), is_canceled=lambda: True) == []
+
+    zones = [(11, 2002, square(20, 0, 30, 10))]
+    assert find_zones_without_sms(zones, []) == [(2002, 11)]
+    assert find_zones_without_sms(zones, [], is_canceled=lambda: True) == []
+
+    features = [(1, square(5, 0, 15, 10))]
+    assert len(find_outside_coverage(features, square(0, 0, 10, 10))) == 1
+    assert find_outside_coverage(features, square(0, 0, 10, 10), is_canceled=lambda: True) == []
+
+
 def test_find_invalid_reports_bowtie_and_empty_geometries():
     bowtie = QgsGeometry.fromWkt("POLYGON((0 0, 10 10, 10 0, 0 10, 0 0))")
     features = [(1, square(0, 0, 10, 10)), (2, bowtie), (3, QgsGeometry.fromWkt("POLYGON EMPTY")), (4, QgsGeometry())]
@@ -169,15 +186,16 @@ def test_geometry_checks_task_run_on_memory_layers():
     results = {r.definition.check_id: r for r in task.results}
     assert list(results) == list(definitions)
 
-    assert results["GEO_INVALID"].status == "pass"
+    # most layers are missing: nothing to report, but not everything could be evaluated
+    assert results["GEO_INVALID"].status == "not_run"
 
     overlap = results["GEO_OVERLAP_SELF"]
     assert overlap.status == "fail"
-    assert len(overlap.items) == 1
+    assert [(i.table, i.pkuid) for i in overlap.items if i.table] == [("stab_l1", 1)]
     assert overlap.items[0].label.startswith("stab_l1 #1 ↔ #2")
-    assert (overlap.items[0].table, overlap.items[0].pkuid) == ("stab_l1", 1)
+    assert all(i.label.startswith("Layer not found:") for i in overlap.items if not i.table)
 
-    assert results["GEO_OVERLAP_STAB_INSTAB"].status == "pass"
+    assert results["GEO_OVERLAP_STAB_INSTAB"].status == "not_run"
 
     outside = results["GEO_SITES_OUTSIDE"]
     assert outside.status == "not_run"
@@ -188,8 +206,8 @@ def test_geometry_checks_task_run_on_memory_layers():
     assert sms.status == "fail"
     assert [(i.table, i.pkuid) for i in sms.items] == [("stab_l1", 2), ("stab_l1", 3)]
 
-    # no stab_l23/instab_l23: nothing outside level 1
-    assert results["GEO_L23_OUTSIDE_L1"].status == "pass"
+    # instab_l1 is missing: the level 1 coverage would be incomplete
+    assert results["GEO_L23_OUTSIDE_L1"].status == "not_run"
 
 
 def test_geometry_checks_task_flags_sites_outside_comune():
@@ -219,7 +237,8 @@ def test_geometry_checks_task_flags_sites_outside_comune():
 
     outside = results["GEO_SITES_OUTSIDE"]
     assert outside.status == "fail"
-    assert [(i.label, i.table, i.pkuid) for i in outside.items] == [("OUT", "sito_puntuale", 2)]
+    assert [(i.label, i.table, i.pkuid) for i in outside.items if i.table] == [("OUT", "sito_puntuale", 2)]
+    assert "Layer not found: sito_lineare" in [i.label for i in outside.items]
     # stab_l1 is missing: SMS check cannot run, and neither can the level 1 coverage check
     assert results["GEO_SMS_ZONES"].status == "not_run"
     assert results["GEO_L23_OUTSIDE_L1"].status == "not_run"

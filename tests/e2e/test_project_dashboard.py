@@ -18,6 +18,7 @@
 # -----------------------------------------------------------------------------
 
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 from qgis.core import QgsProject
@@ -142,6 +143,34 @@ def test_sql_checks_results(checker):
         assert by_id[check_id].items == []
 
 
+def test_structure_checks_rerun_on_refresh(prj_manager, checker):
+    structure_ids = ("PRJ_VERSION", "PRJ_DB", "PRJ_LAYERS", "PRJ_RELATIONS")
+    by_id = _by_id(checker.run_sql_checks())
+    assert [by_id[i].status for i in structure_ids] == ["pass"] * 4
+
+    QgsProject.instance().relationManager().removeRelation("siti_indagini_puntuali")
+    by_id = _by_id(checker.run_sql_checks())
+    assert by_id["PRJ_RELATIONS"].status == "fail"
+    assert len(by_id["PRJ_RELATIONS"].items) == 1
+
+
+def test_missing_table_is_not_run(prj_manager, checker):
+    prj_manager.db.execute_update("DROP TABLE curve")
+    by_id = _by_id(checker.run_sql_checks())
+    assert by_id["IND_ORPHANS"].status == "not_run"
+    assert "curve" in by_id["IND_ORPHANS"].items[0].label
+    assert by_id["PRJ_DB"].status == "fail"
+
+
+def test_doc_paths_with_windows_separators(prj_manager, checker):
+    for table in ("indagini_puntuali", "indagini_lineari"):
+        prj_manager.db.execute_update(f"UPDATE {table} SET doc_ind = replace(doc_ind, '/', '\\')")
+    docs = _by_id(checker.run_sql_checks())["IND_DOC_NOT_FOUND"]
+    assert docs.status == "fail"
+    assert len(docs.items) == 2
+    assert {item.label.split(":")[0] for item in docs.items} == {"057001P238DN287", "057001L5MASW5"}
+
+
 def test_sql_checks_all_run(checker):
     """No SQL check fails to execute on a valid project (a broken query would show up as not_run)."""
     not_run = [(r.definition.check_id, r.items) for r in checker.run_sql_checks() if r.status == "not_run"]
@@ -251,7 +280,7 @@ def test_geometry_checks(prj_manager, checker):
 
 @pytest.mark.display
 def test_project_dashboard_dock(opened_project, prj_manager, qgis_iface, qtbot, tmp_path):
-    from mzs_tools.gui.dock_project_dashboard import DockProjectDashboard
+    from mzs_tools.gui.dock_project_dashboard import ROLE_CATEGORY, DockProjectDashboard
 
     dock = DockProjectDashboard(qgis_iface)
     qtbot.addWidget(dock)
@@ -260,6 +289,14 @@ def test_project_dashboard_dock(opened_project, prj_manager, qgis_iface, qtbot, 
         dock.refresh()
         assert dock.kpi_tiles["sites_p"].value() == "8"
         assert dock.checks_tree.topLevelItemCount() > 0
+
+        dock.show_check_category("project")
+        assert dock.tabs.currentWidget() is dock.tab_compliance
+        assert dock.checks_tree.currentItem().data(0, ROLE_CATEGORY) == "project"
+
+        dock._geometry_results = []
+        dock._on_geometry_failed(dock._geometry_run_id, Mock(exception=None))
+        assert dock._geometry_outdated is True
 
         report = tmp_path / "r.html"
         dock.export_html(report)

@@ -95,6 +95,7 @@ from mzs_tools.core.constants import (
     DEFAULT_RELATIONS,
 )
 from mzs_tools.core.mzs_project_manager import ComuneData, MzSProjectManager
+from mzs_tools.core.project_structure import ProjectStructureChecker
 
 # Capture real (unpatched) methods at module import time, before the autouse
 # disable_layers_added_handler fixture can replace them on the class.
@@ -589,16 +590,20 @@ class TestProjectRelations:
             assert len(relations) > 0, f"Relation '{relation_name}' should exist"
             assert relations[0].isValid(), f"Relation '{relation_name}' should be valid"
 
-    def test_check_default_project_relations_validates_correctly(self, prj_manager, sample_project_path):
+    def test_check_relations_reports_no_issue_for_default_relations(self, prj_manager, sample_project_path):
         """Test that relation checking works correctly."""
         # Add layers and relations
         prj_manager._add_default_layer_group(DEFAULT_EDITING_LAYERS, "BANCA DATI GEOGRAFICA")
         prj_manager._add_default_project_relations()
 
-        # Check relations
-        relations_ok = prj_manager._check_default_project_relations()
+        checker = ProjectStructureChecker(prj_manager)
+        editing_layers, _ = checker.check_layers()
+        # otherwise the relations check would be vacuous
+        for data in DEFAULT_RELATIONS.values():
+            assert data["parent"] in editing_layers
+            assert data["child"] in editing_layers
 
-        assert relations_ok is True, "All relations should be valid after setup"
+        assert checker.check_relations(editing_layers) == []
 
 
 class TestValueRelations:

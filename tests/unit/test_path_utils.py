@@ -20,6 +20,7 @@
 """Unit tests for path utilities and file search functions."""
 
 import shutil
+from pathlib import Path
 
 import pytest
 
@@ -28,6 +29,7 @@ from mzs_tools.plugin_utils.misc import (
     get_file_path,
     get_path_for_name,
     get_subdir_path,
+    project_file_path,
     rmtree_with_retry,
 )
 
@@ -180,3 +182,11 @@ class TestRmtreeWithRetry:
 
     def test_missing_directory_is_ignored(self, tmp_path):
         rmtree_with_retry(tmp_path / "missing")
+
+
+class TestProjectFilePath:
+    def test_windows_separators_and_spaces(self):
+        assert project_file_path(Path("/p"), " Allegati\\Documenti\\a.pdf ") == Path("/p/Allegati/Documenti/a.pdf")
+
+    def test_relative_posix(self):
+        assert project_file_path(Path("/p"), "./Allegati/a.pdf") == Path("/p/Allegati/a.pdf")
