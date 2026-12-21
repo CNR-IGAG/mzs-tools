@@ -5,6 +5,7 @@ mzs_tools/CREDITS.md
 mzs_tools/LICENSE
 
 AGENTS.md
+.omp/
 docs/development/plans/
 docs/development/standard/
 

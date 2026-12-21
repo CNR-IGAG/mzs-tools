@@ -53,6 +53,12 @@ Per maggiori informazioni sulla CC BY 4.0, visita: `<https://creativecommons.org
 Changelog
 =========
 
+v2.1.1-beta1
+    - Aggiunto lo strumento e algoritmo di processing "Pianificazione indagini MS3": pianificazione delle campagne di
+      indagine per la Microzonazione Sismica di Livello 3 con l'approccio dei Punti di Controllo (Porchia et al.,
+      2026), con reti di Punti di Controllo, associazione delle indagini esistenti, sintesi per zona, risultati in un
+      GeoPackage con stili e report HTML
+
 v2.1.0
     - Aggiornati i gruppi di layout "Carta di microzonazione sismica (FA)" e "Carta delle indagini"
     - Aggiunto un nuovo provider di processing con i primi algoritmi per la gestione dei progetti e l'elaborazione dei
