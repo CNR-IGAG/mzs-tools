@@ -126,6 +126,41 @@ def test_on_export_data_action(plugin, qgis_iface, monkeypatch):
     plugin_instance.dlg_export_data.exec.assert_called_once()
 
 
+@pytest.mark.parametrize(
+    ("rows", "sequence", "warns", "reset_sequences"),
+    [
+        (10, 10, True, False),
+        # all the data has been deleted: the IDs can restart from the original ones
+        (0, 10, False, True),
+        (0, 0, False, False),
+    ],
+)
+def test_import_data_action_resets_sequences_only_without_survey_data(
+    plugin, qgis_iface, monkeypatch, rows, sequence, warns, reset_sequences
+):
+    """Resetting the sequences of a project with survey data would make the imported keys collide with it."""
+    plugin_instance = plugin(qgis_iface)
+    # the dialog is reused: the value left by a previous import must be replaced
+    dialog = Mock(reset_sequences=not reset_sequences)
+    warning = Mock()
+    monkeypatch.setattr(QMessageBox, "warning", warning)
+    monkeypatch.setattr(plugin_instance, "dlg_import_data", dialog)
+    monkeypatch.setattr(plugin_instance.dependency_manager, "check_python_dependencies", lambda: True)
+    monkeypatch.setattr(plugin_instance.prj_manager, "is_mzs_project", True)
+    # data in a single table is enough
+    monkeypatch.setattr(
+        plugin_instance.prj_manager,
+        "count_indagini_data",
+        lambda: {"sito_puntuale": [0, 0], "sito_lineare": [rows, sequence], "curve": [0, 0]},
+    )
+
+    plugin_instance.on_import_data_action()
+
+    assert warning.called is warns
+    assert dialog.reset_sequences is reset_sequences
+    dialog.exec.assert_called_once()
+
+
 def test_on_import_data_action(plugin, qgis_iface, monkeypatch):
     """Test the on_import_data_action action callback."""
     plugin_instance = plugin(qgis_iface)

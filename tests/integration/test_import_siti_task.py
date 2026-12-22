@@ -58,15 +58,21 @@ def _write_csv(path: Path, header: list[str], rows: list[list], encoding: str = 
 
 
 @pytest.fixture
-def project_db(base_project_path_current) -> Path:
-    return base_project_path_current / "db" / "indagini.sqlite"
+def project_path(base_project_path_current) -> Path:
+    """The project receiving the data, without survey data by default."""
+    return base_project_path_current
 
 
 @pytest.fixture
-def make_task(tmp_path, base_project_path_current, project_db):
+def project_db(project_path) -> Path:
+    return project_path / "db" / "indagini.sqlite"
+
+
+@pytest.fixture
+def make_task(project_path, project_db):
     def _make(task_class, shapefile: Path, csv_files: dict, documents: Path | None = None):
         # a plain namespace: the task must only read the paths from the project manager
-        prj_manager = SimpleNamespace(db_path=project_db, project_path=base_project_path_current)
+        prj_manager = SimpleNamespace(db_path=project_db, project_path=project_path)
         proj_paths = {
             "CdI_Tabelle.mdb": {"path": None},
             "CdI_Tabelle.sqlite": {"path": None},
@@ -136,6 +142,39 @@ def _puntuali_dataset(tmp_path: Path, failing_site: int | None = None) -> tuple[
             "curve": curve,
         },
         "lineari": {},
+    }
+    return shapefile, csv_files
+
+
+def _lineari_dataset(tmp_path: Path) -> tuple[Path, dict]:
+    """A linear site of another municipality, with an indagine and a parametro."""
+    shapefile = _write_shapefile(
+        tmp_path / "Ind_ln.shp",
+        "LineString",
+        "ID_SLN",
+        {"099999L1": "LINESTRING(366000 4727000, 366100 4727100)"},
+    )
+    csv_dir = tmp_path / "csv"
+    csv_dir.mkdir()
+    csv_files = {
+        "puntuali": {},
+        "lineari": {
+            "sito_lineare": _write_csv(
+                csv_dir / "Sito_Lineare.txt",
+                ["pkey_sln", "ID_SLN", "Aquota", "Bquota", "note_sito"],
+                [[1, "099999L1", "0", "12,5", "nota"]],
+            ),
+            "indagini_lineari": _write_csv(
+                csv_dir / "Indagini_Lineari.txt",
+                ["pkey_sln", "pkey_indln", "classe_ind", "tipo_ind", "ID_INDLN"],
+                [[1, 1, "SL", "MASW", "099999L1MASW1"]],
+            ),
+            "parametri_lineari": _write_csv(
+                csv_dir / "Parametri_Lineari.txt",
+                ["pkey_indln", "pkey_parln", "tipo_parln", "ID_PARLN", "valore"],
+                [[1, 1, "VS", "099999L1MASW1VS1", "350,5"]],
+            ),
+        },
     }
     return shapefile, csv_files
 
@@ -314,34 +353,7 @@ def test_lock_on_a_child_retries_the_whole_site(qgis_app, tmp_path, project_db, 
 
 
 def test_linear_sites_keep_zero_quota_and_link_children(qgis_app, tmp_path, project_db, make_task):
-    shapefile = _write_shapefile(
-        tmp_path / "Ind_ln.shp",
-        "LineString",
-        "ID_SLN",
-        {"099999L1": "LINESTRING(366000 4727000, 366100 4727100)"},
-    )
-    csv_dir = tmp_path / "csv"
-    csv_dir.mkdir()
-    csv_files = {
-        "puntuali": {},
-        "lineari": {
-            "sito_lineare": _write_csv(
-                csv_dir / "Sito_Lineare.txt",
-                ["pkey_sln", "ID_SLN", "Aquota", "Bquota", "note_sito"],
-                [[1, "099999L1", "0", "12,5", "nota"]],
-            ),
-            "indagini_lineari": _write_csv(
-                csv_dir / "Indagini_Lineari.txt",
-                ["pkey_sln", "pkey_indln", "classe_ind", "tipo_ind", "ID_INDLN"],
-                [[1, 1, "SL", "MASW", "099999L1MASW1"]],
-            ),
-            "parametri_lineari": _write_csv(
-                csv_dir / "Parametri_Lineari.txt",
-                ["pkey_indln", "pkey_parln", "tipo_parln", "ID_PARLN", "valore"],
-                [[1, 1, "VS", "099999L1MASW1VS1", "350,5"]],
-            ),
-        },
-    }
+    shapefile, csv_files = _lineari_dataset(tmp_path)
     task = make_task(ImportSitiLineariTask, shapefile, csv_files)
 
     assert task.run() is True
@@ -355,6 +367,115 @@ def test_linear_sites_keep_zero_quota_and_link_children(qgis_app, tmp_path, proj
     assert _query(
         project_db, f"SELECT id_parln, valore FROM parametri_lineari WHERE id_indln = '{indagine_id[0][0]}'"
     ) == [(f"{indagine_id[0][0]}VS1", 350.5)]
+
+
+SURVEY_TABLES = (
+    "sito_puntuale",
+    "indagini_puntuali",
+    "parametri_puntuali",
+    "curve",
+    "sito_lineare",
+    "indagini_lineari",
+    "parametri_lineari",
+)
+
+
+def _survey_rows(db_path: Path) -> dict[str, dict[int, tuple]]:
+    """All the survey data: table -> {pkuid: row}."""
+    return {
+        table: {row[0]: row[1:] for row in _query(db_path, f"SELECT pkuid, * FROM {table}")} for table in SURVEY_TABLES
+    }
+
+
+class TestImportInProjectWithSurveyData:
+    """The imported data is added to the survey data of the project, with new keys and IDs."""
+
+    # source keys of the sites, then (table, parent table, link column, {source key: parent source key})
+    KINDS = {
+        "puntuali": (
+            ImportSitiPuntualiTask,
+            _puntuali_dataset,
+            ("sito_puntuale", {1, 2, 3}),
+            (
+                ("indagini_puntuali", "sito_puntuale", "id_spu", {1: 1, 2: 2, 4: 3}),
+                ("parametri_puntuali", "indagini_puntuali", "id_indpu", {1: 1, 2: 2, 4: 4}),
+                ("curve", "parametri_puntuali", "id_parpu", {1: 1, 2: 2, 4: 4}),
+            ),
+        ),
+        "lineari": (
+            ImportSitiLineariTask,
+            _lineari_dataset,
+            ("sito_lineare", {1}),
+            (
+                ("indagini_lineari", "sito_lineare", "id_sln", {1: 1}),
+                ("parametri_lineari", "indagini_lineari", "id_indln", {1: 1}),
+            ),
+        ),
+    }
+
+    @pytest.fixture
+    def project_path(self, base_project_path_current_imported) -> Path:
+        # the sample project has no curves: add one
+        conn = sqlite3.connect(str(base_project_path_current_imported / "db" / "indagini.sqlite"))
+        try:
+            conn.execute(
+                "INSERT INTO curve (id_parpu, cond_curve, varx, vary) "
+                "SELECT id_parpu, 1, 7, 8 FROM parametri_puntuali ORDER BY pkuid LIMIT 1"
+            )
+            conn.commit()
+        finally:
+            conn.close()
+        return base_project_path_current_imported
+
+    def _import_and_check(self, kind: str, project_db: Path, make_task, shapefile: Path, csv_files: dict):
+        """Run the import, and check that it only adds the source data, linked as in the source."""
+        task_class, _, (site_table, site_keys), children = self.KINDS[kind]
+        before = _survey_rows(project_db)
+        sequences = dict(_query(project_db, "SELECT name, seq FROM sqlite_sequence"))
+        assert all(before[table] for table in (site_table, *(child[0] for child in children)))
+
+        task = make_task(task_class, shapefile, csv_files)
+        assert task.run() is True
+        assert (task.sites_imported, task.sites_failed, task.sites_skipped, task.children_failed) == (
+            len(site_keys),
+            0,
+            0,
+            0,
+        )
+
+        after = _survey_rows(project_db)
+        expected_keys = {table: set() for table in SURVEY_TABLES}
+        expected_keys[site_table] = {key + sequences[site_table] for key in site_keys}
+        for table, _parent, _link, links in children:
+            expected_keys[table] = {key + sequences[table] for key in links}
+        for table in SURVEY_TABLES:
+            assert {k: row for k, row in after[table].items() if k in before[table]} == before[table], table
+            assert after[table].keys() - before[table].keys() == expected_keys[table], table
+
+        for table, parent, link, links in children:
+            # an orphan would be missing from the join, a duplicated parent ID would add rows
+            stored_links = _query(
+                project_db,
+                f"SELECT c.pkuid, p.pkuid FROM {table} c JOIN {parent} p ON c.{link} = p.{link} "
+                f"WHERE c.pkuid > {sequences[table]} ORDER BY c.pkuid",
+            )
+            assert stored_links == [
+                (key + sequences[table], parent_key + sequences[parent]) for key, parent_key in sorted(links.items())
+            ], table
+
+    @pytest.mark.parametrize("kind", ["puntuali", "lineari"])
+    def test_existing_data_is_kept_and_new_data_is_linked(self, qgis_app, tmp_path, project_db, make_task, kind):
+        dataset = self.KINDS[kind][1](tmp_path)
+
+        self._import_and_check(kind, project_db, make_task, *dataset)
+
+    @pytest.mark.parametrize("kind", ["puntuali", "lineari"])
+    def test_repeated_import_adds_a_separate_copy(self, qgis_app, tmp_path, project_db, make_task, kind):
+        """Duplicates are not detected: the second import must not alter or link to the data of the first one."""
+        dataset = self.KINDS[kind][1](tmp_path)
+
+        self._import_and_check(kind, project_db, make_task, *dataset)
+        self._import_and_check(kind, project_db, make_task, *dataset)
 
 
 def test_copy_attachment_never_returns_a_name_that_was_not_copied(
