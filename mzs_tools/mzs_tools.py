@@ -263,15 +263,6 @@ class MzSTools:
         layers_menu_button.setToolTip(self.tr("Tools for managing MzS Tools QGIS layers"))
         menu_layers = QMenu(layers_menu_button)
         self.toolbar.addWidget(layers_menu_button)
-        check_project_action = self.add_action(
-            QgsApplication.getThemeIcon("mIconQgsProjectFile.svg"),
-            text=self.tr("Check the integrity of the current MzS Tools QGIS project"),
-            status_tip=self.tr("Check the current MzS Tools QGIS project for common issues"),
-            callback=self.on_check_project_action,
-            parent=self.iface.mainWindow(),
-            add_to_toolbar=False,
-        )
-        menu_layers.addAction(check_project_action)  # type: ignore[arg-type]
         add_default_layers_action = self.add_action(
             QgsApplication.getThemeIcon("mActionAddLayer.svg"),
             text=self.tr("Replace/repair default MzS Tools project layers"),
@@ -317,21 +308,32 @@ class MzSTools:
         menu_layers.addAction(load_ogc_services_action)  # type: ignore[arg-type]
         layers_menu_button.setMenu(menu_layers)
 
-        self.toolbar.addSeparator()
+        data_menu_button = QToolButton(self.toolbar)
+        data_menu_button.setIcon(QgsApplication.getThemeIcon("mIconTableLayer.svg"))
+        data_menu_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        data_menu_button.setToolTip(self.tr("Data management"))
+        menu_data = QMenu(data_menu_button)
+        self.toolbar.addWidget(data_menu_button)
 
-        self.add_action(
+        import_data_action = self.add_action(
             str(ico_importa),
             text=self.tr("Import project folder from geodatabase"),
             callback=self.on_import_data_action,
             parent=self.iface.mainWindow(),
+            add_to_toolbar=False,
         )
+        menu_data.addAction(import_data_action)  # type: ignore[arg-type]
 
-        self.add_action(
+        export_data_action = self.add_action(
             str(ico_esporta),
             text=self.tr("Export data to Ms standard data structure"),
             callback=self.on_export_data_action,
             parent=self.iface.mainWindow(),
+            add_to_toolbar=False,
         )
+        menu_data.addAction(export_data_action)  # type: ignore[arg-type]
+
+        menu_data.addSeparator()
 
         self.survey_dashboard_action = self.add_action(
             QgsApplication.getThemeIcon("mActionFormView.svg"),
@@ -339,11 +341,13 @@ class MzSTools:
             status_tip=self.tr("Browse and edit sites, surveys and parameters, with survey log graphs"),
             callback=self.on_survey_dashboard_action,
             parent=self.iface.mainWindow(),
+            add_to_toolbar=False,
         )
         self.survey_dashboard_action.setCheckable(True)
+        menu_data.addAction(self.survey_dashboard_action)  # type: ignore[arg-type]
 
         ico_survey_report = DIR_PLUGIN_ROOT / "resources" / "icons" / "ico_survey_report.svg"
-        self.add_action(
+        survey_report_action = self.add_action(
             str(ico_survey_report),
             text=self.tr("Survey report"),
             status_tip=self.tr(
@@ -351,10 +355,12 @@ class MzSTools:
             ),
             callback=self.on_survey_report_action,
             parent=self.iface.mainWindow(),
+            add_to_toolbar=False,
         )
+        menu_data.addAction(survey_report_action)  # type: ignore[arg-type]
 
         ico_ms3_planning = DIR_PLUGIN_ROOT / "resources" / "icons" / "ico_ms3_planning.svg"
-        self.add_action(
+        ms3_planning_action = self.add_action(
             str(ico_ms3_planning),
             text=self.tr("MS3 survey planning"),
             status_tip=self.tr(
@@ -362,7 +368,12 @@ class MzSTools:
             ),
             callback=self.on_ms3_planning_action,
             parent=self.iface.mainWindow(),
+            add_to_toolbar=False,
         )
+        menu_data.addAction(ms3_planning_action)  # type: ignore[arg-type]
+        data_menu_button.setMenu(menu_data)
+
+        self.toolbar.addSeparator()
 
         ico_dashboard = DIR_PLUGIN_ROOT / "resources" / "icons" / "ico_dashboard.svg"
         self.project_dashboard_action = self.add_action(
@@ -664,14 +675,6 @@ class MzSTools:
         self.dlg_ms3_planning.show()
         self.dlg_ms3_planning.raise_()
         self.dlg_ms3_planning.activateWindow()
-
-    @require_mzs_project
-    def on_check_project_action(self):
-        if self.prj_manager.check_project_structure():
-            self._log_project_issues()
-            self.show_project_issues()
-        else:
-            self.log(self.tr("No issues found in the project structure."), log_level=3, push=True)
 
     @require_mzs_project
     def on_load_default_print_layouts_action(self):
@@ -1031,16 +1034,13 @@ class MzSTools:
         remove_message_bar_item(self.iface.messageBar(), self.issues_message)
         self.issues_message = None
 
-    def _log_project_issues(self) -> None:
-        lines = "\n".join(f"- [{i.check_id} {i.code}] {i.message}" for i in self.prj_manager.project_issues)
-        self.log(f"Project structure issues:\n{lines}", log_level=1)
-
     def report_project_issues(self):
         issues = self.prj_manager.project_issues
         if not issues:
             return
         self._remove_issues_message()
-        self._log_project_issues()
+        lines = "\n".join(f"- [{i.check_id} {i.code}] {i.message}" for i in issues)
+        self.log(f"Project structure issues:\n{lines}", log_level=1)
         self.issues_message = self.log(
             self.tr("Issues found in the project structure: {0}").format(len(issues)),
             log_level=1,

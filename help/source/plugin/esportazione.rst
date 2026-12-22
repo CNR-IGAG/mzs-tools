@@ -10,7 +10,8 @@ La struttura di archiviazione generata dal plugin MzSTools non corrisponde esatt
 MS, in quanto è ottimizzata per l’utilizzo con QGIS.
 
 La generazione di una struttura conforme agli Standard deve quindi essere considerata come fase finale del flusso di
-lavoro e può essere eseguita tramite l'apposito strumento di esportazione |ico3| presente sulla toolbar.
+lavoro e può essere eseguita tramite l'apposito strumento di esportazione |ico3| presente nel menu *Gestione dati*
+della toolbar.
 
 .. image:: ../img/esportazione.png
   :width: 450

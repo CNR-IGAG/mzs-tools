@@ -23,7 +23,6 @@ from unittest.mock import Mock
 import pytest
 from qgis.PyQt.QtWidgets import QFileDialog, QMessageBox
 
-from mzs_tools.core.project_structure import ProjectIssue
 from mzs_tools.gui.dlg_create_project import DlgCreateProject
 from mzs_tools.gui.dlg_metadata_edit import DlgMetadataEdit
 
@@ -474,35 +473,3 @@ def test_on_load_default_print_layouts_action(plugin, qgis_iface, monkeypatch):
         backup_label="backup", backup_timestamp=True
     )
     plugin_instance.prj_manager.load_print_layouts.assert_called_once()
-
-
-def test_on_check_project_action(plugin, qgis_iface, monkeypatch):
-    """Test the on_check_project_action action callback."""
-    plugin_instance = plugin(qgis_iface)
-
-    # Action should not run if no mzs tools project is loaded
-    monkeypatch.setattr(plugin_instance.prj_manager, "is_mzs_project", False)
-    monkeypatch.setattr(plugin_instance.prj_manager, "check_project_structure", Mock())
-    plugin_instance.on_check_project_action()
-    # Should return early without calling check_project_structure
-    plugin_instance.prj_manager.check_project_structure.assert_not_called()
-
-    # Set up for MzS project loaded
-    monkeypatch.setattr(plugin_instance.prj_manager, "is_mzs_project", True)
-
-    # No issues: a push message is logged
-    monkeypatch.setattr(plugin_instance.prj_manager, "check_project_structure", lambda: [])
-    mock_log = Mock()
-    monkeypatch.setattr(plugin_instance, "log", mock_log)
-    plugin_instance.on_check_project_action()
-    mock_log.assert_called_once()
-    assert mock_log.call_args.kwargs == {"log_level": 3, "push": True}
-
-    # Issues: the dashboard is shown on the structure checks
-    issues = [ProjectIssue("PRJ_LAYERS", "layer_missing", "x")]
-    plugin_instance.prj_manager.project_issues = issues
-    monkeypatch.setattr(plugin_instance.prj_manager, "check_project_structure", lambda: issues)
-    mock_show = Mock()
-    monkeypatch.setattr(plugin_instance, "show_project_issues", mock_show)
-    plugin_instance.on_check_project_action()
-    mock_show.assert_called_once()

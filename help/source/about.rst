@@ -22,9 +22,13 @@ This project is licensed under the **GPL-3.0 License**.
 
 **Acknowledgements**
 
-* External libraries:
+* Additional tools and libraries:
+    * `QGIS Plugin Templater <https://gitlab.com/Oslandia/qgis/template-qgis-plugin>`_
+    * `qgis-plugin-ci <https://github.com/opengisch/qgis-plugin-ci>`_
+    * `pytest-qgis <https://github.com/osgeosuomi/pytest-qgis>`_
     * `UCanAccess <https://github.com/spannm/ucanaccess>`_ (Apache-2.0 license)
     * `JayDeBeApi <https://github.com/baztian/jaydebeapi>`_ (LGPL-3.0 license)
+* MS3 survey planning (control points) implements the algorithms of Porchia, A., D'Agostino, A., Tortorici, G., Peronace, E., Ortolano, G., & Catalano, S. (2026). *Python modules for GIS-based planning of Level 3 Seismic Microzonation investigation campaigns* (Version 1.0.0). Zenodo. `doi:10.5281/zenodo.18214590 <https://doi.org/10.5281/zenodo.18214590>`_ - CC BY 4.0 license; integrated in MzS Tools by G. Cosentino and F. Pennica
 * 'CNR' logo, 'IGAG' logo, 'LabGIS' logo, 'DPC' logo, 'Conferenza regioni e provincie autonome' logo and 'Regioni' logos belong to their respective owners who retain all rights in law;
 * Italian administrative boundaries data by `Istituto Nazionale di Statistica (ISTAT) <https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/>`_ - CC BY 4.0 Deed;
 
@@ -58,6 +62,10 @@ v2.1.1-beta1
       indagine per la Microzonazione Sismica di Livello 3 con l'approccio dei Punti di Controllo (Porchia et al.,
       2026), con reti di Punti di Controllo, associazione delle indagini esistenti, sintesi per zona, risultati in un
       GeoPackage con stili e report HTML
+    - Toolbar riorganizzata: importazione, esportazione, cruscotto dati delle indagini, report indagini e pianificazione
+      indagini MS3 sono ora nel nuovo menu "Gestione dati"
+    - Rimosso lo strumento di controllo dell'integrità del progetto: i controlli vengono eseguiti automaticamente
+      all'apertura del progetto e dal cruscotto del progetto
 
 v2.1.0
     - Aggiornati i gruppi di layout "Carta di microzonazione sismica (FA)" e "Carta delle indagini"

@@ -154,8 +154,8 @@ misure HVSR, organizzati ad albero, con il **log grafico** di ciascuna indagine.
 inserimento descritte nelle sezioni precedenti, che restano comunque disponibili: i dati sono gli stessi e le modifiche
 fatte in un modo sono visibili anche nell'altro.
 
-Il pannello si apre e si chiude con il pulsante **Cruscotto dati delle indagini** della toolbar di MzS Tools; è
-disponibile solo con un progetto MzS Tools aperto.
+Il pannello si apre e si chiude con la voce **Cruscotto dati delle indagini** del menu *Gestione dati* della toolbar di
+MzS Tools; è disponibile solo con un progetto MzS Tools aperto.
 
 .. image:: ../img/dashboard_dati.png
   :width: 350

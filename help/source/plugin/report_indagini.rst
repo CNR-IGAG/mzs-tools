@@ -6,10 +6,10 @@ Report delle indagini
 .. |ico_survey_report| image:: ../img/ico_survey_report.png
   :height: 25
 
-Lo strumento |ico_survey_report| **Report indagini** della toolbar di MzS Tools (disponibile anche nel menu del plugin)
-crea un **report in formato pagina web** (file ``.html``) con le indagini di un tipo (``tipo_ind``) presenti nel
-database del progetto: tabelle filtrabili, grafici dei parametri e, per le stratigrafie, alcune elaborazioni utili alla
-redazione dello studio di MS:
+Lo strumento |ico_survey_report| **Report indagini**, nel menu *Gestione dati* della toolbar di MzS Tools (disponibile
+anche nel menu del plugin), crea un **report in formato pagina web** (file ``.html``) con le indagini di un tipo
+(``tipo_ind``) presenti nel database del progetto: tabelle filtrabili, grafici dei parametri e, per le stratigrafie,
+alcune elaborazioni utili alla redazione dello studio di MS:
 
 - le **colonne stratigrafiche identiche** (indagini con la stessa sequenza di litologie);
 - la scelta di **un solo SMS per Tipo_z** delle zone stabili (``stab_l1``);

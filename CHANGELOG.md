@@ -3,6 +3,8 @@
 ## [2.1.1-beta1] - 2026-12-21
 
 - Added "MS3 survey planning" tool and processing algorithm: planning of the Level 3 Seismic Microzonation survey campaigns with the Control Point approach (Porchia et al., 2026), with Control Point networks, association of the existing surveys, summaries by zone, results in a styled GeoPackage and an HTML report
+- Reorganized the toolbar: import, export, survey data dashboard, survey report and MS3 survey planning are now in the new "Data management" menu
+- Removed the project integrity check tool: the checks run automatically when a project is opened and in the project dashboard
 
 ## [2.1.0] - 2026-12-16
 

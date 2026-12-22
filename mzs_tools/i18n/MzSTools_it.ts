@@ -5276,7 +5276,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation>Nuovo progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="322"/>
+        <location filename="../mzs_tools.py" line="318"/>
         <source>Import project folder from geodatabase</source>
         <translation>Importa dati da un progetto esistente</translation>
     </message>
@@ -5316,12 +5316,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation>Modifica i metadati del progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="389"/>
+        <location filename="../mzs_tools.py" line="400"/>
         <source>MzS Tools Settings</source>
         <translation>Impostazioni di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="827"/>
+        <location filename="../mzs_tools.py" line="830"/>
         <source>Warning</source>
         <translation>Attenzione</translation>
     </message>
@@ -5336,7 +5336,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Non è al momento possibile rinominare un layer richiesto dal plugin MzS Tools! Si prega di ritornare al nome precedente per evitare possibili problemi.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="410"/>
+        <location filename="../mzs_tools.py" line="421"/>
         <source>MzS Tools Help</source>
         <translation>Aiuto di MzS Tools</translation>
     </message>
@@ -5346,12 +5346,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">ATTENZIONE!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="539"/>
+        <location filename="../mzs_tools.py" line="550"/>
         <source>Close the current project before creating a new one.</source>
         <translation>Chiudi il progetto corrente prima di crearne uno nuovo.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="621"/>
+        <location filename="../mzs_tools.py" line="632"/>
         <source>Error during project creation</source>
         <translation>Errore durante la creazione del progetto</translation>
     </message>
@@ -5366,7 +5366,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation type="obsolete">Il progetto è stato creato correttamente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="976"/>
+        <location filename="../mzs_tools.py" line="979"/>
         <source>MzS Tools - Project Update</source>
         <translation>MzS Tools - Aggiornamento del progetto</translation>
     </message>
@@ -5381,12 +5381,12 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <translation>Il tool deve essere utilizzato all'interno di un progetto di MS aperto!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="980"/>
+        <location filename="../mzs_tools.py" line="983"/>
         <source>Do you want to proceed?</source>
         <translation>Vuoi proseguire?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="993"/>
+        <location filename="../mzs_tools.py" line="996"/>
         <source>It is possible to cancel the update process and continue using the current project version, but it is highly recommended to proceed with the update to avoid possible issues.
 The QGIS project content (layers, styles, symbols, print layout) will be updated to the latest plugin version.
 The database will be updated if necessary but all data will be preserved.
@@ -5454,50 +5454,50 @@ Il progetto corrente verrà salvato in una cartella di backup prima dell'aggiorn
     <message>
         <location filename="../mzs_tools.py" line="266"/>
         <source>Check the integrity of the current MzS Tools QGIS project</source>
-        <translation>Controlla l'integrità del progetto QGIS corrente di MzS Tools</translation>
+        <translation type="obsolete">Controlla l'integrità del progetto QGIS corrente di MzS Tools</translation>
     </message>
     <message>
         <location filename="../mzs_tools.py" line="266"/>
         <source>Check the current MzS Tools QGIS project for common issues</source>
-        <translation>Effettua un controllo del progetto QGIS corrente per individuare errori comuni</translation>
+        <translation type="obsolete">Effettua un controllo del progetto QGIS corrente per individuare errori comuni</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="275"/>
+        <location filename="../mzs_tools.py" line="266"/>
         <source>Replace/repair default MzS Tools project layers</source>
         <translation>Ripristina/sostituisci i layer di default del progetto MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="275"/>
+        <location filename="../mzs_tools.py" line="266"/>
         <source>Replace or repair the default MzS Tools project layers to fix common issues</source>
         <translation>Ripristina o sostituisci i layer di default del progetto MzS Tools per risolvere problemi comuni</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="285"/>
+        <location filename="../mzs_tools.py" line="276"/>
         <source>Load default MzS Tools print layouts</source>
         <translation>Carica i layout di stampa di default di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="285"/>
+        <location filename="../mzs_tools.py" line="276"/>
         <source>Load the default MzS Tools print layouts, existing layouts will be preserved</source>
         <translation>Carica i layout di stampa di default di MzS Tools, i layout esistenti verranno conservati</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="307"/>
+        <location filename="../mzs_tools.py" line="298"/>
         <source>Load WMS/WFS services</source>
         <translation>Carica servizi WMS/WFS</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="307"/>
+        <location filename="../mzs_tools.py" line="298"/>
         <source>Load useful OGC services (such as regional CTR and MS services) in the current project</source>
         <translation>Carica servizi OGC utili (quali CTR regionali e servizi MS) nel progetto corrente</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="329"/>
+        <location filename="../mzs_tools.py" line="327"/>
         <source>Export data to Ms standard data structure</source>
         <translation>Esporta i dati in una struttura conforme agli Standard MS</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="556"/>
+        <location filename="../mzs_tools.py" line="567"/>
         <source>This tool allows to open an existing Seismic Microzonation project based on italian &apos;Standard MS&apos; by creating a new MzS Tools project for the provided municipality and then importing the data from the &apos;Standard MS&apos; project.
 
 The original project data format must be: 
@@ -5522,12 +5522,12 @@ Il formato dei dati del progetto originale deve essere:
         <translation type="obsolete">Nessun problema rilevato nel progetto corrente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="678"/>
+        <location filename="../mzs_tools.py" line="681"/>
         <source>MzS Tools - Load default print layouts</source>
         <translation>MzS Tools - Carica i layout di stampa di default</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="678"/>
+        <location filename="../mzs_tools.py" line="681"/>
         <source>Load the default MzS Tools print layouts. The existing layouts will be preserved.
 
 Do you want to proceed?</source>
@@ -5536,17 +5536,17 @@ Do you want to proceed?</source>
 Vuoi procedere?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="688"/>
+        <location filename="../mzs_tools.py" line="691"/>
         <source>Print layouts loaded.</source>
         <translation>Layout di stampa caricati.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="710"/>
+        <location filename="../mzs_tools.py" line="713"/>
         <source>Warning!</source>
         <translation>Attenzione!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="711"/>
+        <location filename="../mzs_tools.py" line="714"/>
         <source>The project already contains &apos;Indagini&apos; data (siti, indagini, parametri, curve).
 
 The imported data numeric IDs (and composite ID such as &apos;ID_SPU&apos;, &apos;ID_INDPU&apos;, etc.), will be different from the original data.
@@ -5559,12 +5559,12 @@ Gli ID numerici dei dati importati (e gli ID composti quali 'ID_SPU', 'ID_INDPU'
 Per conservare gli ID originali è necessario utilizzare un progetto vuoto, oppure eliminare tutti i dati delle indagini puntuali e lineari prima di procedere all'importazione.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="1014"/>
+        <location filename="../mzs_tools.py" line="1017"/>
         <source>Project update cancelled! Most of the plugin functionality will be disabled until the project is updated. It is highly recommended to update the project to avoid possible issues.</source>
         <translation>Aggiornamento del progetto annullato! La maggior parte delle funzionalità del plugin verranno disabilitate. E' fortemente consigliato procedere all'aggiornamento per evitare possibili problemi.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="1019"/>
+        <location filename="../mzs_tools.py" line="1022"/>
         <source>Update project</source>
         <translation>Aggiorna progetto</translation>
     </message>
@@ -5578,27 +5578,27 @@ It is suggested to use the &apos;Replace/repair layers&apos; function in the MzS
 Utilizzare gli strumenti per la gestione dei layer nella toolbar di MzS Tools per provare a risolverli.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="977"/>
+        <location filename="../mzs_tools.py" line="980"/>
         <source>The project will be updated from version</source>
         <translation>Il progetto verrà aggiornato dalla versione</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="978"/>
+        <location filename="../mzs_tools.py" line="981"/>
         <source>to version</source>
         <translation>alla versione</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="807"/>
+        <location filename="../mzs_tools.py" line="810"/>
         <source>Select backup directory</source>
         <translation>Seleziona la cartella in cui effettuare il backup</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="840"/>
+        <location filename="../mzs_tools.py" line="843"/>
         <source>Project backup created in:</source>
         <translation>Backup del progetto creato in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="795"/>
+        <location filename="../mzs_tools.py" line="798"/>
         <source>Error during database backup:</source>
         <translation>Errore durante il backup del database:</translation>
     </message>
@@ -5608,32 +5608,32 @@ Utilizzare gli strumenti per la gestione dei layer nella toolbar di MzS Tools pe
         <translation>Errore di MzS Tools</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="802"/>
+        <location filename="../mzs_tools.py" line="805"/>
         <source>Database backup created in:</source>
         <translation>Backup del database creato in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="818"/>
+        <location filename="../mzs_tools.py" line="821"/>
         <source>The backup directory cannot be the same as the project directory. Select a different directory.</source>
         <translation>Il percorso del backup non può essere lo stesso di quello del progetto. Seleziona una cartella differente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="824"/>
+        <location filename="../mzs_tools.py" line="827"/>
         <source>The selected directory seems to contain an MzS Tools project. Select a different directory.</source>
         <translation>La cartella selezionata sembra contenere un progetto di MzS Tools. Seleziona una cartella differente.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="833"/>
+        <location filename="../mzs_tools.py" line="836"/>
         <source>Error during project backup:</source>
         <translation>Errore durante il backup del progetto:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="599"/>
+        <location filename="../mzs_tools.py" line="610"/>
         <source>Project created successfully in:</source>
         <translation>Progetto creato correttamente in:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="385"/>
+        <location filename="../mzs_tools.py" line="396"/>
         <source>Additional Tools and Plugin Info</source>
         <translation>Strumenti Aggiuntivi e Informazioni sul Plugin</translation>
     </message>
@@ -5689,22 +5689,22 @@ Do you want to reinstall them anyway?</source>
 Vuoi reinstallarle comunque?</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="399"/>
+        <location filename="../mzs_tools.py" line="410"/>
         <source>Check Plugin Dependencies</source>
         <translation>Controllo Dipendenze Plugin</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="399"/>
+        <location filename="../mzs_tools.py" line="410"/>
         <source>Check Python dependencies and Java JVM for Access database support</source>
         <translation>Controlla l'installazione delle librerie Python e della JVM per l'accesso ai database Access</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="865"/>
+        <location filename="../mzs_tools.py" line="868"/>
         <source>Python dependencies</source>
         <translation>Dipendenze Python</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="869"/>
+        <location filename="../mzs_tools.py" line="872"/>
         <source>Connection to Access test database successful</source>
         <translation>Connessione al database Access riuscita</translation>
     </message>
@@ -5724,12 +5724,12 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="889"/>
+        <location filename="../mzs_tools.py" line="892"/>
         <source>MzS Tools - Dependency Manager</source>
         <translation>MzS Tools - Manager Dipendenze</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="882"/>
+        <location filename="../mzs_tools.py" line="885"/>
         <source>All dependencies are installed and the connection to Access database is successful.
 
 </source>
@@ -5738,7 +5738,7 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="889"/>
+        <location filename="../mzs_tools.py" line="892"/>
         <source>Some dependencies are missing or the connection to Access database failed.
 
 </source>
@@ -5747,12 +5747,12 @@ Consulta il manuale del plugin per ulteriori informazioni.
 </translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="867"/>
+        <location filename="../mzs_tools.py" line="870"/>
         <source>Java JRE v. 11 or later</source>
         <translation>Java JRE v. 11 o successiva</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="875"/>
+        <location filename="../mzs_tools.py" line="878"/>
         <source>
 
 Java JRE (v. 11 or later) was not detected.
@@ -5777,74 +5777,74 @@ Consulta il manuale del plugin per ulteriori informazioni.
         <translation>Crea un nuovo progetto MzS Tools multi-comunale unendo progetti esistenti</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="784"/>
+        <location filename="../mzs_tools.py" line="787"/>
         <source>This tool is not available for multi-municipality projects.</source>
         <translation>Questo strumento non è disponibile per i progetti multi-comunali.</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="984"/>
+        <location filename="../mzs_tools.py" line="987"/>
         <source>Changes to be applied:</source>
         <translation>Modifiche da applicare:</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="986"/>
+        <location filename="../mzs_tools.py" line="989"/>
         <source>  Project version &lt; 2.0.0 will be completely cleared and rebuilt!</source>
         <translation>  Il progetto con versione &lt; 2.0.0 verrà completamente svuotato e ricostruito!</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="336"/>
+        <location filename="../mzs_tools.py" line="338"/>
         <source>Survey data dashboard</source>
         <translation>Cruscotto dati delle indagini</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="336"/>
+        <location filename="../mzs_tools.py" line="338"/>
         <source>Browse and edit sites, surveys and parameters, with survey log graphs</source>
         <translation>Consulta e modifica siti, indagini e parametri, con i log grafici delle indagini</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="368"/>
+        <location filename="../mzs_tools.py" line="379"/>
         <source>Project dashboard</source>
         <translation>Cruscotto del progetto</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="368"/>
+        <location filename="../mzs_tools.py" line="379"/>
         <source>Project statistics, charts, deliverables status and Standard MS 4.2 compliance checks</source>
         <translation>Statistiche e grafici del progetto, stato degli elaborati e controlli di conformità agli Standard MS 4.2</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="295"/>
+        <location filename="../mzs_tools.py" line="286"/>
         <source>Clean polygon topology</source>
         <translation>Pulizia topologica dei poligoni</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="295"/>
+        <location filename="../mzs_tools.py" line="286"/>
         <source>Remove overlaps, small polygons and small gaps in the Stab, Instab and Geotec layers</source>
         <translation>Rimuove sovrapposizioni, poligoni piccoli e piccoli vuoti nei layer Stab, Instab e Geotec</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="346"/>
+        <location filename="../mzs_tools.py" line="350"/>
         <source>Survey report</source>
         <translation>Report indagini</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="346"/>
+        <location filename="../mzs_tools.py" line="350"/>
         <source>HTML report of the surveys of a type, SMS stratigraphic columns per Tipo_z, Vs profiles and NTC 2018 subsoil category</source>
         <translation>Report HTML delle indagini di un tipo, colonne stratigrafiche SMS per Tipo_z, profili di Vs e categoria di sottosuolo NTC 2018</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="357"/>
+        <location filename="../mzs_tools.py" line="363"/>
         <source>MS3 survey planning</source>
         <translation>Pianificazione indagini MS3</translation>
     </message>
     <message>
-        <location filename="../mzs_tools.py" line="357"/>
+        <location filename="../mzs_tools.py" line="363"/>
         <source>Control point analysis of the existing surveys and planning of the MS3 survey campaign (Porchia et al., 2026)</source>
         <translation>Analisi a Punti di Controllo delle indagini esistenti e pianificazione della campagna di indagini MS3 (Porchia et al., 2026)</translation>
     </message>
     <message>
         <location filename="../mzs_tools.py" line="674"/>
         <source>No issues found in the project structure.</source>
-        <translation>Nessun problema rilevato nella struttura del progetto.</translation>
+        <translation type="obsolete">Nessun problema rilevato nella struttura del progetto.</translation>
     </message>
     <message>
         <location filename="../mzs_tools.py" line="1044"/>
@@ -5855,6 +5855,11 @@ Consulta il manuale del plugin per ulteriori informazioni.
         <location filename="../mzs_tools.py" line="1044"/>
         <source>Show issues</source>
         <translation>Mostra i problemi</translation>
+    </message>
+    <message>
+        <location filename="../mzs_tools.py" line="314"/>
+        <source>Data management</source>
+        <translation>Gestione dati</translation>
     </message>
 </context>
 <context>
@@ -6434,7 +6439,7 @@ Consulta il manuale del plugin per ulteriori informazioni.
     <message>
         <location filename="../core/project_structure.py" line="102"/>
         <source>Invalid project version &apos;{0}&apos; in {1}</source>
-        <translation>Versione del progetto &apos;{0}&apos; non valida in {1}</translation>
+        <translation>Versione del progetto '{0}' non valida in {1}</translation>
     </message>
     <message>
         <location filename="../core/project_structure.py" line="107"/>
@@ -6459,57 +6464,57 @@ Consulta il manuale del plugin per ulteriori informazioni.
     <message>
         <location filename="../core/project_structure.py" line="132"/>
         <source>Table &apos;{0}&apos; not found in the project database</source>
-        <translation>Tabella &apos;{0}&apos; non trovata nel database del progetto</translation>
+        <translation>Tabella '{0}' non trovata nel database del progetto</translation>
     </message>
     <message>
         <location filename="../core/project_structure.py" line="166"/>
         <source>No layer found for table &apos;{0}&apos;</source>
-        <translation>Nessun layer trovato per la tabella &apos;{0}&apos;</translation>
+        <translation>Nessun layer trovato per la tabella '{0}'</translation>
     </message>
     <message>
         <location filename="../core/project_structure.py" line="171"/>
         <source>Several layers found for table &apos;{0}&apos;: {1}</source>
-        <translation>Più layer trovati per la tabella &apos;{0}&apos;: {1}</translation>
+        <translation>Più layer trovati per la tabella '{0}': {1}</translation>
     </message>
     <message>
         <location filename="../core/project_structure.py" line="176"/>
         <source>Layer &apos;{0}&apos; (table &apos;{1}&apos;) is not valid: its data source cannot be read</source>
-        <translation>Il layer &apos;{0}&apos; (tabella &apos;{1}&apos;) non è valido: impossibile leggere la sua origine dati</translation>
+        <translation>Il layer '{0}' (tabella '{1}') non è valido: impossibile leggere la sua origine dati</translation>
     </message>
     <message>
         <location filename="../core/project_structure.py" line="179"/>
         <source>Layer &apos;{0}&apos; (table &apos;{1}&apos;) does not read the project database: {2}</source>
-        <translation>Il layer &apos;{0}&apos; (tabella &apos;{1}&apos;) non legge il database del progetto: {2}</translation>
+        <translation>Il layer '{0}' (tabella '{1}') non legge il database del progetto: {2}</translation>
     </message>
     <message>
         <location filename="../core/project_structure.py" line="203"/>
         <source>Field &apos;{0}&apos; of layer &apos;{1}&apos;: the value list does not use the layer of table &apos;{2}&apos;</source>
-        <translation>Campo &apos;{0}&apos; del layer &apos;{1}&apos;: l&apos;elenco di valori non usa il layer della tabella &apos;{2}&apos;</translation>
+        <translation>Campo '{0}' del layer '{1}': l'elenco di valori non usa il layer della tabella '{2}'</translation>
     </message>
     <message>
         <location filename="../core/project_structure.py" line="218"/>
         <source>Relation &apos;{0}&apos; not found</source>
-        <translation>Relazione &apos;{0}&apos; non trovata</translation>
+        <translation>Relazione '{0}' non trovata</translation>
     </message>
     <message>
         <location filename="../core/project_structure.py" line="222"/>
         <source>Relation &apos;{0}&apos; is defined {1} times</source>
-        <translation>La relazione &apos;{0}&apos; è definita {1} volte</translation>
+        <translation>La relazione '{0}' è definita {1} volte</translation>
     </message>
     <message>
         <location filename="../core/project_structure.py" line="229"/>
         <source>Relation &apos;{0}&apos; is not valid: {1}</source>
-        <translation>La relazione &apos;{0}&apos; non è valida: {1}</translation>
+        <translation>La relazione '{0}' non è valida: {1}</translation>
     </message>
     <message>
         <location filename="../core/project_structure.py" line="235"/>
         <source>Relation &apos;{0}&apos; does not link the layers of tables &apos;{1}&apos; and &apos;{2}&apos;</source>
-        <translation>La relazione &apos;{0}&apos; non collega i layer delle tabelle &apos;{1}&apos; e &apos;{2}&apos;</translation>
+        <translation>La relazione '{0}' non collega i layer delle tabelle '{1}' e '{2}'</translation>
     </message>
     <message>
         <location filename="../core/project_structure.py" line="240"/>
         <source>Relation &apos;{0}&apos; must link field &apos;{1}&apos; of &apos;{2}&apos; to field &apos;{3}&apos; of &apos;{4}&apos;</source>
-        <translation>La relazione &apos;{0}&apos; deve collegare il campo &apos;{1}&apos; di &apos;{2}&apos; al campo &apos;{3}&apos; di &apos;{4}&apos;</translation>
+        <translation>La relazione '{0}' deve collegare il campo '{1}' di '{2}' al campo '{3}' di '{4}'</translation>
     </message>
 </context>
 <context>

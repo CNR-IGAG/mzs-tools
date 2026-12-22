@@ -79,7 +79,9 @@ Conformità
 
 La scheda **Conformità** elenca i controlli, raggruppati per tema:
 
-* **Progetto**: presenza dei layer, delle relazioni e dei dati del comune richiesti da MzS Tools;
+* **Progetto**: versione del progetto, struttura del database e presenza dei layer, delle relazioni e dei dati del
+  comune richiesti da MzS Tools. Questi controlli vengono eseguiti anche all'apertura del progetto: se vengono rilevati
+  problemi, un messaggio li segnala e il pulsante **Mostra i problemi** apre il cruscotto su questa sezione;
 * **Indagini (CdI)**: codici ISTAT dei siti, ID compilati e univoci, record collegati a un record padre mancante,
   codici di classe e tipo di indagine e di tipo di parametro, parametri più profondi della propria indagine, siti
   senza indagini, indagini senza parametri, parametri senza valore, documenti allegati mancanti o non trovati,

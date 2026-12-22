@@ -6,11 +6,11 @@ Pianificazione indagini MS3
 .. |ico_ms3_planning| image:: ../img/ico_ms3_planning.png
   :height: 25
 
-Lo strumento |ico_ms3_planning| **Pianificazione indagini MS3** della toolbar di MzS Tools (disponibile anche nel menu
-del plugin) analizza le indagini già presenti nel database del progetto e indica **dove mancano dati** per lo studio di
-Microzonazione Sismica di **Livello 3**. Usa un approccio a **Punti di Controllo** (PC): punti distribuiti
-regolarmente sull'area di studio, ai quali vengono associate le indagini vicine, dello stesso tipo di zona e di
-qualità sufficiente:
+Lo strumento |ico_ms3_planning| **Pianificazione indagini MS3**, nel menu *Gestione dati* della toolbar di MzS Tools
+(disponibile anche nel menu del plugin), analizza le indagini già presenti nel database del progetto e indica **dove
+mancano dati** per lo studio di Microzonazione Sismica di **Livello 3**. Usa un approccio a **Punti di Controllo**
+(PC): punti distribuiti regolarmente sull'area di studio, ai quali vengono associate le indagini vicine, dello stesso
+tipo di zona e di qualità sufficiente:
 
 - **PC Tipo 1**: maglia ampia (predefinita 1000 m), con le indagini per il modello di sottosuolo (sondaggi,
   Down-Hole, MASW...);
@@ -62,9 +62,9 @@ proiettato** (ad esempio EPSG:32633 o EPSG:6707).
 Avvio dello strumento
 """""""""""""""""""""
 
-Aprire il progetto MzS Tools, caricare il layer dell'area di studio MS3 e avviare lo strumento dalla toolbar. La
-finestra, non modale, è organizzata in schede da compilare da sinistra a destra; il pulsante **Esegui** avvia
-l'elaborazione. In ogni scheda una figura esplicativa mostra l'effetto delle impostazioni e alcune figure si aggiornano
+Aprire il progetto MzS Tools, caricare il layer dell'area di studio MS3 e avviare lo strumento dal menu *Gestione dati*
+della toolbar. La finestra, non modale, è organizzata in schede da compilare da sinistra a destra; il pulsante
+**Esegui** avvia l'elaborazione. In ogni scheda una figura esplicativa mostra l'effetto delle impostazioni e alcune figure si aggiornano
 mentre si modificano i valori.
 
 In basso sono sempre disponibili i pulsanti **Carica parametri...** e **Salva parametri...** (file JSON, utile per
