@@ -256,7 +256,7 @@
     <message>
         <location filename="../processing/standard_project_import.py" line="364"/>
         <source>Cannot remove the incomplete project</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile rimuovere il progetto incompleto</translation>
     </message>
     <message>
         <location filename="../core/ms3_planning/html_report.py" line="337"/>
@@ -1522,12 +1522,12 @@
     <message>
         <location filename="../processing/algorithms.py" line="1356"/>
         <source>{0} feature {1}: empty or non-polygonal geometry, not processed (attributes kept, non-polygonal geometry set to NULL)</source>
-        <translation type="unfinished"></translation>
+        <translation>{0}, elemento {1}: geometria vuota o non poligonale, non elaborato (attributi mantenuti, geometria non poligonale impostata a NULL)</translation>
     </message>
     <message>
         <location filename="../processing/algorithms.py" line="1363"/>
         <source>{0} features with NULL, empty or non-polygonal geometry were not processed.</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} elementi con geometria NULL, vuota o non poligonale non sono stati elaborati.</translation>
     </message>
 </context>
 <context>
@@ -1979,7 +1979,7 @@ Nota: Dovrai anche installare Java JRE sul tuo sistema per poter accedere ai dat
     <message>
         <location filename="../gui/dlg_export_data.py" line="144"/>
         <source>[{} - check your Java JVM installation]</source>
-        <translation type="unfinished"></translation>
+        <translation>[{} - controlla l'installazione della JVM Java]</translation>
     </message>
 </context>
 <context>
@@ -2257,7 +2257,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
     <message>
         <location filename="../gui/dlg_import_data.py" line="310"/>
         <source>[{} - check your Java JVM installation]</source>
-        <translation type="unfinished"></translation>
+        <translation>[{} - controlla l'installazione della JVM Java]</translation>
     </message>
 </context>
 <context>
@@ -2315,7 +2315,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
     <message>
         <location filename="../gui/dlg_load_ogc_services.py" line="81"/>
         <source>OGC services added to &apos;{}&apos; group</source>
-        <translation type="unfinished"></translation>
+        <translation>Servizi OGC aggiunti al gruppo '{}'</translation>
     </message>
 </context>
 <context>
@@ -3103,27 +3103,27 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
     <message>
         <location filename="../gui/dlg_info.py" line="191"/>
         <source>(Local or development version)</source>
-        <translation type="unfinished">(Versione locale o di sviluppo)</translation>
+        <translation>(Versione locale o di sviluppo)</translation>
     </message>
     <message>
         <location filename="../gui/dlg_info.py" line="194"/>
         <source>New version available: {version}</source>
-        <translation type="unfinished"></translation>
+        <translation>Nuova versione disponibile: {version}</translation>
     </message>
     <message>
         <location filename="../gui/dlg_info.py" line="99"/>
         <source>File not found: {}</source>
-        <translation type="unfinished"></translation>
+        <translation>File non trovato: {}</translation>
     </message>
     <message>
         <location filename="../gui/dlg_info.py" line="110"/>
         <source>Error reading file: {}</source>
-        <translation type="unfinished"></translation>
+        <translation>Errore durante la lettura del file: {}</translation>
     </message>
     <message>
         <location filename="../gui/dlg_info.py" line="113"/>
         <source>Error loading file: {}</source>
-        <translation type="unfinished"></translation>
+        <translation>Errore durante il caricamento del file: {}</translation>
     </message>
 </context>
 <context>
@@ -3988,7 +3988,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
     <message>
         <location filename="../gui/dock_project_dashboard.py" line="749"/>
         <source>Saved with a newer plugin version</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvato con una versione più recente del plugin</translation>
     </message>
     <message>
         <location filename="../gui/dock_project_dashboard.py" line="1104"/>
@@ -4319,348 +4319,283 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
     <name>EditMetadatiDialog</name>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="30"/>
-        <source>Informazioni sui metadati</source>
-        <translation type="unfinished"></translation>
+        <source>Metadata information</source>
+        <translation>Informazioni sui metadati</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="36"/>
-        <source>ID Metadato</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="53"/>
-        <source>series</source>
-        <translation type="unfinished"></translation>
+        <source>Metadata ID</source>
+        <translation>ID Metadato</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="60"/>
-        <source>Liv. Gerarchico</source>
-        <translation type="unfinished"></translation>
+        <source>Hierarchy level</source>
+        <translation>Liv. Gerarchico</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="67"/>
-        <source>Data Metadato</source>
-        <translation type="unfinished"></translation>
+        <source>Metadata date</source>
+        <translation>Data Metadato</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="74"/>
-        <source>Inserire il nome e cognome dell&apos;autore dello studio</source>
-        <translation type="unfinished"></translation>
+        <source>Enter the first and last name of the study author</source>
+        <translation>Inserire il nome e cognome dell'autore dello studio</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="81"/>
-        <source>Resp. Metadato Nome</source>
-        <translation type="unfinished"></translation>
+        <source>Metadata contact name</source>
+        <translation>Resp. Metadato Nome</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="88"/>
-        <source>Email dell&apos;autore dello studio</source>
-        <translation type="unfinished"></translation>
+        <source>Email of the study author</source>
+        <translation>Email dell'autore dello studio</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="95"/>
-        <source>Resp. Metadato Email</source>
-        <translation type="unfinished"></translation>
+        <source>Metadata contact email</source>
+        <translation>Resp. Metadato Email</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="102"/>
-        <source>Inserire eventuale sito web dell&apos;autore dello studio</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="105"/>
-        <source>https://example.com</source>
-        <translation type="unfinished"></translation>
+        <source>Enter the website of the study author, if any</source>
+        <translation>Inserire eventuale sito web dell'autore dello studio</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="112"/>
-        <source>Resp. Metadato Sito</source>
-        <translation type="unfinished"></translation>
+        <source>Metadata contact website</source>
+        <translation>Resp. Metadato Sito</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="126"/>
-        <source>Comune</source>
-        <translation type="unfinished"></translation>
+        <source>Municipality</source>
+        <translation>Comune</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="141"/>
-        <source>Informazioni sui dati</source>
-        <translation type="unfinished"></translation>
+        <source>Data information</source>
+        <translation>Informazioni sui dati</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="147"/>
-        <source>SRS Dati</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="157"/>
-        <source>32633</source>
-        <translation type="unfinished"></translation>
+        <source>Data SRS</source>
+        <translation>SRS Dati</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="181"/>
-        <source>Formato</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="191"/>
-        <source>mapDigital</source>
-        <translation type="unfinished"></translation>
+        <source>Format</source>
+        <translation>Formato</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="198"/>
-        <source>Data Dato</source>
-        <translation type="unfinished"></translation>
+        <source>Data date</source>
+        <translation>Data Dato</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="229"/>
-        <source>Descrizione Dato</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="174"/>
-        <source>vector</source>
-        <translation type="unfinished"></translation>
+        <source>Data description</source>
+        <translation>Descrizione Dato</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="164"/>
-        <source>Tipo Dato</source>
-        <translation type="unfinished"></translation>
+        <source>Data type</source>
+        <translation>Tipo Dato</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="255"/>
-        <source>Genealogia</source>
-        <translation type="unfinished"></translation>
+        <source>Lineage</source>
+        <translation>Genealogia</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="242"/>
-        <source>Descrizione dei dati</source>
-        <translation type="unfinished"></translation>
+        <source>Description of the data</source>
+        <translation>Descrizione dei dati</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="248"/>
-        <source>Studi di Microzonazione Sismica di livello (n) relativi al comune di ... </source>
-        <translation type="unfinished"></translation>
+        <source>Level (n) Seismic Microzonation studies of the municipality of ... </source>
+        <translation>Studi di Microzonazione Sismica di livello (n) relativi al comune di ... </translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="268"/>
-        <source>Descrizione della provenienza e dei processi di elaborazione dei dati</source>
-        <translation type="unfinished"></translation>
+        <source>Description of the data sources and processing steps</source>
+        <translation>Descrizione della provenienza e dei processi di elaborazione dei dati</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="219"/>
-        <source>Precisione del dato (errore in metri)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="222"/>
-        <source>0.2</source>
-        <translation type="unfinished"></translation>
+        <source>Data accuracy (error in meters)</source>
+        <translation>Precisione del dato (errore in metri)</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="212"/>
-        <source>Precisione</source>
-        <translation type="unfinished"></translation>
+        <source>Accuracy</source>
+        <translation>Precisione</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="279"/>
-        <source>Proprietà dei dati</source>
-        <translation type="unfinished"></translation>
+        <source>Data ownership</source>
+        <translation>Proprietà dei dati</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="336"/>
-        <source>Regione (nome)</source>
-        <translation type="unfinished"></translation>
+        <source>Region (name)</source>
+        <translation>Regione (nome)</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="292"/>
-        <source>Nome del proprietario </source>
-        <translation type="unfinished"></translation>
+        <source>Owner name</source>
+        <translation>Nome del proprietario</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="302"/>
-        <source>Email del proprietario</source>
-        <translation type="unfinished"></translation>
+        <source>Owner email</source>
+        <translation>Email del proprietario</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="312"/>
-        <source>Sito web del proprietario</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="322"/>
-        <source>owner</source>
-        <translation type="unfinished"></translation>
+        <source>Owner website</source>
+        <translation>Sito web del proprietario</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="329"/>
-        <source>Ruolo</source>
-        <translation type="unfinished"></translation>
+        <source>Role</source>
+        <translation>Ruolo</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="343"/>
-        <source>Nome del punto di contatto</source>
-        <translation type="unfinished"></translation>
+        <source>Contact point name</source>
+        <translation>Nome del punto di contatto</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="353"/>
-        <source>Email del punto di contatto</source>
-        <translation type="unfinished"></translation>
+        <source>Contact point email</source>
+        <translation>Email del punto di contatto</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="363"/>
-        <source>Sito web del punto di contatto</source>
-        <translation type="unfinished"></translation>
+        <source>Contact point website</source>
+        <translation>Sito web del punto di contatto</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="371"/>
-        <source>Classificazione, vincoli, copertura</source>
-        <translation type="unfinished"></translation>
+        <source>Classification, constraints, coverage</source>
+        <translation>Classificazione, vincoli, copertura</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="377"/>
         <source>Keywords</source>
-        <translation type="unfinished">Parole chiave</translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="384"/>
-        <source>Microzonazione Sismica, Pericolosità Sismica</source>
-        <translation type="unfinished"></translation>
+        <translation>Parole chiave</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="391"/>
-        <source>Keywords Inspire</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="398"/>
-        <source>Zone a rischio naturale, Geologia</source>
-        <translation type="unfinished"></translation>
+        <source>INSPIRE keywords</source>
+        <translation>Parole chiave Inspire</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="405"/>
-        <source>Limitazione</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="415"/>
-        <source>nessuna limitazione</source>
-        <translation type="unfinished"></translation>
+        <source>Use limitation</source>
+        <translation>Limitazione</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="422"/>
-        <source>Vincoli Accesso</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="466"/>
-        <source>nessuno</source>
-        <translation type="unfinished"></translation>
+        <source>Access constraints</source>
+        <translation>Vincoli Accesso</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="439"/>
-        <source>Vincoli Fruibilità</source>
-        <translation type="unfinished"></translation>
+        <source>Use constraints</source>
+        <translation>Vincoli Fruibilità</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="456"/>
-        <source>Vincoli Sicurezza</source>
-        <translation type="unfinished"></translation>
+        <source>Security constraints</source>
+        <translation>Vincoli Sicurezza</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="473"/>
-        <source>Scala</source>
-        <translation type="unfinished"></translation>
+        <source>Scale</source>
+        <translation>Scala</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="480"/>
-        <source>Scala nominale (solo denominatore, 10000 o scale più grandi come 5000)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="483"/>
-        <source>5000</source>
-        <translation type="unfinished"></translation>
+        <source>Nominal scale (denominator only, 10000 or larger scales such as 5000)</source>
+        <translation>Scala nominale (solo denominatore, 10000 o scale più grandi come 5000)</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="490"/>
-        <source>Categoria ISO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="500"/>
-        <source>geoscientificInformation</source>
-        <translation type="unfinished"></translation>
+        <source>ISO category</source>
+        <translation>Categoria ISO</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="507"/>
-        <source>Estensione Ovest</source>
-        <translation type="unfinished"></translation>
+        <source>West extent</source>
+        <translation>Estensione Ovest</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="549"/>
-        <source>L'estensione geografica è calcolata automaticamente, modificare solo in caso di necessità</source>
-        <translation type="unfinished"></translation>
+        <source>The geographic extent is calculated automatically, edit it only if necessary</source>
+        <translation>L'estensione geografica è calcolata automaticamente, modificare solo in caso di necessità</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="521"/>
-        <source>Estensione Est</source>
-        <translation type="unfinished"></translation>
+        <source>East extent</source>
+        <translation>Estensione Est</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="535"/>
-        <source>Estensione Sud</source>
-        <translation type="unfinished"></translation>
+        <source>South extent</source>
+        <translation>Estensione Sud</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="556"/>
-        <source>Estensione Nord</source>
-        <translation type="unfinished"></translation>
+        <source>North extent</source>
+        <translation>Estensione Nord</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="564"/>
-        <source>Distribuzione</source>
-        <translation type="unfinished"></translation>
+        <source>Distribution</source>
+        <translation>Distribuzione</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="570"/>
-        <source>Formato Dati</source>
-        <translation type="unfinished"></translation>
+        <source>Data format</source>
+        <translation>Formato Dati</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="580"/>
-        <source>Distributore Dato Nome</source>
-        <translation type="unfinished"></translation>
+        <source>Data distributor name</source>
+        <translation>Distributore Dato Nome</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="590"/>
-        <source>Distributore Dato Telefono</source>
-        <translation type="unfinished"></translation>
+        <source>Data distributor phone</source>
+        <translation>Distributore Dato Telefono</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="600"/>
-        <source>Distributore Dato Email</source>
-        <translation type="unfinished"></translation>
+        <source>Data distributor email</source>
+        <translation>Distributore Dato Email</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="610"/>
-        <source>Distributore Dato Sito</source>
-        <translation type="unfinished"></translation>
+        <source>Data distributor website</source>
+        <translation>Distributore Dato Sito</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="620"/>
-        <source>URL Accesso Dato</source>
-        <translation type="unfinished"></translation>
+        <source>Data access URL</source>
+        <translation>URL Accesso Dato</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="630"/>
-        <source>Funzione Accesso Dato</source>
-        <translation type="unfinished"></translation>
+        <source>Data access function</source>
+        <translation>Funzione Accesso Dato</translation>
     </message>
     <message>
         <location filename="../gui/dlg_metadata_edit.ui" line="645"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; color:#e01b24;&quot;&gt;Attenzione: questi campi dovranno essere compilati dal soggetto distributore dei dati stessi (ad es. DPC, Regione, ecc.)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; color:#e01b24;&quot;&gt;Warning: these fields must be filled in by the data distributor (e.g. DPC, Region, etc.)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; color:#e01b24;&quot;&gt;Attenzione: questi campi dovranno essere compilati dal soggetto distributore dei dati stessi (ad es. DPC, Regione, ecc.)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../tb_edit_metadata.ui" line="773"/>
@@ -4671,11 +4606,6 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
         <location filename="../gui/dlg_metadata_edit.ui" line="20"/>
         <source>MzS Tools - Project Metadata</source>
         <translation>MzS Tools - Metadati del progetto</translation>
-    </message>
-    <message>
-        <location filename="../gui/dlg_metadata_edit.ui" line="205"/>
-        <source>yyyy-MM-dd</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4799,7 +4729,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
     <message>
         <location filename="../processing/algorithms.py" line="674"/>
         <source>Canceled while processing: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Annullato durante l'elaborazione di: {0}</translation>
     </message>
 </context>
 <context>
@@ -4976,7 +4906,7 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
     <message>
         <location filename="../processing/algorithms.py" line="493"/>
         <source>Canceled while processing: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Annullato durante l'elaborazione di: {0}</translation>
     </message>
 </context>
 <context>
@@ -5250,17 +5180,17 @@ Il processo non modificherà in alcun modo i dati memorizzati nel database, solt
     <message>
         <location filename="../core/mzs_project_manager.py" line="325"/>
         <source>Required MzS Tools layers cannot be duplicated: layer &apos;{0}&apos; has been removed</source>
-        <translation type="unfinished"></translation>
+        <translation>I layer richiesti da MzS Tools non possono essere duplicati: il layer '{0}' è stato rimosso</translation>
     </message>
     <message>
         <location filename="../core/mzs_project_manager.py" line="1277"/>
         <source>Changes applied:</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifiche applicate:</translation>
     </message>
     <message>
         <location filename="../core/mzs_project_manager.py" line="1658"/>
         <source>Error connecting to db! {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Errore durante la connessione al database! {0}</translation>
     </message>
 </context>
 <context>
@@ -5667,12 +5597,12 @@ Sei sicuro di voler procedere?</translation>
     <message>
         <location filename="../mzs_tools.py" line="1076"/>
         <source>An error occurred during project update.</source>
-        <translation type="unfinished"></translation>
+        <translation>Si è verificato un errore durante l'aggiornamento del progetto.</translation>
     </message>
     <message>
         <location filename="../mzs_tools.py" line="1081"/>
-        <source>You can can find a backup of the project in: </source>
-        <translation type="unfinished"></translation>
+        <source>You can find a backup of the project in: </source>
+        <translation>È possibile trovare un backup del progetto in: </translation>
     </message>
     <message>
         <location filename="../mzs_tools.py" line="1021"/>
@@ -7914,7 +7844,7 @@ Consulta il manuale del plugin per ulteriori informazioni.
     <message>
         <location filename="../processing/algorithms.py" line="196"/>
         <source>Project folder</source>
-        <translation type="unfinished">Cartella progetto</translation>
+        <translation>Cartella del progetto</translation>
     </message>
 </context>
 <context>
@@ -7972,7 +7902,7 @@ Consulta il manuale del plugin per ulteriori informazioni.
     <message>
         <location filename="../processing/algorithms.py" line="249"/>
         <source>Scanned folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Cartella esaminata</translation>
     </message>
 </context>
 <context>

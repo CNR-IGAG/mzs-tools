@@ -27,13 +27,13 @@
      </property>
      <widget class="QWidget" name="tab_4">
       <attribute name="title">
-       <string>Informazioni sui metadati</string>
+       <string>Metadata information</string>
       </attribute>
       <layout class="QFormLayout" name="formLayout_4">
        <item row="1" column="0">
         <widget class="QLabel" name="label_id_metadato">
          <property name="text">
-          <string>ID Metadato</string>
+          <string>Metadata ID</string>
          </property>
         </widget>
        </item>
@@ -50,80 +50,80 @@
           <bool>false</bool>
          </property>
          <property name="text">
-          <string>series</string>
+          <string notr="true">series</string>
          </property>
         </widget>
        </item>
        <item row="2" column="0">
         <widget class="QLabel" name="label_liv_gerarchico">
          <property name="text">
-          <string>Liv. Gerarchico</string>
+          <string>Hierarchy level</string>
          </property>
         </widget>
        </item>
        <item row="3" column="0">
         <widget class="QLabel" name="label_data_metadato">
          <property name="text">
-          <string>Data Metadato</string>
+          <string>Metadata date</string>
          </property>
         </widget>
        </item>
        <item row="4" column="1">
         <widget class="QLineEdit" name="resp_metadato_nome">
          <property name="toolTip">
-          <string>Inserire il nome e cognome dell'autore dello studio</string>
+          <string>Enter the first and last name of the study author</string>
          </property>
         </widget>
        </item>
        <item row="4" column="0">
         <widget class="QLabel" name="label_resp_metadato_nome">
          <property name="text">
-          <string>Resp. Metadato Nome</string>
+          <string>Metadata contact name</string>
          </property>
         </widget>
        </item>
        <item row="5" column="1">
         <widget class="QLineEdit" name="resp_metadato_email">
          <property name="toolTip">
-          <string>Email dell'autore dello studio</string>
+          <string>Email of the study author</string>
          </property>
         </widget>
        </item>
        <item row="5" column="0">
         <widget class="QLabel" name="label_resp_metadato_email">
          <property name="text">
-          <string>Resp. Metadato Email</string>
+          <string>Metadata contact email</string>
          </property>
         </widget>
        </item>
        <item row="6" column="1">
         <widget class="QLineEdit" name="resp_metadato_sito">
          <property name="toolTip">
-          <string>Inserire eventuale sito web dell'autore dello studio</string>
+          <string>Enter the website of the study author, if any</string>
          </property>
          <property name="placeholderText">
-          <string>https://example.com</string>
+          <string notr="true">https://example.com</string>
          </property>
         </widget>
        </item>
        <item row="6" column="0">
         <widget class="QLabel" name="label_resp_metadato_sito">
          <property name="text">
-          <string>Resp. Metadato Sito</string>
+          <string>Metadata contact website</string>
          </property>
         </widget>
        </item>
        <item row="3" column="1">
         <widget class="QgsDateTimeEdit" name="data_metadato">
          <property name="displayFormat">
-          <string>yyyy-MM-dd</string>
+          <string notr="true">yyyy-MM-dd</string>
          </property>
         </widget>
        </item>
        <item row="0" column="0">
         <widget class="QLabel" name="comuneLabel">
          <property name="text">
-          <string>Comune</string>
+          <string>Municipality</string>
          </property>
         </widget>
        </item>
@@ -138,13 +138,13 @@
      </widget>
      <widget class="QWidget" name="tab">
       <attribute name="title">
-       <string>Informazioni sui dati</string>
+       <string>Data information</string>
       </attribute>
       <layout class="QFormLayout" name="formLayout_5">
        <item row="0" column="0">
         <widget class="QLabel" name="label_srs_dati">
          <property name="text">
-          <string>SRS Dati</string>
+          <string>Data SRS</string>
          </property>
         </widget>
        </item>
@@ -154,14 +154,14 @@
           <bool>false</bool>
          </property>
          <property name="text">
-          <string>32633</string>
+          <string notr="true">32633</string>
          </property>
         </widget>
        </item>
        <item row="1" column="0">
         <widget class="QLabel" name="label_tipo_dato">
          <property name="text">
-          <string>Tipo Dato</string>
+          <string>Data type</string>
          </property>
         </widget>
        </item>
@@ -171,14 +171,14 @@
           <bool>false</bool>
          </property>
          <property name="text">
-          <string>vector</string>
+          <string notr="true">vector</string>
          </property>
         </widget>
        </item>
        <item row="2" column="0">
         <widget class="QLabel" name="label_formato">
          <property name="text">
-          <string>Formato</string>
+          <string>Format</string>
          </property>
         </widget>
        </item>
@@ -188,45 +188,45 @@
           <bool>false</bool>
          </property>
          <property name="text">
-          <string>mapDigital</string>
+          <string notr="true">mapDigital</string>
          </property>
         </widget>
        </item>
        <item row="3" column="0">
         <widget class="QLabel" name="label_data_dato">
          <property name="text">
-          <string>Data Dato</string>
+          <string>Data date</string>
          </property>
         </widget>
        </item>
        <item row="3" column="1">
         <widget class="QgsDateTimeEdit" name="data_dato">
          <property name="displayFormat">
-          <string>yyyy-MM-dd</string>
+          <string notr="true">yyyy-MM-dd</string>
          </property>
         </widget>
        </item>
        <item row="4" column="0">
         <widget class="QLabel" name="label_precisione">
          <property name="text">
-          <string>Precisione</string>
+          <string>Accuracy</string>
          </property>
         </widget>
        </item>
        <item row="4" column="1">
         <widget class="QLineEdit" name="precisione">
          <property name="toolTip">
-          <string>Precisione del dato (errore in metri)</string>
+          <string>Data accuracy (error in meters)</string>
          </property>
          <property name="placeholderText">
-          <string>0.2</string>
+          <string notr="true">0.2</string>
          </property>
         </widget>
        </item>
        <item row="5" column="0">
         <widget class="QLabel" name="label_desc_dato">
          <property name="text">
-          <string>Descrizione Dato</string>
+          <string>Data description</string>
          </property>
         </widget>
        </item>
@@ -239,20 +239,20 @@
           </size>
          </property>
          <property name="toolTip">
-          <string>Descrizione dei dati</string>
+          <string>Description of the data</string>
          </property>
          <property name="acceptRichText">
           <bool>false</bool>
          </property>
          <property name="placeholderText">
-          <string>Studi di Microzonazione Sismica di livello (n) relativi al comune di ... </string>
+          <string>Level (n) Seismic Microzonation studies of the municipality of ... </string>
          </property>
         </widget>
        </item>
        <item row="6" column="0">
         <widget class="QLabel" name="label_genealogia">
          <property name="text">
-          <string>Genealogia</string>
+          <string>Lineage</string>
          </property>
         </widget>
        </item>
@@ -265,7 +265,7 @@
           </size>
          </property>
          <property name="toolTip">
-          <string>Descrizione della provenienza e dei processi di elaborazione dei dati</string>
+          <string>Description of the data sources and processing steps</string>
          </property>
          <property name="acceptRichText">
           <bool>false</bool>
@@ -276,20 +276,20 @@
      </widget>
      <widget class="QWidget" name="tab_3">
       <attribute name="title">
-       <string>Proprietà dei dati</string>
+       <string>Data ownership</string>
       </attribute>
       <layout class="QFormLayout" name="formLayout_3">
        <item row="0" column="1">
         <widget class="QLineEdit" name="proprieta_dato_nome">
          <property name="placeholderText">
-          <string>Regione (nome)</string>
+          <string>Region (name)</string>
          </property>
         </widget>
        </item>
        <item row="0" column="0">
         <widget class="QLabel" name="label_proprieta_dato_nome">
          <property name="text">
-          <string>Nome del proprietario </string>
+          <string>Owner name</string>
          </property>
         </widget>
        </item>
@@ -299,7 +299,7 @@
        <item row="1" column="0">
         <widget class="QLabel" name="label_proprieta_dato_email">
          <property name="text">
-          <string>Email del proprietario</string>
+          <string>Owner email</string>
          </property>
         </widget>
        </item>
@@ -309,7 +309,7 @@
        <item row="2" column="0">
         <widget class="QLabel" name="label_proprieta_dato_sito">
          <property name="text">
-          <string>Sito web del proprietario</string>
+          <string>Owner website</string>
          </property>
         </widget>
        </item>
@@ -319,28 +319,28 @@
           <bool>false</bool>
          </property>
          <property name="text">
-          <string>owner</string>
+          <string notr="true">owner</string>
          </property>
         </widget>
        </item>
        <item row="3" column="0">
         <widget class="QLabel" name="label_ruolo">
          <property name="text">
-          <string>Ruolo</string>
+          <string>Role</string>
          </property>
         </widget>
        </item>
        <item row="4" column="1">
         <widget class="QLineEdit" name="contatto_dato_nome">
          <property name="placeholderText">
-          <string>Regione (nome)</string>
+          <string>Region (name)</string>
          </property>
         </widget>
        </item>
        <item row="4" column="0">
         <widget class="QLabel" name="label_contatto_dato_nome">
          <property name="text">
-          <string>Nome del punto di contatto</string>
+          <string>Contact point name</string>
          </property>
         </widget>
        </item>
@@ -350,7 +350,7 @@
        <item row="5" column="0">
         <widget class="QLabel" name="label_contatto_dato_email">
          <property name="text">
-          <string>Email del punto di contatto</string>
+          <string>Contact point email</string>
          </property>
         </widget>
        </item>
@@ -360,7 +360,7 @@
        <item row="6" column="0">
         <widget class="QLabel" name="label_contatto_dato_sito">
          <property name="text">
-          <string>Sito web del punto di contatto</string>
+          <string>Contact point website</string>
          </property>
         </widget>
        </item>
@@ -368,7 +368,7 @@
      </widget>
      <widget class="QWidget" name="tab_2">
       <attribute name="title">
-       <string>Classificazione, vincoli, copertura</string>
+       <string>Classification, constraints, coverage</string>
       </attribute>
       <layout class="QFormLayout" name="formLayout_6">
        <item row="0" column="0">
@@ -381,28 +381,28 @@
        <item row="0" column="1">
         <widget class="QLineEdit" name="keywords">
          <property name="text">
-          <string>Microzonazione Sismica, Pericolosità Sismica</string>
+          <string notr="true">Microzonazione Sismica, Pericolosità Sismica</string>
          </property>
         </widget>
        </item>
        <item row="1" column="0">
         <widget class="QLabel" name="label_keywords_inspire">
          <property name="text">
-          <string>Keywords Inspire</string>
+          <string>INSPIRE keywords</string>
          </property>
         </widget>
        </item>
        <item row="1" column="1">
         <widget class="QLineEdit" name="keywords_inspire">
          <property name="text">
-          <string>Zone a rischio naturale, Geologia</string>
+          <string notr="true">Zone a rischio naturale, Geologia</string>
          </property>
         </widget>
        </item>
        <item row="2" column="0">
         <widget class="QLabel" name="label_limitazione">
          <property name="text">
-          <string>Limitazione</string>
+          <string>Use limitation</string>
          </property>
         </widget>
        </item>
@@ -412,14 +412,14 @@
           <bool>false</bool>
          </property>
          <property name="text">
-          <string>nessuna limitazione</string>
+          <string notr="true">nessuna limitazione</string>
          </property>
         </widget>
        </item>
        <item row="3" column="0">
         <widget class="QLabel" name="label_vincoli_accesso">
          <property name="text">
-          <string>Vincoli Accesso</string>
+          <string>Access constraints</string>
          </property>
         </widget>
        </item>
@@ -429,14 +429,14 @@
           <bool>false</bool>
          </property>
          <property name="text">
-          <string>nessuno</string>
+          <string notr="true">nessuno</string>
          </property>
         </widget>
        </item>
        <item row="4" column="0">
         <widget class="QLabel" name="label_vincoli_fruibilita">
          <property name="text">
-          <string>Vincoli Fruibilità</string>
+          <string>Use constraints</string>
          </property>
         </widget>
        </item>
@@ -446,14 +446,14 @@
           <bool>false</bool>
          </property>
          <property name="text">
-          <string>nessuno</string>
+          <string notr="true">nessuno</string>
          </property>
         </widget>
        </item>
        <item row="5" column="0">
         <widget class="QLabel" name="label_vincoli_sicurezza">
          <property name="text">
-          <string>Vincoli Sicurezza</string>
+          <string>Security constraints</string>
          </property>
         </widget>
        </item>
@@ -463,31 +463,31 @@
           <bool>false</bool>
          </property>
          <property name="text">
-          <string>nessuno</string>
+          <string notr="true">nessuno</string>
          </property>
         </widget>
        </item>
        <item row="6" column="0">
         <widget class="QLabel" name="label_scala">
          <property name="text">
-          <string>Scala</string>
+          <string>Scale</string>
          </property>
         </widget>
        </item>
        <item row="6" column="1">
         <widget class="QLineEdit" name="scala">
          <property name="toolTip">
-          <string>Scala nominale (solo denominatore, 10000 o scale più grandi come 5000)</string>
+          <string>Nominal scale (denominator only, 10000 or larger scales such as 5000)</string>
          </property>
          <property name="placeholderText">
-          <string>5000</string>
+          <string notr="true">5000</string>
          </property>
         </widget>
        </item>
        <item row="7" column="0">
         <widget class="QLabel" name="label_categoria_iso">
          <property name="text">
-          <string>Categoria ISO</string>
+          <string>ISO category</string>
          </property>
         </widget>
        </item>
@@ -497,63 +497,63 @@
           <bool>false</bool>
          </property>
          <property name="text">
-          <string>geoscientificInformation</string>
+          <string notr="true">geoscientificInformation</string>
          </property>
         </widget>
        </item>
        <item row="9" column="0">
         <widget class="QLabel" name="label_estensione_ovest">
          <property name="text">
-          <string>Estensione Ovest</string>
+          <string>West extent</string>
          </property>
         </widget>
        </item>
        <item row="9" column="1">
         <widget class="QLineEdit" name="estensione_ovest">
          <property name="toolTip">
-          <string>L'estensione geografica è calcolata automaticamente, modificare solo in caso di necessità</string>
+          <string>The geographic extent is calculated automatically, edit it only if necessary</string>
          </property>
         </widget>
        </item>
        <item row="10" column="0">
         <widget class="QLabel" name="label_estensione_est">
          <property name="text">
-          <string>Estensione Est</string>
+          <string>East extent</string>
          </property>
         </widget>
        </item>
        <item row="10" column="1">
         <widget class="QLineEdit" name="estensione_est">
          <property name="toolTip">
-          <string>L'estensione geografica è calcolata automaticamente, modificare solo in caso di necessità</string>
+          <string>The geographic extent is calculated automatically, edit it only if necessary</string>
          </property>
         </widget>
        </item>
        <item row="11" column="0">
         <widget class="QLabel" name="label_estensione_sud">
          <property name="text">
-          <string>Estensione Sud</string>
+          <string>South extent</string>
          </property>
         </widget>
        </item>
        <item row="11" column="1">
         <widget class="QLineEdit" name="estensione_sud">
          <property name="toolTip">
-          <string>L'estensione geografica è calcolata automaticamente, modificare solo in caso di necessità</string>
+          <string>The geographic extent is calculated automatically, edit it only if necessary</string>
          </property>
         </widget>
        </item>
        <item row="8" column="1">
         <widget class="QLineEdit" name="estensione_nord">
          <property name="toolTip">
-          <string>L'estensione geografica è calcolata automaticamente, modificare solo in caso di necessità</string>
+          <string>The geographic extent is calculated automatically, edit it only if necessary</string>
          </property>
         </widget>
        </item>
        <item row="8" column="0">
         <widget class="QLabel" name="label_estensione_nord">
          <property name="text">
-          <string>Estensione Nord</string>
+          <string>North extent</string>
          </property>
         </widget>
        </item>
@@ -561,13 +561,13 @@
      </widget>
      <widget class="QWidget" name="tab_5">
       <attribute name="title">
-       <string>Distribuzione</string>
+       <string>Distribution</string>
       </attribute>
       <layout class="QFormLayout" name="formLayout">
        <item row="0" column="0">
         <widget class="QLabel" name="label_formato_dati">
          <property name="text">
-          <string>Formato Dati</string>
+          <string>Data format</string>
          </property>
         </widget>
        </item>
@@ -577,7 +577,7 @@
        <item row="1" column="0">
         <widget class="QLabel" name="label_distributore_dato_nome">
          <property name="text">
-          <string>Distributore Dato Nome</string>
+          <string>Data distributor name</string>
          </property>
         </widget>
        </item>
@@ -587,7 +587,7 @@
        <item row="2" column="0">
         <widget class="QLabel" name="label_distributore_dato_telefono">
          <property name="text">
-          <string>Distributore Dato Telefono</string>
+          <string>Data distributor phone</string>
          </property>
         </widget>
        </item>
@@ -597,7 +597,7 @@
        <item row="3" column="0">
         <widget class="QLabel" name="label_distributore_dato_email">
          <property name="text">
-          <string>Distributore Dato Email</string>
+          <string>Data distributor email</string>
          </property>
         </widget>
        </item>
@@ -607,7 +607,7 @@
        <item row="4" column="0">
         <widget class="QLabel" name="label_distributore_dato_sito">
          <property name="text">
-          <string>Distributore Dato Sito</string>
+          <string>Data distributor website</string>
          </property>
         </widget>
        </item>
@@ -617,7 +617,7 @@
        <item row="5" column="0">
         <widget class="QLabel" name="label_url_accesso_dato">
          <property name="text">
-          <string>URL Accesso Dato</string>
+          <string>Data access URL</string>
          </property>
         </widget>
        </item>
@@ -627,7 +627,7 @@
        <item row="6" column="0">
         <widget class="QLabel" name="label_funzione_accesso_dato">
          <property name="text">
-          <string>Funzione Accesso Dato</string>
+          <string>Data access function</string>
          </property>
         </widget>
        </item>
@@ -642,7 +642,7 @@
           </font>
          </property>
          <property name="text">
-          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; color:#e01b24;&quot;&gt;Attenzione: questi campi dovranno essere compilati dal soggetto distributore dei dati stessi (ad es. DPC, Regione, ecc.)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; color:#e01b24;&quot;&gt;Warning: these fields must be filled in by the data distributor (e.g. DPC, Region, etc.)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
          <property name="wordWrap">
           <bool>false</bool>

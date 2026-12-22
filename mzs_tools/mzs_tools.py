@@ -1078,7 +1078,7 @@ class MzSTools:
             self.log(traceback.format_exc(), log_level=2)
             details = f"{err_msg}\n\n{str(e)}"
             if backup_path is not None:
-                backup_msg = self.tr("You can can find a backup of the project in: ") + "\n\n" + str(backup_path)
+                backup_msg = self.tr("You can find a backup of the project in: ") + "\n\n" + str(backup_path)
                 details = f"{details}\n\n{backup_msg}"
             QMessageBox.critical(self.iface.mainWindow(), self.tr("MzS Tools error"), details)
             return
