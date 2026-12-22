@@ -54,6 +54,19 @@ jobs:
     - name: Get source code
       uses: actions/checkout@v7
 
+    # pre-releases are never the latest release
+    - name: Get the latest stable version
+      id: stable
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: echo "tag=$(gh release view --json tagName --jq .tagName)" >> "$GITHUB_OUTPUT"
+
+    - name: Get source code of the latest stable version
+      uses: actions/checkout@v7
+      with:
+        ref: refs/tags/${{ steps.stable.outputs.tag }}
+        path: stable
+
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
@@ -78,11 +91,16 @@ jobs:
 
     - name: Build doc using Sphinx
       run: |
-        sphinx-build -b html -j auto -d help/_build/cache -q help/source help/_build/html
-        sphinx-build -b latex -j auto -d help/_build/cache -q help/source help/_build/latex
-        cd help/_build/latex
-        latexmk -pdf -dvi- -ps- MzSTools.tex
-        cp MzSTools.pdf ../html/
+        # usage: build_manual NAME SOURCE_DIR HTML_DIR
+        build_manual() {
+          sphinx-build -b html -j auto -d "help/_build/cache/$1" -q "$2" "$3"
+          sphinx-build -b latex -j auto -d "help/_build/cache/$1" -q "$2" "help/_build/latex/$1"
+          (cd "help/_build/latex/$1" && latexmk -pdf -dvi- -ps- MzSTools.tex)
+          cp "help/_build/latex/$1/MzSTools.pdf" "$3/"
+        }
+        # the installed plugins link to the root: keep the stable manual there
+        build_manual stable stable/help/source help/_build/html
+        build_manual beta help/source help/_build/html/beta
 
     - name: Save build doc as artifact
       uses: actions/upload-artifact@v7

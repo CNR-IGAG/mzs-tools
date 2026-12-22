@@ -55,6 +55,11 @@ description = __about__.__summary__
 project = __about__.__title__
 version = release = __about__.__version__
 
+# PDF manual of the same version (stable or beta)
+rst_epilog = f"""
+.. |manual_pdf| replace:: `<{__about__.__uri_docs__}MzSTools.pdf>`__
+"""
+
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -118,6 +123,12 @@ html_theme_options = {
     "navigation_depth": 4,
     "sticky_navigation": False,
     "titles_only": False,
+}
+
+# used by _templates/layout.html to show a notice in the manual of beta versions
+html_context = {
+    "is_beta": __about__.__uri_docs__ != __about__.__uri_docs_stable__,
+    "stable_docs_url": __about__.__uri_docs_stable__,
 }
 
 html_style = "css/rdt_custom.css"
@@ -247,11 +258,12 @@ latex_elements = {
     # 'babel': '\\usepackage[italian]{babel}',
     # 'preamble': '\\usepackage{pdfpages}',
     "extrapackages": r"\usepackage{pdfpages}",  # New in version 2.3. - altrimenti usare 'preamble'
-    # pdflatex has no mapping for these characters (used in the survey report chapter)
+    # pdflatex has no mapping for these characters (used in the survey report and MS3 planning chapters)
     "preamble": "\n".join(
         [
             r"\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}",
             r"\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}",
+            r"\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}",
         ]
     ),
     # "maketitle": f"\\input{{{cover.tex}}}"

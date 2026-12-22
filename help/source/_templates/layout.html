@@ -1,0 +1,12 @@
+{% extends "!layout.html" %}
+
+{% block document %}
+{% if is_beta %}
+<div class="admonition attention">
+  <p class="admonition-title">Versione beta</p>
+  <p>Questo manuale descrive la versione di sviluppo {{ release }} di MzS Tools.
+  <a href="{{ stable_docs_url }}">Vai al manuale della versione stabile</a>.</p>
+</div>
+{% endif %}
+{{ super() }}
+{% endblock %}

@@ -69,13 +69,17 @@ __title__: str = __plugin_md__.get("general").get("name")
 __title_clean__: str = "".join(e for e in __title__ if e.isalnum())
 
 __uri_homepage__: str = __plugin_md__.get("general").get("homepage")
-__uri_docs__: str = "https://cnr-igag.github.io/mzs-tools/"
 __uri_repository__: str = __plugin_md__.get("general").get("repository")
 __uri_tracker__: str = __plugin_md__.get("general").get("tracker")
 __uri__: str = __uri_repository__
 
 __version__: str = __plugin_md__.get("general").get("version")
 __base_version__: str = parse(__version__).base_version
+
+# the manual of the latest stable version is published at the root, the one of the development version in "beta/"
+__uri_docs_stable__: str = "https://cnr-igag.github.io/mzs-tools/"
+__uri_docs__: str = f"{__uri_docs_stable__}beta/" if parse(__version__).is_prerelease else __uri_docs_stable__
+
 __version_info__: tuple = tuple(
     [int(num) if num.isdigit() else num for num in __version__.replace("-", ".", 1).split(".")]
 )

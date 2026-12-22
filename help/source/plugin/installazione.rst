@@ -105,3 +105,5 @@ Nel gestore dei plugin di QGIS:
 
 .. Attention:: La versione di sviluppo potrebbe contenere funzionalità non ancora completamente testate e potenzialmente
   instabili. Si consiglia di utilizzare la versione di sviluppo solo per test.
+
+Il manuale della versione di sviluppo è disponibile all'indirizzo https://cnr-igag.github.io/mzs-tools/beta/.

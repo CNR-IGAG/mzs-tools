@@ -8,7 +8,7 @@ Benvenuto nella documentazione di MzsTools
 
 Il manuale aggiornato è disponibile in formato PDF al seguente indirizzo:
 
-`<https://cnr-igag.github.io/mzs-tools/MzSTools.pdf>`_.
+|manual_pdf|.
 
 .. toctree::
    :maxdepth: 4

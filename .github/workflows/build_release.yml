@@ -201,9 +201,18 @@ jobs:
           # fail_on_unmatched_files: true
           # generate_release_notes: true
           body_path: RELEASE-CHANGELOG.txt
+          # tags like 2.1.1-beta1
+          prerelease: ${{ contains(github.ref_name, '-') }}
 
       - name: Deploy plugin
+        env:
+          QGIS_TOKEN: ${{ secrets.PLUGINS_WEBSITE_TOKEN }}
         run: |
+          # publish only stable versions on plugins.qgis.org: an empty --qgis-token would still attempt the upload
+          qgis_token_args=()
+          if [[ "$GITHUB_REF_NAME" != *-* ]]; then
+            qgis_token_args=(--qgis-token "$QGIS_TOKEN")
+          fi
           rm RELEASE-CHANGELOG.txt
           cp --remove-destination LICENSE mzs_tools/
           cp --remove-destination CHANGELOG.md mzs_tools/
@@ -218,4 +227,4 @@ jobs:
             --allow-uncommitted-changes \
             --create-plugin-repo \
             --github-token ${{ secrets.GITHUB_TOKEN }} \
-            --qgis-token ${{ secrets.PLUGINS_WEBSITE_TOKEN }}
+            "${qgis_token_args[@]}"

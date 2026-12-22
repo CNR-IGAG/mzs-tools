@@ -36,6 +36,7 @@ from qgis.PyQt.QtWidgets import (
 )
 from qgis.utils import iface
 
+from ..__about__ import __uri_docs__
 from ..core.mzs_project_manager import MzSProjectManager
 from ..plugin_utils.logging import MzSToolsLogger
 from ..tasks.access_db_connection import AccessDbConnection, JVMError, MdbAuthError
@@ -96,7 +97,7 @@ class DlgImportData(QDialog, FORM_CLASS):
         self.label_mdb_msg.setVisible(False)
 
         self.help_button.pressed.connect(
-            partial(QDesktopServices.openUrl, QUrl("https://cnr-igag.github.io/mzs-tools/plugin/importazione.html"))
+            partial(QDesktopServices.openUrl, QUrl(f"{__uri_docs__}plugin/importazione.html"))
         )
 
         self.input_path = None

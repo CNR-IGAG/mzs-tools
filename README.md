@@ -12,7 +12,7 @@ Download and install MzS Tools using the [QGIS](https://qgis.org/) 3.26+ [plugin
 
 You can also download and install manually a release file from the Releases section or the [QGIS plugin repository](https://plugins.qgis.org/plugins/MzSTools/).
 
-- Documentation: [https://cnr-igag.github.io/mzs-tools/](https://cnr-igag.github.io/mzs-tools/) (or [https://mzs-tools.readthedocs.io](https://mzs-tools.readthedocs.io))
+- Documentation: [https://cnr-igag.github.io/mzs-tools/](https://cnr-igag.github.io/mzs-tools/) (or [https://mzs-tools.readthedocs.io](https://mzs-tools.readthedocs.io)); development version: [https://cnr-igag.github.io/mzs-tools/beta/](https://cnr-igag.github.io/mzs-tools/beta/)
 - Credits: [CREDITS.md](CREDITS.md)
 - License: [LICENSE](LICENSE)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
